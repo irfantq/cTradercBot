@@ -4224,6 +4224,10 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             FvgFormation fvg = record.Formation;
 
+            // Preserve the first recovered target sweep permanently.
+            if (record.RecoveryTradeEntryTpTargetSwept)
+                continue;
+
             // Do not claim a complete scan when the loaded
             // LTF history does not reach the FVG's C3 close.
             if (!record.RecoveryScanCursor.HasValue &&
