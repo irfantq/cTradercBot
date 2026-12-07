@@ -1228,6 +1228,11 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         if (!_storageWriteFailed)
         {
+            // The authentic target now takes priority over recovery.
+            // Revalidate existing Trade Entries immediately.
+            RebuildTradeEntrySignalsAfterLifecycleRevalidation();
+
+            // Preserve the existing Possible Candidate rules.
             RebuildPossibleCandidateSignalsFromRegistry();
         }
 
