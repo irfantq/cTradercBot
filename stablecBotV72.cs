@@ -1063,7 +1063,11 @@ public partial class CustomFVGsDetectorEngine : Robot
         InitializeMissingFvgCheckpoints();
 
         InitializeFvgDashboard();
-
+        
+        // Reconstruct both signal collections from the
+        // current registry and corrected HTF target state.
+        RebuildTradeEntrySignalsAfterLifecycleRevalidation();
+        
         RebuildPossibleCandidateSignalsFromRegistry();
 
         _startupReconciliationInProgress = true;
