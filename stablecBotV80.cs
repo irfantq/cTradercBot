@@ -4230,7 +4230,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                     TimeFrame timeFrame = TimeFrame.Parse(parts[1]);
 
                     DateTime lastProcessedTime =
-                        DateTime.Parse(parts[2]);
+                        ParseRegistryUtcTime(parts[2]);
 
                     string seriesKey =
                         GetSeriesKey(symbolName, timeFrame);
