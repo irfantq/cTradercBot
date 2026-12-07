@@ -11198,17 +11198,35 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         // Use the same target provenance as signal validation.
         if (!TryGetDisplayErlTarget(
-                activeRecord,
-                out double target,
-                out bool isFrozen,
-                out bool isSwept,
-                out DateTime? sweptTime,
-                out string source) ||
-            isSwept)
+            activeRecord,
+            out double target,
+            out bool isFrozen,
+            out bool isSwept,
+            out DateTime? sweptTime,
+            out string source))
         {
             textBlock.Text = "—";
             textBlock.ForegroundColor = Color.LightGray;
             textBlock.BackgroundColor = Color.FromHex("#0F0F0F");
+            return;
+        }
+
+        if (isSwept)
+        {
+            if (sweptTime.HasValue &&
+                Server.Time - sweptTime.Value < DashboardErlSweptDuration)
+            {
+                textBlock.Text = "Swept";
+                textBlock.ForegroundColor = Color.White;
+                textBlock.BackgroundColor = Color.FromHex("#0F0F0F");
+            }
+            else
+            {
+                textBlock.Text = "—";
+                textBlock.ForegroundColor = Color.LightGray;
+                textBlock.BackgroundColor = Color.FromHex("#0F0F0F");
+            }
+
             return;
         }
 
