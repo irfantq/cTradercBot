@@ -2274,6 +2274,17 @@ public partial class CustomFVGsDetectorEngine : Robot
         // Queue price alerts only after FVG states
         // have been recalculated.
         QueuePriceAlertsForActiveFvgs();
+
+        // Reconciliation may have discovered additional historical
+        // HTF FVGs. Start their recovery without waiting for another
+        // LTF candle-close event.
+        if (anyClosedBarsProcessed ||
+            invalidRecordsRemoved ||
+            lifecycleRevalidationPerformed)
+        {
+            ProcessRecoveryForAllLoadedLtfBars();
+            StartRecoveryHistoryLoading();
+        }
     }
 
     private int GetReconciliationClosedBarIndex(Bars bars)
