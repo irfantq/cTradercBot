@@ -8098,21 +8098,23 @@ public partial class CustomFVGsDetectorEngine : Robot
         if (invalidKeys.Count > 0 || added)
             SavePossibleCandidateSignals();
 
-        // Refresh all Possible Candidate Dashboard columns
-        // after rebuilding their underlying signal collection.
-        foreach (string symbolName in _dashboardWatchlistSymbols)
+        // Refresh Dashboard cells only when the signal collection changed.
+        if (invalidKeys.Count > 0 || added)
         {
-            UpdateDashboardPossibleCandidateCell(
-                symbolName,
-                TimeFrame.Daily);
+            foreach (string symbolName in _dashboardWatchlistSymbols)
+            {
+                UpdateDashboardPossibleCandidateCell(
+                    symbolName,
+                    TimeFrame.Daily);
 
-            UpdateDashboardPossibleCandidateCell(
-                symbolName,
-                TimeFrame.Hour4);
+                UpdateDashboardPossibleCandidateCell(
+                    symbolName,
+                    TimeFrame.Hour4);
 
-            UpdateDashboardPossibleCandidateCell(
-                symbolName,
-                TimeFrame.Hour);
+                UpdateDashboardPossibleCandidateCell(
+                    symbolName,
+                    TimeFrame.Hour);
+            }
         }
 
         Print(
