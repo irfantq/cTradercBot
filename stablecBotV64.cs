@@ -4353,8 +4353,12 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         foreach (FvgRecord record in records)
         {
-            if (record?.Formation == null)
+            if (record?.Formation == null ||
+                !record.IsActive ||
+                record.State != FvgLifecycleState.Active)
+            {
                 continue;
+            }
 
             FvgFormation fvg = record.Formation;
 
@@ -4536,7 +4540,14 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
 
         if (changed)
+        {
             SaveFvgRegistry();
+
+            // Do not rebuild signals from recovery state
+            // that could not be persisted.
+            if (_storageWriteFailed)
+                return changed;
+        }
 
         if (signalStateChanged)
         {
@@ -4603,8 +4614,12 @@ public partial class CustomFVGsDetectorEngine : Robot
             foreach (FvgRecord record in records)
             {
                 if (record?.Formation == null ||
+                    !record.IsActive ||
+                    record.State != FvgLifecycleState.Active ||
                     record.RecoveryTradeEntryTpTargetSwept)
+                {
                     continue;
+                }
 
                 FvgFormation fvg = record.Formation;
 
