@@ -786,7 +786,7 @@ public partial class CustomFVGsDetectorEngine : Robot
     private DateTime _lastDashboardUpdateTime =
         DateTime.MinValue;
 
-    private const int DashboardUpdateIntervalSeconds = 30;
+    private const int DashboardUpdateIntervalSeconds = 60;
 
     // Spread is informational only.
     // Refresh it once every 15 seconds.
@@ -796,7 +796,7 @@ public partial class CustomFVGsDetectorEngine : Robot
     private int _dashboardSpreadUpdateIndex = 0;    
     private const int DashboardSpreadBatchSize = 5;
 
-    private const int DashboardSpreadUpdateIntervalSeconds = 10;
+    private const int DashboardSpreadUpdateIntervalSeconds = 30;
 
     // -------------------------------------------------
     // STAGE 6: PERSISTENT EMAIL QUEUE RECORDS
@@ -9225,7 +9225,21 @@ public partial class CustomFVGsDetectorEngine : Robot
                     symbolName,
                     out Symbol symbol))
             {
+                var symbolLookupWatch =
+                    System.Diagnostics.Stopwatch.StartNew();
+
                 symbol = Symbols.GetSymbol(symbolName);
+
+                symbolLookupWatch.Stop();
+
+                if (symbolLookupWatch.ElapsedMilliseconds >= 100)
+                {
+                    Print(
+                        $"SLOW DASHBOARD SYMBOL RESOLUTION | " +
+                        $"Symbol={symbolName} | " +
+                        $"Duration={symbolLookupWatch.ElapsedMilliseconds}ms | " +
+                        $"CachedSymbols={_dashboardSymbolCache.Count}");
+                }
 
                 if (symbol != null)
                     _dashboardSymbolCache[symbolName] = symbol;
