@@ -796,7 +796,7 @@ public partial class CustomFVGsDetectorEngine : Robot
     private int _dashboardSpreadUpdateIndex = 0;    
     private const int DashboardSpreadBatchSize = 5;
 
-    private const int DashboardSpreadUpdateIntervalSeconds = 30;
+    private const int DashboardSpreadUpdateIntervalSeconds = 60;
 
     // -------------------------------------------------
     // STAGE 6: PERSISTENT EMAIL QUEUE RECORDS
@@ -9493,17 +9493,17 @@ public partial class CustomFVGsDetectorEngine : Robot
             secondaryTimeFrameOverlap)
         {
             displayText =
-                $"❗ {primaryLabel}+{secondaryLabel} {directionLabel}";
+                $"❗{primaryLabel}+{secondaryLabel} {directionLabel}";
         }
         else if (primaryTimeFrameOverlap)
         {
             displayText =
-                $"❗ {primaryLabel} {directionLabel}";
+                $"❗{primaryLabel} {directionLabel}";
         }
         else
         {
             displayText =
-                $"❗ {secondaryLabel} {directionLabel}";
+                $"❗{secondaryLabel} {directionLabel}";
         }
 
         return true;
