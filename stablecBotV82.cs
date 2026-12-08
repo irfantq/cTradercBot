@@ -777,14 +777,14 @@ public partial class CustomFVGsDetectorEngine : Robot
     private DateTime _lastDashboardUpdateTime =
         DateTime.MinValue;
 
-    private const int DashboardUpdateIntervalSeconds = 30;
+    private const int DashboardUpdateIntervalSeconds = 60;
 
     // Spread is informational only.
     // Refresh it once every 15 seconds.
     private DateTime _lastDashboardSpreadUpdateTime =
         DateTime.MinValue;
 
-    private const int DashboardSpreadUpdateIntervalSeconds = 30;
+    private const int DashboardSpreadUpdateIntervalSeconds = 10;
 
     // -------------------------------------------------
     // STAGE 6: PERSISTENT EMAIL QUEUE RECORDS
@@ -10288,6 +10288,53 @@ public partial class CustomFVGsDetectorEngine : Robot
                 : Color.FromArgb(255, 150, 50, 55);
     }
 
+    private string FormatTradeEntryMarketStructureDetails(
+        FvgFormation ltf)
+    {
+        if (ltf == null)
+            return "Market Structure / CHoCH: Unavailable";
+
+        if (!TryGetMarketStructureState(
+                ltf.SymbolName,
+                ltf.TimeFrame,
+                out MarketStructureBias state))
+        {
+            return "Market Structure / CHoCH: Unavailable";
+        }
+
+        if (!state.TryGetStateAt(
+                ltf.ThirdCandleCloseTime,
+                out bool isBullish,
+                out DateTime? lastChochTime,
+                out bool? lastChochWasBullish))
+        {
+            return "Market Structure / CHoCH: Unavailable";
+        }
+
+        string bias = isBullish ? "Bullish" : "Bearish";
+
+        if (!lastChochTime.HasValue ||
+            !lastChochWasBullish.HasValue)
+        {
+            return
+                $"Market Structure Bias: {bias}\n" +
+                "CHoCH: Unavailable";
+        }
+
+        string chochDirection =
+            lastChochWasBullish.Value ? "Bullish" : "Bearish";
+
+        string chochTime =
+            lastChochTime.Value.AddHours(5).ToString(
+                "d MMMM yyyy, dddd, h:mm tt",
+                System.Globalization.CultureInfo.InvariantCulture);
+
+        return
+            $"Market Structure Bias: {bias}\n" +
+            $"CHoCH Direction: {chochDirection}\n" +
+            $"Last CHoCH Time (PKT): {chochTime}";
+    }
+
     private string FormatTradeEntrySignal(
         TradeEntrySignal signal)
     {
@@ -10339,6 +10386,9 @@ public partial class CustomFVGsDetectorEngine : Robot
                 htfRecord,
                 "Higher TF");
 
+        string marketStructureDetails =
+            FormatTradeEntryMarketStructureDetails(ltf);
+
         return
             $"TRADE ENTRY CONFIRMED\n\n" +
 
@@ -10346,6 +10396,11 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Direction: {ltf.Direction}\n" +
             $"Trigger Time (PKT): " +
             $"{signal.TriggerTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt}\n\n" +
+
+            $"MARKET STRUCTURE / CHoCH\n" +
+            $"================================\n" +
+            marketStructureDetails +
+            "\n\n" +
 
             $"================================\n" +
             $"LOWER TIMEFRAME FVG\n" +
