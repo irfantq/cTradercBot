@@ -696,6 +696,10 @@ public partial class CustomFVGsDetectorEngine : Robot
         _dashboardSpreadTexts =
             new Dictionary<string, TextBlock>();
 
+    private readonly Dictionary<string, Symbol>
+        _dashboardSymbolCache =
+            new Dictionary<string, Symbol>();
+
     private readonly Dictionary<string, TextBlock>
         _dashboardBiasAlignmentTexts =
             new Dictionary<string, TextBlock>();
@@ -2530,6 +2534,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         _fvgKeysByPriceAlertId.Clear();
 
         _dashboardSpreadTexts.Clear();
+        _dashboardSymbolCache.Clear();
         _dashboardBiasAlignmentTexts.Clear();
         _dashboardTrappedOrderflowTexts.Clear();
 
@@ -9216,8 +9221,15 @@ public partial class CustomFVGsDetectorEngine : Robot
                 continue;
             }
 
-            Symbol symbol =
-                Symbols.GetSymbol(symbolName);
+            if (!_dashboardSymbolCache.TryGetValue(
+                    symbolName,
+                    out Symbol symbol))
+            {
+                symbol = Symbols.GetSymbol(symbolName);
+
+                if (symbol != null)
+                    _dashboardSymbolCache[symbolName] = symbol;
+            }
 
             if (symbol == null ||
                 symbol.PipSize <= 0 ||
