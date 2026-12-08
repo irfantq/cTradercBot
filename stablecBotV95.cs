@@ -11565,20 +11565,25 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-        System.Diagnostics.Stopwatch symbolWatch =
-            System.Diagnostics.Stopwatch.StartNew();
+        int digits = -1;
 
-        Symbol symbol = Symbols.GetSymbol(symbolName);
+        if (activeRecord.PriceAlertId.HasValue)
+        {
+            PriceAlert alert =
+                PriceAlerts.Find(activeRecord.PriceAlertId.Value);
 
-        symbolWatch.Stop();
-
-        if (symbol == null)
-            return;
+            if (alert != null && alert.Symbol != null)
+                digits = alert.Symbol.Digits;
+        }
 
         textBlock.Text =
-            target.ToString(
-                $"F{symbol.Digits}",
-                System.Globalization.CultureInfo.InvariantCulture);
+            digits >= 0
+                ? target.ToString(
+                    $"F{digits}",
+                    System.Globalization.CultureInfo.InvariantCulture)
+                : target.ToString(
+                    "G",
+                    System.Globalization.CultureInfo.InvariantCulture);
 
         textBlock.ForegroundColor = Color.White;
 
@@ -11602,7 +11607,6 @@ public partial class CustomFVGsDetectorEngine : Robot
                 $"FindFVG={lookupWatch.ElapsedMilliseconds}ms | " +
                 $"SweptCheck={sweptWatch.ElapsedMilliseconds}ms | " +
                 $"Target={targetWatch.ElapsedMilliseconds}ms | " +
-                $"SymbolLookup={symbolWatch.ElapsedMilliseconds}ms | " +
                 $"Total={totalWatch.ElapsedMilliseconds}ms");
         }
     }
