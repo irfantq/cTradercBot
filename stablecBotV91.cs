@@ -47,6 +47,9 @@ public partial class CustomFVGsDetectorEngine : Robot
     private bool _storageWriteFailed;
     private bool _recoverySignalRebuildPending;
 
+    private bool _recoveryRegistrySavePending;
+    private bool _recoveryBatchSignalRebuildPending;
+
     
     [Parameter("Watchlists (comma separated)", DefaultValue = "Famous FTMO Assets - (USD-Based Forex), Famous FTMO Assets - (Crosses Forex), Famous FTMO Assets - (Stocks Indices), Famous FTMO Assets - (Metals and Others)", Group = "Selected Watchlists")]
     public string WatchlistsInputs { get; set; }
@@ -4440,7 +4443,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private bool ProcessRecoveryForLtfBars(
         Bars ltfBars,
-        int lastClosedIndex)
+        int lastClosedIndex,
+        bool deferPersistence = false)
     {
         if (ltfBars == null ||
             lastClosedIndex < 0 ||
@@ -4659,17 +4663,28 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         if (changed)
         {
-            SaveFvgRegistry();
+            if (deferPersistence)
+            {
+                _recoveryRegistrySavePending = true;
+            }
+            else
+            {
+                SaveFvgRegistry();
 
-            // Do not rebuild signals from recovery state
-            // that could not be persisted.
-            if (_storageWriteFailed)
-                return changed;
+                // Never rebuild signals from recovery state
+                // that could not be persisted.
+                if (_storageWriteFailed)
+                    return changed;
+            }
         }
 
         if (signalStateChanged)
         {
-            if (_startupCompleted)
+            if (deferPersistence)
+            {
+                _recoveryBatchSignalRebuildPending = true;
+            }
+            else if (_startupCompleted)
             {
                 RebuildTradeEntrySignalsAfterLifecycleRevalidation();
                 RebuildPossibleCandidateSignalsFromRegistry();
@@ -4698,7 +4713,35 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             ProcessRecoveryForLtfBars(
                 bars,
-                bars.Count - 2);
+                bars.Count - 2,
+                true);
+        }
+
+        // Persist all recovery changes together.
+        if (!_recoveryRegistrySavePending)
+            return;
+
+        SaveFvgRegistry();
+
+        // Do not rebuild signals unless persistence succeeded.
+        if (_storageWriteFailed)
+            return;
+
+        _recoveryRegistrySavePending = false;
+
+        if (_recoveryBatchSignalRebuildPending)
+        {
+            _recoveryBatchSignalRebuildPending = false;
+
+            if (_startupCompleted)
+            {
+                RebuildTradeEntrySignalsAfterLifecycleRevalidation();
+                RebuildPossibleCandidateSignalsFromRegistry();
+            }
+            else
+            {
+                _recoverySignalRebuildPending = true;
+            }
         }
     }
         
