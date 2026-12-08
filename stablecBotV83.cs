@@ -12971,6 +12971,23 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private void UpdateFvgDashboard()
     {
+
+        System.Diagnostics.Stopwatch dashboardTotal =
+        System.Diagnostics.Stopwatch.StartNew();
+
+        System.Diagnostics.Stopwatch dashboardSection =
+            System.Diagnostics.Stopwatch.StartNew();
+
+        long spreadMs = 0;
+        long fvgCellsMs = 0;
+        long titleMs = 0;
+        long priceAlertsMs = 0;
+        long tradeEntryTpMs = 0;
+        long marketStructureMs = 0;
+        long trappedOrderflowMs = 0;
+        long possibleCandidateMs = 0;
+
+
         // Spread is informational only, and does not need
         // to be recalculated on every Dashboard refresh.
         if (Server.Time - _lastDashboardSpreadUpdateTime >=
@@ -12982,6 +12999,10 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             UpdateDashboardSpreadValues();
         }
+
+
+        spreadMs = dashboardSection.ElapsedMilliseconds;
+        dashboardSection.Restart();
 
 
         foreach (KeyValuePair<string, Button> cell
@@ -13172,6 +13193,11 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
         }
 
+
+        fvgCellsMs = dashboardSection.ElapsedMilliseconds;
+        dashboardSection.Restart();
+
+
         if (_dashboardTitle != null)
         {
             _dashboardTitle.Text =
@@ -13183,6 +13209,11 @@ public partial class CustomFVGsDetectorEngine : Robot
             _dashboardSubtitle.Text =
                 "ICT Multi-Timeframe FVGs Detector Dashboard";
         }
+
+
+        titleMs = dashboardSection.ElapsedMilliseconds;
+        dashboardSection.Restart();
+
 
         // Update each price-alert dashboard cell only once
         // per symbol during this dashboard refresh.
@@ -13201,6 +13232,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                 TimeFrame.Daily);
         }
 
+
+        priceAlertsMs = dashboardSection.ElapsedMilliseconds;
+        dashboardSection.Restart();
+
+
         // Update TP cells using your existing timer
         // So TP monitoring remains timer-driven. No OnTick().
         foreach (string symbolName in _dashboardWatchlistSymbols)
@@ -13218,6 +13254,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                 TimeFrame.Daily);
         }
 
+
+        tradeEntryTpMs = dashboardSection.ElapsedMilliseconds;
+        dashboardSection.Restart();
+
+
         // Update Market Structure alignment columns.
         foreach (string symbolName in _dashboardWatchlistSymbols)
         {
@@ -13233,6 +13274,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                 symbolName,
                 "D1-4H");
         }
+
+
+        marketStructureMs = dashboardSection.ElapsedMilliseconds;
+        dashboardSection.Restart();
+
 
         // Update the three Trapped Orderflow columns.
         foreach (string symbolName in _dashboardWatchlistSymbols)
@@ -13250,6 +13296,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                 TimeFrame.Daily);
         }
 
+
+        trappedOrderflowMs = dashboardSection.ElapsedMilliseconds;
+        dashboardSection.Restart();
+
+
         // Update the three Possible Candidate columns.
         foreach (string symbolName in _dashboardWatchlistSymbols)
         {
@@ -13265,6 +13316,22 @@ public partial class CustomFVGsDetectorEngine : Robot
                 symbolName,
                 TimeFrame.Hour);
         }
+
+
+        possibleCandidateMs = dashboardSection.ElapsedMilliseconds;
+        dashboardTotal.Stop();
+        Print(
+            $"DASHBOARD PERFORMANCE | " +
+            $"Total={dashboardTotal.ElapsedMilliseconds}ms | " +
+            $"Spread={spreadMs}ms | " +
+            $"FVGCells={fvgCellsMs}ms | " +
+            $"Title={titleMs}ms | " +
+            $"PriceAlerts={priceAlertsMs}ms | " +
+            $"TradeEntryTP={tradeEntryTpMs}ms | " +
+            $"MarketStructure={marketStructureMs}ms | " +
+            $"TrappedOrderflow={trappedOrderflowMs}ms | " +
+            $"PossibleCandidate={possibleCandidateMs}ms");
+
     }
 
     private void UpdateDashboardPriceAlertCell(
