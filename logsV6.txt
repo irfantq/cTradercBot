@@ -1,0 +1,254 @@
+08/12/2026 10:27:24.805 | Info | Custom FVG Detector Engine starting...
+08/12/2026 10:28:13.414 | Info | FVG: Loaded 180 symbol/timeframe series.
+08/12/2026 10:28:13.414 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Monthly | ProcessedBars=22 | Bias=Bullish | LastCHoCH=2026-06-30 21:00:00
+08/12/2026 10:28:13.414 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Weekly | ProcessedBars=95 | Bias=Bullish | LastCHoCH=2026-03-15 21:00:00
+08/12/2026 10:28:13.414 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Daily | ProcessedBars=471 | Bias=Bullish | LastCHoCH=2026-11-11 22:00:00
+08/12/2026 10:28:13.414 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Hour4 | ProcessedBars=1355 | Bias=Bearish | LastCHoCH=2026-12-07 14:00:00
+08/12/2026 10:28:13.414 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Hour | ProcessedBars=1646 | Bias=Bullish | LastCHoCH=2026-12-08 05:00:00
+08/12/2026 10:28:13.414 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-03-28 22:00:00
+08/12/2026 10:28:13.414 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-15 22:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Daily | ProcessedBars=1609 | Bias=Bullish | LastCHoCH=2026-12-01 22:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bearish | LastCHoCH=2026-12-07 18:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-08 04:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-10-30 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-03-29 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Daily | ProcessedBars=1702 | Bias=Bullish | LastCHoCH=2026-11-06 22:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bullish | LastCHoCH=2026-12-07 18:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-07 16:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-06-30 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-21 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Daily | ProcessedBars=1442 | Bias=Bullish | LastCHoCH=2026-11-11 22:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Hour4 | ProcessedBars=1289 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Hour | ProcessedBars=1649 | Bias=Bullish | LastCHoCH=2026-12-08 03:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Monthly | ProcessedBars=313 | Bias=Bearish | LastCHoCH=2026-10-30 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Weekly | ProcessedBars=777 | Bias=Bearish | LastCHoCH=2026-03-15 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Daily | ProcessedBars=2808 | Bias=Bearish | LastCHoCH=2026-09-14 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Hour4 | ProcessedBars=1232 | Bias=Bullish | LastCHoCH=2026-12-07 14:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Hour | ProcessedBars=3756 | Bias=Bearish | LastCHoCH=2026-12-08 09:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Monthly | ProcessedBars=313 | Bias=Bearish | LastCHoCH=2026-11-30 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Weekly | ProcessedBars=779 | Bias=Bearish | LastCHoCH=2026-09-27 21:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Daily | ProcessedBars=1476 | Bias=Bearish | LastCHoCH=2026-11-12 22:00:00
+08/12/2026 10:28:13.430 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Hour4 | ProcessedBars=1481 | Bias=Bearish | LastCHoCH=2026-11-27 22:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Hour | ProcessedBars=2007 | Bias=Bearish | LastCHoCH=2026-12-08 05:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-01-31 22:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Daily | ProcessedBars=1472 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Hour4 | ProcessedBars=1463 | Bias=Bearish | LastCHoCH=2026-11-30 10:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Hour | ProcessedBars=2007 | Bias=Bearish | LastCHoCH=2026-12-07 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=None
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Daily | ProcessedBars=1607 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bullish | LastCHoCH=2026-12-07 10:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-08 07:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-02-28 22:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-08-02 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Daily | ProcessedBars=1454 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Hour4 | ProcessedBars=1362 | Bias=Bullish | LastCHoCH=2026-12-07 14:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Hour | ProcessedBars=1956 | Bias=Bullish | LastCHoCH=2026-12-04 02:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-05-30 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-13 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Daily | ProcessedBars=1581 | Bias=Bearish | LastCHoCH=2026-11-13 22:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bearish | LastCHoCH=2026-12-03 06:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-08 06:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-11-30 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-08-02 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Daily | ProcessedBars=1584 | Bias=Bearish | LastCHoCH=2026-11-05 22:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Hour | ProcessedBars=2007 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-09-30 21:00:00
+08/12/2026 10:28:13.446 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Daily | ProcessedBars=1438 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bullish | LastCHoCH=2026-12-08 06:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Hour | ProcessedBars=1564 | Bias=Bullish | LastCHoCH=2026-12-08 04:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-01-31 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-21 21:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Daily | ProcessedBars=1695 | Bias=Bullish | LastCHoCH=2026-11-25 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bearish | LastCHoCH=2026-12-07 18:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-08 06:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-04-30 21:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-08 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Daily | ProcessedBars=1438 | Bias=Bearish | LastCHoCH=2026-11-16 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bearish | LastCHoCH=2026-11-27 18:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Hour | ProcessedBars=1564 | Bias=Bearish | LastCHoCH=2026-12-02 14:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-07-30 21:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-10-18 21:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Daily | ProcessedBars=1438 | Bias=Bearish | LastCHoCH=2026-11-27 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Hour4 | ProcessedBars=1348 | Bias=Bullish | LastCHoCH=2026-12-03 10:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Hour | ProcessedBars=1564 | Bias=Bearish | LastCHoCH=2026-12-08 08:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-10-30 21:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-22 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Daily | ProcessedBars=1609 | Bias=Bearish | LastCHoCH=2026-12-01 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bullish | LastCHoCH=2026-12-04 06:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-04 06:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-11-30 21:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-08 22:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Daily | ProcessedBars=1467 | Bias=Bullish | LastCHoCH=2026-10-15 21:00:00
+08/12/2026 10:28:13.461 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Hour4 | ProcessedBars=1442 | Bias=Bullish | LastCHoCH=2026-12-04 06:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-08 00:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-04-30 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-07-19 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Daily | ProcessedBars=1438 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bullish | LastCHoCH=2026-12-07 14:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Hour | ProcessedBars=1564 | Bias=Bearish | LastCHoCH=2026-12-08 08:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-04-30 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-06 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Daily | ProcessedBars=1438 | Bias=Bearish | LastCHoCH=2026-11-19 22:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bullish | LastCHoCH=2026-12-07 18:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Hour | ProcessedBars=1564 | Bias=Bearish | LastCHoCH=2026-12-08 09:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2025-09-30 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Daily | ProcessedBars=1438 | Bias=Bearish | LastCHoCH=2026-09-30 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Hour | ProcessedBars=1564 | Bias=Bearish | LastCHoCH=2026-12-08 01:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2024-12-30 22:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-10-18 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Daily | ProcessedBars=1442 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Hour4 | ProcessedBars=1289 | Bias=Bearish | LastCHoCH=2026-11-30 06:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Hour | ProcessedBars=1648 | Bias=Bullish | LastCHoCH=2026-12-07 07:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-09-30 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Daily | ProcessedBars=1438 | Bias=Bullish | LastCHoCH=2026-12-07 22:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bullish | LastCHoCH=2026-12-01 14:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Hour | ProcessedBars=1564 | Bias=Bullish | LastCHoCH=2026-12-04 00:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-07-30 21:00:00
+08/12/2026 10:28:13.477 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-14 21:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Daily | ProcessedBars=1438 | Bias=Bullish | LastCHoCH=2026-12-07 22:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bullish | LastCHoCH=2026-11-27 06:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Hour | ProcessedBars=1564 | Bias=Bullish | LastCHoCH=2026-12-04 00:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-01-31 22:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Daily | ProcessedBars=1438 | Bias=Bearish | LastCHoCH=2026-10-15 21:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Hour | ProcessedBars=1564 | Bias=Bullish | LastCHoCH=2026-12-08 08:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-07-30 21:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-20 21:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Daily | ProcessedBars=1739 | Bias=Bearish | LastCHoCH=2026-10-29 21:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Hour4 | ProcessedBars=10412 | Bias=Bullish | LastCHoCH=2026-11-27 02:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Hour | ProcessedBars=1564 | Bias=Bullish | LastCHoCH=2026-12-08 04:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-08-31 21:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-07-19 21:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Daily | ProcessedBars=1438 | Bias=Bullish | LastCHoCH=2026-12-01 22:00:00
+08/12/2026 10:28:13.492 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Hour | ProcessedBars=1564 | Bias=Bullish | LastCHoCH=2026-12-08 08:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-05-30 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-05-31 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Daily | ProcessedBars=1438 | Bias=Bullish | LastCHoCH=2026-11-03 22:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bullish | LastCHoCH=2026-12-03 14:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Hour | ProcessedBars=1564 | Bias=Bearish | LastCHoCH=2026-12-08 08:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2024-07-30 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-28 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Daily | ProcessedBars=1438 | Bias=Bullish | LastCHoCH=2026-10-28 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Hour4 | ProcessedBars=1268 | Bias=Bearish | LastCHoCH=2026-12-08 06:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Hour | ProcessedBars=1564 | Bias=Bearish | LastCHoCH=2026-12-07 10:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2022-05-30 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-15 22:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Daily | ProcessedBars=1424 | Bias=Bearish | LastCHoCH=2026-11-10 22:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Hour4 | ProcessedBars=1179 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Hour | ProcessedBars=1236 | Bias=Bullish | LastCHoCH=2026-12-08 08:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-06-30 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Daily | ProcessedBars=1456 | Bias=Bearish | LastCHoCH=2026-10-14 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Hour4 | ProcessedBars=1399 | Bias=Bearish | LastCHoCH=2026-12-03 10:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-08 03:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bearish | LastCHoCH=2026-11-30 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-01 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-10-14 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Hour4 | ProcessedBars=1299 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Hour | ProcessedBars=1635 | Bias=Bullish | LastCHoCH=2026-12-08 03:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-07-30 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Weekly | ProcessedBars=433 | Bias=Bearish | LastCHoCH=2026-10-04 21:00:00
+08/12/2026 10:28:13.508 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Daily | ProcessedBars=1686 | Bias=Bearish | LastCHoCH=2026-11-05 22:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bearish | LastCHoCH=2026-12-04 22:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Hour | ProcessedBars=2007 | Bias=Bearish | LastCHoCH=2026-12-07 16:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-01-31 22:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-22 22:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Daily | ProcessedBars=1665 | Bias=Bullish | LastCHoCH=2026-11-27 22:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bullish | LastCHoCH=2026-11-27 06:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-04 12:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Monthly | ProcessedBars=77 | Bias=Bearish | LastCHoCH=2026-06-30 21:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Weekly | ProcessedBars=344 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Daily | ProcessedBars=2897 | Bias=Bullish | LastCHoCH=2026-12-03 22:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Hour4 | ProcessedBars=10200 | Bias=Bullish | LastCHoCH=2026-12-03 10:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Hour | ProcessedBars=1200 | Bias=Bullish | LastCHoCH=2026-12-04 17:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Monthly | ProcessedBars=77 | Bias=Bearish | LastCHoCH=2026-06-30 21:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Weekly | ProcessedBars=344 | Bias=Bearish | LastCHoCH=2026-06-07 21:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Daily | ProcessedBars=1620 | Bias=Bullish | LastCHoCH=2026-12-03 22:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Hour4 | ProcessedBars=2002 | Bias=Bullish | LastCHoCH=2026-12-02 18:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Hour | ProcessedBars=2007 | Bias=Bullish | LastCHoCH=2026-12-08 02:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Monthly | ProcessedBars=119 | Bias=Bullish | LastCHoCH=2026-03-28 22:00:00
+08/12/2026 10:28:13.524 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Weekly | ProcessedBars=521 | Bias=Bearish | LastCHoCH=2026-11-22 22:00:00
+08/12/2026 10:28:13.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Daily | ProcessedBars=1446 | Bias=Bearish | LastCHoCH=2026-11-04 22:00:00
+08/12/2026 10:28:13.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Hour4 | ProcessedBars=1344 | Bias=Bearish | LastCHoCH=2026-12-03 10:00:00
+08/12/2026 10:28:13.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Hour | ProcessedBars=1816 | Bias=Bearish | LastCHoCH=2026-12-07 10:00:00
+08/12/2026 10:28:13.649 | Info | FVG REGISTRY LOADED | Records=9187 | Skipped=0
+08/12/2026 10:28:13.977 | Info | ERL TARGET WICK MIGRATION COMPLETE | Checked=3848 | CorrectedTargets=0 | SweepStatesReset=0 | Unavailable=0 | RegistrySaved=False
+08/12/2026 10:28:14.008 | Info | HTF ERL LTF SWEEP RECONSTRUCTION COMPLETE | RegistryChanged=False
+08/12/2026 10:28:14.008 | Info | TRADE ENTRY SIGNALS LOADED | Loaded=114 | Skipped=0
+08/12/2026 10:28:14.008 | Info | POSSIBLE CANDIDATES LOADED | Loaded=87 | Skipped=0
+08/12/2026 10:28:14.024 | Info | EMAIL QUEUE LOADED | File=FVG Email Queue | Records=177
+08/12/2026 10:28:14.024 | Info | EMAIL QUEUE LOADED | File=Trade Entry Email Queue | Records=16
+08/12/2026 10:28:14.024 | Info | PERSISTENT EMAIL QUEUES RESTORED | FVG Pending=0 | FVG Submitted=177 | Trade Entry Pending=0 | Trade Entry Submitted=16
+08/12/2026 10:28:14.196 | Info | FVG SERIES INDEX REBUILT | Series=180 | Records=9187
+08/12/2026 10:28:14.196 | Info | FVG PRICE ALERT OWNERSHIP INDEX REBUILT | AlertIds=927
+08/12/2026 10:28:14.211 | Info | FVG REGISTRY FILE EXISTS | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Bytes=3374473
+08/12/2026 10:28:14.211 | Info | FVG CHECKPOINTS LOADED | Loaded=180 | Skipped=0
+08/12/2026 10:28:14.289 | Info | FVG DASHBOARD INITIALIZED | Symbols=36 | Rows=37
+08/12/2026 10:28:14.524 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=112 | Backup=True
+08/12/2026 10:28:14.524 | Info | TRADE ENTRY SIGNALS SAVED | Count=112 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+08/12/2026 10:28:14.524 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=2 | ActiveLtfCandidates=1093 | CurrentSignals=112
+08/12/2026 10:28:14.742 | Info | POSSIBLE CANDIDATE REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfRecords=1093 | CurrentSignals=87
+08/12/2026 10:28:14.774 | Info | FVG STARTUP RECONCILIATION MODE | Recovered/missed candles will be registered without email alerts.
+08/12/2026 10:28:14.774 | Info | FVG / TRADE ENTRY: Stage 2 timer started.
+08/12/2026 10:28:14.774 | Info | FVG: Startup initialization completed.
+08/12/2026 10:28:14.774 | Info | FVG EMAIL QUEUE READY | Total=177 | Submitted=177 | Pending=0 | NeedsReview=0
+08/12/2026 10:28:14.774 | Info | TRADE ENTRY EMAIL QUEUE READY | Total=16 | Submitted=16 | Pending=0 | NeedsReview=0
+08/12/2026 10:28:14.774 | Info | FVG ENGINE READY | Series=180 | Reconciliation=ON | EmailAlerts=ON | PriceAlerts=ON
+08/12/2026 10:28:14.821 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=DXY.cash | TimeFrame=Hour | Added=1005 | ProcessedBars=2651
+08/12/2026 10:28:14.821 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=1005 | Total=2652
+08/12/2026 10:28:16.196 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=9187
+08/12/2026 10:28:16.211 | Info | HTF ERL LTF SWEEP RECONSTRUCTION COMPLETE | RegistryChanged=False
+08/12/2026 10:28:16.399 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=112 | Backup=True
+08/12/2026 10:28:16.399 | Info | TRADE ENTRY SIGNALS SAVED | Count=112 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+08/12/2026 10:28:16.399 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=1093 | CurrentSignals=112
+08/12/2026 10:28:16.477 | Info | POSSIBLE CANDIDATE REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfRecords=1093 | CurrentSignals=87
+08/12/2026 10:28:16.477 | Info | FVG REGISTRY STATUS | Total=9187 | Active=1532 | Mitigated=7655
+08/12/2026 10:28:17.274 | Info | DASHBOARD PERFORMANCE | Total=783ms | Spread=777ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=1ms | PossibleCandidate=1ms
+08/12/2026 10:28:18.055 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=DXY.cash | TimeFrame=Hour | Added=1042 | ProcessedBars=3693
+08/12/2026 10:28:18.055 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=1042 | Total=3694
+08/12/2026 10:28:18.367 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=DXY.cash | TimeFrame=Hour | Added=994 | ProcessedBars=4687
+08/12/2026 10:28:18.367 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=994 | Total=4688
+08/12/2026 10:28:18.602 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1153 | ProcessedBars=3160
+08/12/2026 10:28:18.602 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1153 | Total=3161
+08/12/2026 10:28:18.836 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1196 | ProcessedBars=4356
+08/12/2026 10:28:18.836 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1196 | Total=4357
+08/12/2026 10:28:19.071 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1154 | ProcessedBars=5510
+08/12/2026 10:28:19.071 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1154 | Total=5511
+08/12/2026 10:28:19.289 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1105 | ProcessedBars=6615
+08/12/2026 10:28:19.289 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1105 | Total=6616
+08/12/2026 10:28:19.508 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1173 | ProcessedBars=7788
+08/12/2026 10:28:19.508 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1173 | Total=7789
+08/12/2026 10:28:19.742 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour | Added=1153 | ProcessedBars=3160
+08/12/2026 10:28:19.742 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour | Added=1153 | Total=3161
+08/12/2026 10:28:19.961 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour | Added=1196 | ProcessedBars=4356
+08/12/2026 10:28:19.961 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour | Added=1196 | Total=4357
+08/12/2026 10:28:20.196 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCHF | TimeFrame=Hour4 | Added=1152 | ProcessedBars=2441
+08/12/2026 10:28:20.196 | Info | RECOVERY HISTORY EXTENDED | Series=USDCHF|Hour4 | Added=1152 | Total=2442
+08/12/2026 10:28:20.414 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCHF | TimeFrame=Hour4 | Added=1153 | ProcessedBars=3594
+08/12/2026 10:28:20.414 | Info | RECOVERY HISTORY EXTENDED | Series=USDCHF|Hour4 | Added=1153 | Total=3595
+08/12/2026 10:28:20.414 | Info | RECOVERY HISTORY LIMIT REACHED | Series=EURUSD|Daily | Earliest=2015-01-01T22:00:00.0000000Z
+08/12/2026 10:28:20.789 | Info | FVG PRICE ALERT ERROR | Symbol=USDJPY | Timeframe=Weekly | Price=158.571 | Error=Price must be higher than current quote of symbol.
+08/12/2026 10:29:04.631 | Info | SHUTDOWN DIAGNOSTIC | Phase=OnStop ENTER | Time=2026-12-08T10:29:04.8824704Z
+08/12/2026 10:29:04.631 | Info | SHUTDOWN DIAGNOSTIC | Phase=WINDOW CLEANUP START | Elapsed=00:00:00.0000250
+08/12/2026 10:29:04.631 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG REGISTRY SAVE START | Elapsed=00:00:00.0006086
+08/12/2026 10:29:04.819 | Info | STORAGE SAVE SUCCESS | File=FVG Registry | Records=9187 | Backup=True
+08/12/2026 10:29:04.819 | Info | FVG REGISTRY SAVED | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Records=9187 | FileExists=True | Bytes=3374473
+08/12/2026 10:29:04.819 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG REGISTRY SAVE END | Elapsed=00:00:00.1920750
+08/12/2026 10:29:04.819 | Info | SHUTDOWN DIAGNOSTIC | Phase=TRADE ENTRY SAVE START | Elapsed=00:00:00.1920815
+08/12/2026 10:29:04.834 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=112 | Backup=True
+08/12/2026 10:29:04.834 | Info | TRADE ENTRY SIGNALS SAVED | Count=112 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+08/12/2026 10:29:04.850 | Info | STORAGE SAVE SUCCESS | File=Possible Candidate Signals | Records=87 | Backup=True
+08/12/2026 10:29:04.850 | Info | SHUTDOWN DIAGNOSTIC | Phase=TRADE ENTRY SAVE END | Elapsed=00:00:00.2147237
+08/12/2026 10:29:04.850 | Info | SHUTDOWN DIAGNOSTIC | Phase=WINDOW CLEANUP END | Elapsed=00:00:00.2147797
+08/12/2026 10:29:04.850 | Info | Custom FVG Detector Engine stopped. FVG alerts generated this session: 0
+08/12/2026 10:29:04.850 | Info | SHUTDOWN DIAGNOSTIC | Phase=OnStop EXIT | Elapsed=00:00:00.2150559
+08/12/2026 10:29:25.194 | Info | CBot instance [Custom FVGs Detector Engine, SOLUSD, Month1] stopped by user.
