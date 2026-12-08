@@ -11485,6 +11485,9 @@ public partial class CustomFVGsDetectorEngine : Robot
         string symbolName,
         TimeFrame htfTimeFrame)
     {
+        System.Diagnostics.Stopwatch totalWatch =
+            System.Diagnostics.Stopwatch.StartNew();
+
         string key =
             $"{symbolName}|{htfTimeFrame.Name}";
 
@@ -11495,32 +11498,47 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-        FvgRecord activeRecord = FindLatestActiveFvg(symbolName, htfTimeFrame);
+        System.Diagnostics.Stopwatch lookupWatch =
+            System.Diagnostics.Stopwatch.StartNew();
+
+        FvgRecord activeRecord =
+            FindLatestActiveFvg(symbolName, htfTimeFrame);
+
+        lookupWatch.Stop();
 
         if (activeRecord == null)
         {
             textBlock.Text = "—";
             textBlock.ForegroundColor = Color.LightGray;
-            textBlock.BackgroundColor =
-                Color.FromHex("#0F0F0F");
+            textBlock.BackgroundColor = Color.FromHex("#0F0F0F");
             return;
         }
 
-        // Update the ERL cell's saved swept state.
+        System.Diagnostics.Stopwatch sweptWatch =
+            System.Diagnostics.Stopwatch.StartNew();
+
         UpdateDashboardErlSweptCell(
             symbolName,
             htfTimeFrame,
             textBlock,
             activeRecord);
 
-        // Use the same target provenance as signal validation.
-        if (!TryGetDisplayErlTarget(
+        sweptWatch.Stop();
+
+        System.Diagnostics.Stopwatch targetWatch =
+            System.Diagnostics.Stopwatch.StartNew();
+
+        bool hasTarget = TryGetDisplayErlTarget(
             activeRecord,
             out double target,
             out bool isFrozen,
             out bool isSwept,
             out DateTime? sweptTime,
-            out string source))
+            out string source);
+
+        targetWatch.Stop();
+
+        if (!hasTarget)
         {
             textBlock.Text = "—";
             textBlock.ForegroundColor = Color.LightGray;
@@ -11547,8 +11565,12 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-        Symbol symbol =
-            Symbols.GetSymbol(symbolName);
+        System.Diagnostics.Stopwatch symbolWatch =
+            System.Diagnostics.Stopwatch.StartNew();
+
+        Symbol symbol = Symbols.GetSymbol(symbolName);
+
+        symbolWatch.Stop();
 
         if (symbol == null)
             return;
@@ -11558,19 +11580,31 @@ public partial class CustomFVGsDetectorEngine : Robot
                 $"F{symbol.Digits}",
                 System.Globalization.CultureInfo.InvariantCulture);
 
-        textBlock.ForegroundColor =
-            Color.White;
+        textBlock.ForegroundColor = Color.White;
 
         textBlock.BackgroundColor =
             activeRecord.Formation.Direction ==
                 FvgDirection.Bullish
-                    ? Color.FromArgb(
-                        255, 35, 125, 70)
-                    : Color.FromArgb(
-                        255, 150, 50, 55);
+                    ? Color.FromArgb(255, 35, 125, 70)
+                    : Color.FromArgb(255, 150, 50, 55);
 
         textBlock.Padding = new Thickness(0, 0, 0, 0);
         textBlock.Margin = new Thickness(0, 0, 0, 0);
+
+        totalWatch.Stop();
+
+        if (totalWatch.ElapsedMilliseconds >= 100)
+        {
+            Print(
+                $"SLOW TP DASHBOARD CELL | " +
+                $"Symbol={symbolName} | " +
+                $"Timeframe={htfTimeFrame.Name} | " +
+                $"FindFVG={lookupWatch.ElapsedMilliseconds}ms | " +
+                $"SweptCheck={sweptWatch.ElapsedMilliseconds}ms | " +
+                $"Target={targetWatch.ElapsedMilliseconds}ms | " +
+                $"SymbolLookup={symbolWatch.ElapsedMilliseconds}ms | " +
+                $"Total={totalWatch.ElapsedMilliseconds}ms");
+        }
     }
 
     private void AddDashboardText(
