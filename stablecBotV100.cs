@@ -11440,6 +11440,9 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         UpdateFvgDashboard();
 
+        // Immediately populate spread cells after rebuilding.
+        UpdateDashboardSpreadValues();
+
         ProcessDashboardCellFlashes();
 
         Print(
@@ -12605,8 +12608,9 @@ public partial class CustomFVGsDetectorEngine : Robot
 
                 spreadWatchlistOrder[symbolName] = i;
 
-                Symbol symbol =
-                    Symbols.GetSymbol(symbolName);
+                _dashboardSymbolCache.TryGetValue(
+                    symbolName,
+                    out Symbol symbol);
 
                 if (symbol == null ||
                     symbol.PipSize <= 0 ||
