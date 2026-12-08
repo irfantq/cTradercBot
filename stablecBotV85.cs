@@ -4820,7 +4820,18 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         // Recheck all recovery pairs because the loaded series
         // may be either an LTF series or an HTF target series.
+        System.Diagnostics.Stopwatch recoveryStopwatch =
+        System.Diagnostics.Stopwatch.StartNew();
+
         ProcessRecoveryForAllLoadedLtfBars();
+
+        recoveryStopwatch.Stop();
+
+        Print(
+            $"RECOVERY HISTORY SCAN PERFORMANCE | " +
+            $"Series={key} | " +
+            $"Duration={recoveryStopwatch.ElapsedMilliseconds}ms");
+
         StartRecoveryHistoryLoading();
     }
 
@@ -5610,6 +5621,9 @@ public partial class CustomFVGsDetectorEngine : Robot
         if (args?.Bars == null || args.Count <= 0)
             return;
 
+        System.Diagnostics.Stopwatch rebuildStopwatch =
+        System.Diagnostics.Stopwatch.StartNew();
+
         string key = GetSeriesKey(
             args.Bars.SymbolName,
             args.Bars.TimeFrame);
@@ -5624,6 +5638,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         engine.ProcessClosedBarsThrough(
             args.Bars.Count - 2);
 
+        rebuildStopwatch.Stop();
+
         _marketStructureBySeries[key] = engine;
 
         Print(
@@ -5631,6 +5647,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Symbol={args.Bars.SymbolName} | " +
             $"TimeFrame={args.Bars.TimeFrame.Name} | " +
             $"Added={args.Count} | " +
+            $"Duration={rebuildStopwatch.ElapsedMilliseconds}ms | " +
             $"ProcessedBars={engine.LastProcessedIndex + 1}");
     }
 
