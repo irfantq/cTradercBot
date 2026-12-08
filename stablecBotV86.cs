@@ -784,6 +784,9 @@ public partial class CustomFVGsDetectorEngine : Robot
     private DateTime _lastDashboardSpreadUpdateTime =
         DateTime.MinValue;
 
+    private int _dashboardSpreadUpdateIndex = 0;    
+    private const int DashboardSpreadBatchSize = 5;
+
     private const int DashboardSpreadUpdateIntervalSeconds = 10;
 
     // -------------------------------------------------
@@ -2027,6 +2030,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         // -------------------------------------------------
 
         ProcessFvgDashboard();
+
+        UpdateDashboardSpreadValues();
 
         ProcessScheduledTradeEntryValidityChecks();
 
@@ -9044,12 +9049,30 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private void UpdateDashboardSpreadValues()
     {
-        if (_dashboardWatchlistSymbols == null)
-            return;
-
-        foreach (string symbolName in
-                 _dashboardWatchlistSymbols)
+        if (_dashboardWatchlistSymbols == null ||
+            _dashboardWatchlistSymbols.Count == 0)
         {
+            _dashboardSpreadUpdateIndex = 0;
+            return;
+        }
+
+        int count = _dashboardWatchlistSymbols.Count;
+        int processed = 0;
+
+        while (processed < DashboardSpreadBatchSize &&
+               processed < count)
+        {
+            if (_dashboardSpreadUpdateIndex >= count)
+                _dashboardSpreadUpdateIndex = 0;
+
+            string symbolName =
+                _dashboardWatchlistSymbols[
+                    _dashboardSpreadUpdateIndex];
+
+            _dashboardSpreadUpdateIndex++;
+
+            processed++;
+
             if (!_dashboardSpreadTexts.TryGetValue(
                     symbolName,
                     out TextBlock spreadText))
@@ -9066,10 +9089,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                 symbol.Bid <= 0)
             {
                 spreadText.Text = "—";
-
-                spreadText.ForegroundColor =
-                    Color.LightGray;
-
+                spreadText.ForegroundColor = Color.LightGray;
                 spreadText.BackgroundColor =
                     Color.FromHex("#0F0F0F");
 
@@ -9087,25 +9107,20 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             if (spreadPips > 3.0)
             {
-                spreadText.ForegroundColor =
-                    Color.White;
-
+                spreadText.ForegroundColor = Color.White;
                 spreadText.BackgroundColor =
-                    Color.FromArgb(
-                        255,
-                        150,
-                        50,
-                        55);
+                    Color.FromArgb(255, 150, 50, 55);
             }
             else
             {
-                spreadText.ForegroundColor =
-                    Color.LightGray;
-
+                spreadText.ForegroundColor = Color.LightGray;
                 spreadText.BackgroundColor =
                     Color.FromHex("#0F0F0F");
             }
         }
+
+        if (_dashboardSpreadUpdateIndex >= count)
+            _dashboardSpreadUpdateIndex = 0;
     }
 
     private void AddDashboardTrappedOrderflowCell(
@@ -13015,16 +13030,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         // Spread is informational only, and does not need
         // to be recalculated on every Dashboard refresh.
-        if (Server.Time - _lastDashboardSpreadUpdateTime >=
-            TimeSpan.FromSeconds(
-                DashboardSpreadUpdateIntervalSeconds))
-        {
-            _lastDashboardSpreadUpdateTime =
-                Server.Time;
-
-            UpdateDashboardSpreadValues();
-        }
-
+        
+        // Spread values are refreshed separately in small batches.
 
         spreadMs = dashboardSection.ElapsedMilliseconds;
         dashboardSection.Restart();
