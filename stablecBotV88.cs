@@ -9508,8 +9508,21 @@ public partial class CustomFVGsDetectorEngine : Robot
         FvgFormation fvg =
             record.Formation;
 
+        System.Diagnostics.Stopwatch symbolLookupWatch =
+        System.Diagnostics.Stopwatch.StartNew();
+
         Symbol symbol =
             Symbols.GetSymbol(fvg.SymbolName);
+
+        symbolLookupWatch.Stop();
+
+        if (symbolLookupWatch.ElapsedMilliseconds >= 100)
+        {
+            Print(
+                $"SLOW DASHBOARD SYMBOL LOOKUP | " +
+                $"Symbol={fvg.SymbolName} | " +
+                $"Duration={symbolLookupWatch.ElapsedMilliseconds}ms");
+        }
 
         if (symbol == null)
             return "—";
