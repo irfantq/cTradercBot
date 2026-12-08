@@ -9575,7 +9575,6 @@ public partial class CustomFVGsDetectorEngine : Robot
             row,
             column);
     }
-    
 
     private string GetTriggeredPriceAlertDashboardText(
         FvgRecord record)
@@ -9587,47 +9586,41 @@ public partial class CustomFVGsDetectorEngine : Robot
             return "—";
         }
 
-        FvgFormation fvg =
-            record.Formation;
+        FvgFormation fvg = record.Formation;
 
-        System.Diagnostics.Stopwatch symbolLookupWatch =
-        System.Diagnostics.Stopwatch.StartNew();
-
-        Symbol symbol =
-            Symbols.GetSymbol(fvg.SymbolName);
-
-        symbolLookupWatch.Stop();
-
-        if (symbolLookupWatch.ElapsedMilliseconds >= 100)
-        {
-            Print(
-                $"SLOW DASHBOARD SYMBOL LOOKUP | " +
-                $"Symbol={fvg.SymbolName} | " +
-                $"Duration={symbolLookupWatch.ElapsedMilliseconds}ms");
-        }
-
-        if (symbol == null)
-            return "—";
-
-        double alertPrice = 0;
-
-        string fvgDirectionText = "—";
+        double alertPrice;
+        string fvgDirectionText;
 
         if (fvg.Direction == FvgDirection.Bullish)
         {
             alertPrice = fvg.UpperPrice;
             fvgDirectionText = "Bull";
         }
-        else if (fvg.Direction == FvgDirection.Bearish)
+        else
         {
             alertPrice = fvg.LowerPrice;
             fvgDirectionText = "Bear";
         }
 
+        int digits = -1;
+
+        if (record.PriceAlertId.HasValue)
+        {
+            PriceAlert alert =
+                PriceAlerts.Find(record.PriceAlertId.Value);
+
+            if (alert != null && alert.Symbol != null)
+                digits = alert.Symbol.Digits;
+        }
+
         string precisePrice =
-            alertPrice.ToString(
-                $"F{symbol.Digits}",
-                System.Globalization.CultureInfo.InvariantCulture);
+            digits >= 0
+                ? alertPrice.ToString(
+                    $"F{digits}",
+                    System.Globalization.CultureInfo.InvariantCulture)
+                : alertPrice.ToString(
+                    "G",
+                    System.Globalization.CultureInfo.InvariantCulture);
 
         return
             $"{GetShortTimeframeLabel(fvg.TimeFrame)} " +
