@@ -42,6 +42,7 @@ public partial class CustomFVGsDetectorEngine : Robot
     // cBot Data Storage Recovery Controls
     // Stage 5: Storage Recovery State.
     private bool _storageRecoveryFailed;
+    private bool _isStopping;
     private bool _storageWriteFailed;
     private bool _recoverySignalRebuildPending;
 
@@ -2372,6 +2373,7 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     protected override void OnStop()
     {
+        _isStopping = true;
         
         System.Diagnostics.Stopwatch shutdownWatch =
             System.Diagnostics.Stopwatch.StartNew();
@@ -4685,6 +4687,10 @@ public partial class CustomFVGsDetectorEngine : Robot
         
     private void StartRecoveryHistoryLoading()
     {
+        // if cBot is Stopping / Shutting Down
+        if (_isStopping)
+            return;
+
         if (_recoveryHistoryLoadsInProgress.Count > 0)
             return;
 
@@ -4762,6 +4768,10 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private void RequestRecoveryHistoryLoad(Bars bars)
     {
+        // if cBot is Stopping / Shutting Down
+        if (_isStopping)
+            return;
+
         if (bars == null)
             return;
 
@@ -4793,6 +4803,10 @@ public partial class CustomFVGsDetectorEngine : Robot
     private void OnRecoveryHistoryLoadCompleted(
         BarsHistoryLoadedEventArgs args)
     {
+        // if cBot is Stopping / Shutting Down
+        if (_isStopping)
+            return;
+
         if (args?.Bars == null)
             return;
 
@@ -5623,6 +5637,10 @@ public partial class CustomFVGsDetectorEngine : Robot
     private void OnFvgBarsHistoryLoaded(
         BarsHistoryLoadedEventArgs args)
     {
+        // if cBot is Stopping / Shutting Down
+        if (_isStopping)
+            return;
+
         if (args?.Bars == null || args.Count <= 0)
             return;
 
@@ -5690,6 +5708,10 @@ public partial class CustomFVGsDetectorEngine : Robot
     
     private void OnFvgBarsBarClosed(BarClosedEventArgs args)
     {
+        // if cBot is Stopping / Shutting Down
+        if (_isStopping)
+            return;
+
         Bars bars = args?.Bars;
 
         if (bars == null || bars.Count < 3)
