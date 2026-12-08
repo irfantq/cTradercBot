@@ -777,7 +777,7 @@ public partial class CustomFVGsDetectorEngine : Robot
     private DateTime _lastDashboardUpdateTime =
         DateTime.MinValue;
 
-    private const int DashboardUpdateIntervalSeconds = 60;
+    private const int DashboardUpdateIntervalSeconds = 30;
 
     // Spread is informational only.
     // Refresh it once every 15 seconds.
@@ -13370,6 +13370,9 @@ public partial class CustomFVGsDetectorEngine : Robot
         string symbolName,
         TimeFrame timeFrame)
     {
+        System.Diagnostics.Stopwatch totalWatch =
+            System.Diagnostics.Stopwatch.StartNew();
+
         string key =
             GetPriceAlertDashboardKey(
                 symbolName,
@@ -13382,17 +13385,25 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-        // Use the same latest active FVG selector
-        // as the HTF IRL FVG dashboard cell.
+        System.Diagnostics.Stopwatch lookupWatch =
+            System.Diagnostics.Stopwatch.StartNew();
+
         FvgRecord selectedRecord =
             FindLatestActiveFvg(
                 symbolName,
                 timeFrame);
 
+        lookupWatch.Stop();
+
+        long formattingMs = 0;
+
         if (selectedRecord != null &&
             selectedRecord.PriceAlertTriggered &&
             selectedRecord.PriceAlertTriggeredTime.HasValue)
         {
+            System.Diagnostics.Stopwatch formattingWatch =
+                System.Diagnostics.Stopwatch.StartNew();
+
             priceAlertText.Text =
                 GetTriggeredPriceAlertDashboardText(
                     selectedRecord);
@@ -13402,6 +13413,10 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             priceAlertText.TextAlignment =
                 TextAlignment.Left;
+
+            formattingWatch.Stop();
+            formattingMs =
+                formattingWatch.ElapsedMilliseconds;
         }
         else
         {
@@ -13412,6 +13427,19 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             priceAlertText.TextAlignment =
                 TextAlignment.Center;
+        }
+
+        totalWatch.Stop();
+
+        if (totalWatch.ElapsedMilliseconds >= 100)
+        {
+            Print(
+                $"SLOW PRICE ALERT DASHBOARD CELL | " +
+                $"Symbol={symbolName} | " +
+                $"Timeframe={timeFrame.Name} | " +
+                $"Lookup={lookupWatch.ElapsedMilliseconds}ms | " +
+                $"Formatting={formattingMs}ms | " +
+                $"Total={totalWatch.ElapsedMilliseconds}ms");
         }
     }
 
