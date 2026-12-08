@@ -2020,7 +2020,13 @@ public partial class CustomFVGsDetectorEngine : Robot
             {
                 _lastReconciliationTime = Server.Time;
 
+
+                var sectionWatch2 = System.Diagnostics.Stopwatch.StartNew();
+
                 ReconcileClosedBars();
+
+                LogSlowTimerSection("Reconciliation", sectionWatch2);
+                
             }
         }
 
@@ -2028,19 +2034,49 @@ public partial class CustomFVGsDetectorEngine : Robot
         // 2. FVG registry status
         // -------------------------------------------------
 
+        var sectionWatch3 = System.Diagnostics.Stopwatch.StartNew();
+
         ProcessFvgRegistryStatus();
+
+        LogSlowTimerSection("RegistryStatus", sectionWatch3);
 
         // -------------------------------------------------
         // 3. Stage 65 dashboard
         // -------------------------------------------------
 
+
+
+        var sectionWatch4 = System.Diagnostics.Stopwatch.StartNew();
+
         ProcessFvgDashboard();
+
+        LogSlowTimerSection("Dashboard", sectionWatch4);
+
+
+
+        var sectionWatch5 = System.Diagnostics.Stopwatch.StartNew();
 
         UpdateDashboardSpreadValues();
 
+        LogSlowTimerSection("SpreadUpdate", sectionWatch5);
+
+
+
+        var sectionWatch6 = System.Diagnostics.Stopwatch.StartNew();
+
         ProcessScheduledTradeEntryValidityChecks();
 
+        LogSlowTimerSection("TradeEntryChecks", sectionWatch6);
+
+        
+
+        var sectionWatch7 = System.Diagnostics.Stopwatch.StartNew();
+
         ProcessScheduledPossibleCandidateValidityChecks();
+
+        LogSlowTimerSection("CandidateChecks", sectionWatch7);
+
+
 
         // Remove expired cell flashes.
         ProcessDashboardCellFlashes();
@@ -2052,7 +2088,14 @@ public partial class CustomFVGsDetectorEngine : Robot
         DateTime priceAlertStartUtc = DateTime.UtcNow;
         int pendingAlertsBefore = _pendingPriceAlertFvgKeys.Count;
 
+
+        var sectionWatch8 = System.Diagnostics.Stopwatch.StartNew();
+
         ProcessQueuedPriceAlerts();
+
+        LogSlowTimerSection("PriceAlertQueue", sectionWatch8);
+
+        
 
         double priceAlertDuration =
             (DateTime.UtcNow - priceAlertStartUtc).TotalSeconds;
@@ -2070,13 +2113,24 @@ public partial class CustomFVGsDetectorEngine : Robot
         // 5. Sequential FVG email queue
         // -------------------------------------------------
 
+        
+        var sectionWatch9 = System.Diagnostics.Stopwatch.StartNew();
+
         ProcessFvgEmailQueue();
+
+        LogSlowTimerSection("FvgEmailQueue", sectionWatch9);
 
         // -------------------------------------------------
         // 6. Sequential Trade Entry email queue
         // -------------------------------------------------
 
+        
+        var sectionWatch10 = System.Diagnostics.Stopwatch.StartNew();
+
         ProcessTradeEntryEmailQueue();
+
+        LogSlowTimerSection("TradeEntryEmailQueue", sectionWatch10);
+
 
 
         TimeSpan timerDuration =
@@ -11565,25 +11619,9 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-        int digits = -1;
-
-        if (activeRecord.PriceAlertId.HasValue)
-        {
-            PriceAlert alert =
-                PriceAlerts.Find(activeRecord.PriceAlertId.Value);
-
-            if (alert != null && alert.Symbol != null)
-                digits = alert.Symbol.Digits;
-        }
-
-        textBlock.Text =
-            digits >= 0
-                ? target.ToString(
-                    $"F{digits}",
-                    System.Globalization.CultureInfo.InvariantCulture)
-                : target.ToString(
-                    "G",
-                    System.Globalization.CultureInfo.InvariantCulture);
+        textBlock.Text = target.ToString(
+            "G",
+            System.Globalization.CultureInfo.InvariantCulture);
 
         textBlock.ForegroundColor = Color.White;
 
@@ -13937,5 +13975,20 @@ public partial class CustomFVGsDetectorEngine : Robot
         return direction == FvgDirection.Bullish
             ? "Bullish 🟩" 
             : "Bearish 🟥";
+    }
+
+    private void LogSlowTimerSection(
+        string section,
+        System.Diagnostics.Stopwatch watch)
+    {
+        watch.Stop();
+
+        if (watch.ElapsedMilliseconds >= 100)
+        {
+            Print(
+                $"SLOW TIMER SECTION | " +
+                $"Section={section} | " +
+                $"Duration={watch.ElapsedMilliseconds}ms");
+        }
     }
 }
