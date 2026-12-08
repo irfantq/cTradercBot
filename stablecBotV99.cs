@@ -1148,7 +1148,8 @@ public partial class CustomFVGsDetectorEngine : Robot
     private void OnFvgPriceAlertTriggered(
         PriceAlertTriggeredEventArgs args)
     {
-        if (!EnableFvgPriceAlerts ||
+        if (_isStopping ||
+            !EnableFvgPriceAlerts ||
             args == null ||
             args.PriceAlert == null)
         {
@@ -2008,7 +2009,7 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     protected override void OnTimer()
     {
-        if (!_startupCompleted)
+        if (_isStopping || !_startupCompleted)
             return;
 
         DateTime timerStartedUtc = DateTime.UtcNow;
@@ -2058,11 +2059,20 @@ public partial class CustomFVGsDetectorEngine : Robot
 
 
 
+
         var sectionWatch5 = System.Diagnostics.Stopwatch.StartNew();
 
-        UpdateDashboardSpreadValues();
+        if (Server.Time - _lastDashboardSpreadUpdateTime >=
+            TimeSpan.FromSeconds(
+                DashboardSpreadUpdateIntervalSeconds))
+        {
+            _lastDashboardSpreadUpdateTime = Server.Time;
+
+            UpdateDashboardSpreadValues();
+        }
 
         LogSlowTimerSection("SpreadUpdate", sectionWatch5);
+
 
 
 
@@ -2436,7 +2446,20 @@ public partial class CustomFVGsDetectorEngine : Robot
     protected override void OnStop()
     {
         _isStopping = true;
-        
+
+        Timer.Stop();
+
+        PriceAlerts.Triggered -= OnFvgPriceAlertTriggered;
+
+        foreach (Bars bars in _barsBySeries.Values)
+        {
+            if (bars == null)
+                continue;
+
+            bars.BarClosed -= OnFvgBarsBarClosed;
+            bars.HistoryLoaded -= OnFvgBarsHistoryLoaded;
+        }
+
         System.Diagnostics.Stopwatch shutdownWatch =
             System.Diagnostics.Stopwatch.StartNew();
 
@@ -2462,14 +2485,6 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
 
             _fvgInformationWindow = null;
-        }
-
-        foreach (Bars bars in _barsBySeries.Values)
-        {
-            if (bars == null)
-                continue;
-
-            bars.BarClosed -= OnFvgBarsBarClosed;
         }
 
         if (_storageRecoveryFailed)
@@ -2639,8 +2654,6 @@ public partial class CustomFVGsDetectorEngine : Robot
         _dashboardWatchlistSymbols.Clear();
 
         _selectedDashboardSymbol = null;
-
-        PriceAlerts.Triggered -= OnFvgPriceAlertTriggered;
 
         Print(
             $"Custom FVG Detector Engine stopped. " +
@@ -8727,6 +8740,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         _dashboardWatchlistSymbols = GetDashboardSymbols();
 
+        InitializeDashboardSymbolCache();
+
         List<string> symbols = new List<string>(_dashboardWatchlistSymbols);
 
         _fvgDashboard = new StackPanel
@@ -8969,6 +8984,43 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Rows={symbols.Count + 1}");
     }
 
+    private void InitializeDashboardSymbolCache()
+    {
+        _dashboardSymbolCache.Clear();
+
+        if (_dashboardWatchlistSymbols == null ||
+            _dashboardWatchlistSymbols.Count == 0)
+        {
+            return;
+        }
+
+        System.Diagnostics.Stopwatch watch =
+            System.Diagnostics.Stopwatch.StartNew();
+
+        Symbol[] resolvedSymbols =
+            Symbols.GetSymbols(
+                _dashboardWatchlistSymbols.ToArray());
+
+        if (resolvedSymbols != null)
+        {
+            foreach (Symbol symbol in resolvedSymbols)
+            {
+                if (symbol == null)
+                    continue;
+
+                _dashboardSymbolCache[symbol.Name] = symbol;
+            }
+        }
+
+        watch.Stop();
+
+        Print(
+            $"DASHBOARD SYMBOL CACHE INITIALIZED | " +
+            $"Requested={_dashboardWatchlistSymbols.Count} | " +
+            $"Resolved={_dashboardSymbolCache.Count} | " +
+            $"Duration={watch.ElapsedMilliseconds}ms");
+    }
+
     private void ConfigureDashboardColumnWidths(
         Grid grid)
     {
@@ -9187,33 +9239,19 @@ public partial class CustomFVGsDetectorEngine : Robot
             textBlock.VerticalAlignment = VerticalAlignment.Center;
         }
     }
-
+        
     private void UpdateDashboardSpreadValues()
     {
         if (_dashboardWatchlistSymbols == null ||
             _dashboardWatchlistSymbols.Count == 0)
         {
-            _dashboardSpreadUpdateIndex = 0;
             return;
         }
 
-        int count = _dashboardWatchlistSymbols.Count;
-        int processed = 0;
+        int updated = 0;
 
-        while (processed < DashboardSpreadBatchSize &&
-               processed < count)
+        foreach (string symbolName in _dashboardWatchlistSymbols)
         {
-            if (_dashboardSpreadUpdateIndex >= count)
-                _dashboardSpreadUpdateIndex = 0;
-
-            string symbolName =
-                _dashboardWatchlistSymbols[
-                    _dashboardSpreadUpdateIndex];
-
-            _dashboardSpreadUpdateIndex++;
-
-            processed++;
-
             if (!_dashboardSpreadTexts.TryGetValue(
                     symbolName,
                     out TextBlock spreadText))
@@ -9223,29 +9261,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             if (!_dashboardSymbolCache.TryGetValue(
                     symbolName,
-                    out Symbol symbol))
-            {
-                var symbolLookupWatch =
-                    System.Diagnostics.Stopwatch.StartNew();
-
-                symbol = Symbols.GetSymbol(symbolName);
-
-                symbolLookupWatch.Stop();
-
-                if (symbolLookupWatch.ElapsedMilliseconds >= 100)
-                {
-                    Print(
-                        $"SLOW DASHBOARD SYMBOL RESOLUTION | " +
-                        $"Symbol={symbolName} | " +
-                        $"Duration={symbolLookupWatch.ElapsedMilliseconds}ms | " +
-                        $"CachedSymbols={_dashboardSymbolCache.Count}");
-                }
-
-                if (symbol != null)
-                    _dashboardSymbolCache[symbolName] = symbol;
-            }
-
-            if (symbol == null ||
+                    out Symbol symbol) ||
+                symbol == null ||
                 symbol.PipSize <= 0 ||
                 symbol.Ask <= 0 ||
                 symbol.Bid <= 0)
@@ -9259,8 +9276,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
 
             double spreadPips =
-                (symbol.Ask - symbol.Bid) /
-                symbol.PipSize;
+                (symbol.Ask - symbol.Bid) / symbol.PipSize;
 
             spreadText.Text =
                 spreadPips.ToString(
@@ -9279,10 +9295,13 @@ public partial class CustomFVGsDetectorEngine : Robot
                 spreadText.BackgroundColor =
                     Color.FromHex("#0F0F0F");
             }
+
+            updated++;
         }
 
-        if (_dashboardSpreadUpdateIndex >= count)
-            _dashboardSpreadUpdateIndex = 0;
+        Print(
+            $"DASHBOARD SPREAD REFRESH COMPLETE | " +
+            $"Symbols={updated}/{_dashboardWatchlistSymbols.Count}");
     }
 
     private void AddDashboardTrappedOrderflowCell(
@@ -9474,17 +9493,17 @@ public partial class CustomFVGsDetectorEngine : Robot
             secondaryTimeFrameOverlap)
         {
             displayText =
-                $"{primaryLabel}+{secondaryLabel} {directionLabel}";
+                $"❗ {primaryLabel}+{secondaryLabel} {directionLabel}";
         }
         else if (primaryTimeFrameOverlap)
         {
             displayText =
-                $"{primaryLabel} {directionLabel}";
+                $"❗ {primaryLabel} {directionLabel}";
         }
         else
         {
             displayText =
-                $"{secondaryLabel} {directionLabel}";
+                $"❗ {secondaryLabel} {directionLabel}";
         }
 
         return true;
