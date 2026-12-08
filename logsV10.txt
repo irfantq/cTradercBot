@@ -258,3 +258,20 @@
 08/12/2026 11:14:00.072 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=0ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
 08/12/2026 11:14:27.072 | Info | FVG PRICE ALERT ERROR | Symbol=XAUUSD | Timeframe=Monthly | Price=3819.42 | Error=Price must be lower than current quote of symbol.
 08/12/2026 11:14:30.072 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+08/12/2026 11:15:00.072 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+08/12/2026 11:15:30.072 | Info | DASHBOARD PERFORMANCE | Total=2ms | Spread=0ms | FVGCells=0ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+08/12/2026 11:15:39.352 | Info | SHUTDOWN DIAGNOSTIC | Phase=OnStop ENTER | Time=2026-12-08T11:15:39.4813925Z
+08/12/2026 11:15:39.352 | Info | SHUTDOWN DIAGNOSTIC | Phase=WINDOW CLEANUP START | Elapsed=00:00:00.0000301
+08/12/2026 11:15:39.352 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG REGISTRY SAVE START | Elapsed=00:00:00.0006725
+08/12/2026 11:15:39.539 | Info | STORAGE SAVE SUCCESS | File=FVG Registry | Records=9191 | Backup=True
+08/12/2026 11:15:39.555 | Info | FVG REGISTRY SAVED | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Records=9191 | FileExists=True | Bytes=3376232
+08/12/2026 11:15:39.555 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG REGISTRY SAVE END | Elapsed=00:00:00.1931691
+08/12/2026 11:15:39.555 | Info | SHUTDOWN DIAGNOSTIC | Phase=TRADE ENTRY SAVE START | Elapsed=00:00:00.1931728
+08/12/2026 11:15:39.555 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=111 | Backup=True
+08/12/2026 11:15:39.555 | Info | TRADE ENTRY SIGNALS SAVED | Count=111 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+08/12/2026 11:15:39.570 | Info | STORAGE SAVE SUCCESS | File=Possible Candidate Signals | Records=83 | Backup=True
+08/12/2026 11:15:39.570 | Info | SHUTDOWN DIAGNOSTIC | Phase=TRADE ENTRY SAVE END | Elapsed=00:00:00.2154274
+08/12/2026 11:15:39.570 | Info | SHUTDOWN DIAGNOSTIC | Phase=WINDOW CLEANUP END | Elapsed=00:00:00.2154766
+08/12/2026 11:15:39.570 | Info | Custom FVG Detector Engine stopped. FVG alerts generated this session: 0
+08/12/2026 11:15:39.570 | Info | SHUTDOWN DIAGNOSTIC | Phase=OnStop EXIT | Elapsed=00:00:00.2157485
+08/12/2026 11:16:57.649 | Info | CBot instance [Custom FVGs Detector Engine, SOLUSD, Month1] stopped by user.
