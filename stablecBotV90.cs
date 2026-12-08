@@ -42,6 +42,7 @@ public partial class CustomFVGsDetectorEngine : Robot
     // cBot Data Storage Recovery Controls
     // Stage 5: Storage Recovery State.
     private bool _storageRecoveryFailed;
+    private static readonly object _storageWriteLock = new object();
     private bool _isStopping;
     private bool _storageWriteFailed;
     private bool _recoverySignalRebuildPending;
@@ -2945,9 +2946,25 @@ public partial class CustomFVGsDetectorEngine : Robot
         return true;
     }
 
+    private void SaveStorageLinesAtomically(
+        string filePath,
+        List<string> lines,
+        Func<string[], bool> validator,
+        string description)
+    {
+        lock (_storageWriteLock)
+        {
+            SaveStorageLinesAtomicallyCore(
+                filePath,
+                lines,
+                validator,
+                description);
+        }
+    }
+
     // Write a complete new file without overwriting the previous
     // valid file until the new file has been flushed and verified.
-    private void SaveStorageLinesAtomically(
+    private void SaveStorageLinesAtomicallyCore(
         string filePath,
         List<string> lines,
         Func<string[], bool> validator,
