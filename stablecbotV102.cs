@@ -9549,8 +9549,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         if (double.IsNaN(primaryBoundary) ||
             double.IsInfinity(primaryBoundary) ||
-            double.IsNaN(target) ||
-            double.IsInfinity(target))
+            double.IsNaN(bodyExtreme.Value) ||
+            double.IsInfinity(bodyExtreme.Value))
         {
             return false;
         }
