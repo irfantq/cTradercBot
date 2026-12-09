@@ -737,9 +737,14 @@ public partial class CustomFVGsDetectorEngine : Robot
         _dashboardBiasAlignmentTexts =
             new Dictionary<string, TextBlock>();
 
-    private readonly Dictionary<string, TextBlock>
+    private readonly Dictionary<string, Button>
         _dashboardTrappedOrderflowTexts =
-            new Dictionary<string, TextBlock>();
+            new Dictionary<string, Button>();
+
+    private Window _trappedOrderflowDetailWindow;
+    private TextBlock _trappedOrderflowDetailText;
+    private string _trappedOrderflowDetailSymbol;
+    private TimeFrame _trappedOrderflowDetailTimeFrame;
 
     private sealed class TrappedOrderflowCacheEntry
     {
@@ -2793,6 +2798,23 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
 
         _tradeEntryDetailText = null;
+
+        if (_trappedOrderflowDetailWindow != null)
+        {
+            try
+            {
+                _trappedOrderflowDetailWindow.Close();
+            }
+            catch
+            {
+                // Ignore errors during shutdown.
+            }
+
+            _trappedOrderflowDetailWindow = null;
+        }
+
+        _trappedOrderflowDetailText = null;
+        _trappedOrderflowDetailSymbol = null;
 
         if (_possibleCandidateDetailWindow != null)
         {
@@ -10228,7 +10250,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         string symbolName,
         TimeFrame primaryTimeFrame)
     {
-        TextBlock textBlock = new TextBlock
+        Button button = new Button
         {
             Text = "—",
             Padding = new Thickness(3, 0, 3, 0),
@@ -10236,25 +10258,33 @@ public partial class CustomFVGsDetectorEngine : Robot
             FontWeight = FontWeight.Bold,
             ForegroundColor = Color.LightGray,
             BackgroundColor = Color.FromHex("#0F0F0F"),
+            BorderThickness = 0,
+            CornerRadius = 0,
             HorizontalAlignment = HorizontalAlignment.Stretch,
-            VerticalAlignment = VerticalAlignment.Center,
-            TextAlignment = TextAlignment.Center,
-            IsHitTestVisible = false
+            VerticalAlignment = VerticalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center
         };
 
-        string key =
-            $"{symbolName}|{primaryTimeFrame.Name}";
+        string key = $"{symbolName}|{primaryTimeFrame.Name}";
 
-        _dashboardTrappedOrderflowTexts[key] =
-            textBlock;
+        button.Click += args =>
+        {
+            ShowTrappedOrderflowDetails(
+                symbolName,
+                primaryTimeFrame);
+        };
 
-        Border border =
-            CreateDashboardCellBorder(textBlock);
+        _dashboardTrappedOrderflowTexts[key] = button;
 
         dashboardGrid.AddChild(
-            border,
+            CreateDashboardCellBorder(button),
             row,
             column);
+
+        UpdateDashboardTrappedOrderflowCell(
+            symbolName,
+            primaryTimeFrame);
     }
 
     private bool TryGetTrappedOrderflowResult(
@@ -10497,16 +10527,321 @@ public partial class CustomFVGsDetectorEngine : Robot
         return false;
     }
 
+    private List<FvgRecord> GetOpposingFvgOverlaps(
+        string symbolName,
+        TimeFrame opposingTimeFrame,
+        FvgDirection opposingDirection,
+        double rangeLow,
+        double rangeHigh)
+    {
+        List<FvgRecord> matches = new List<FvgRecord>();
+
+        string seriesKey =
+            GetSeriesKey(symbolName, opposingTimeFrame);
+
+        if (!_fvgRecordsBySeries.TryGetValue(
+                seriesKey,
+                out List<FvgRecord> records))
+        {
+            return matches;
+        }
+
+        foreach (FvgRecord record in records)
+        {
+            if (record == null ||
+                record.Formation == null ||
+                !record.IsActive ||
+                record.State != FvgLifecycleState.Active)
+            {
+                continue;
+            }
+
+            FvgFormation fvg = record.Formation;
+
+            if (fvg.TimeFrame != opposingTimeFrame ||
+                fvg.Direction != opposingDirection ||
+                !string.Equals(
+                    fvg.SymbolName,
+                    symbolName,
+                    StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (double.IsNaN(fvg.LowerPrice) ||
+                double.IsInfinity(fvg.LowerPrice) ||
+                double.IsNaN(fvg.UpperPrice) ||
+                double.IsInfinity(fvg.UpperPrice) ||
+                fvg.LowerPrice > fvg.UpperPrice)
+            {
+                continue;
+            }
+
+            bool overlaps =
+                fvg.LowerPrice <= rangeHigh &&
+                fvg.UpperPrice >= rangeLow;
+
+            if (overlaps)
+                matches.Add(record);
+        }
+
+        return matches;
+    }
+
+    private string FormatTrappedOrderflowDetails(
+        string symbolName,
+        TimeFrame primaryTimeFrame)
+    {
+        TimeFrame secondaryTimeFrame;
+
+        if (primaryTimeFrame == TimeFrame.Monthly)
+            secondaryTimeFrame = TimeFrame.Weekly;
+        else if (primaryTimeFrame == TimeFrame.Weekly)
+            secondaryTimeFrame = TimeFrame.Daily;
+        else if (primaryTimeFrame == TimeFrame.Daily)
+            secondaryTimeFrame = TimeFrame.Hour4;
+        else
+            return "Unsupported Trapped Orderflow timeframe.";
+
+        string result =
+            "TRAPPED ORDERFLOW DETAILS\n" +
+            "========================================\n\n" +
+            $"Symbol: {symbolName}\n" +
+            $"Primary HTF: {primaryTimeFrame.Name}\n" +
+            $"Secondary MTF: {secondaryTimeFrame.Name}\n\n";
+
+        FvgRecord primaryRecord =
+            FindLatestActiveFvg(
+                symbolName,
+                primaryTimeFrame);
+
+        if (primaryRecord == null ||
+            primaryRecord.Formation == null)
+        {
+            return result +
+                "MOST EXTREME HTF CLOSED CANDLE BODY\n" +
+                "----------------------------------------\n" +
+                "Not available - no active primary HTF FVG.\n\n" +
+                "ORDERFLOW STATUS\n" +
+                "Cannot determine.";
+        }
+
+        FvgFormation primaryFvg = primaryRecord.Formation;
+
+        result +=
+            "MOST EXTREME HTF CLOSED CANDLE BODY\n" +
+            "----------------------------------------\n" +
+            FormatTrappedOrderflowBodyExtremeDetails(
+                primaryFvg,
+                primaryRecord) +
+            "\n\n";
+
+        result +=
+            "PRIMARY HTF FVG\n" +
+            "----------------------------------------\n" +
+            $"Direction: {primaryFvg.Direction}\n" +
+            $"Lower Boundary: {primaryFvg.LowerPrice}\n" +
+            $"Upper Boundary: {primaryFvg.UpperPrice}\n" +
+            $"Lifecycle: {primaryRecord.State}\n\n";
+
+        double? bodyExtreme =
+            CalculateTrappedOrderflowBodyExtreme(
+                primaryFvg,
+                primaryRecord.TradeEntryTpTargetFrozen
+                    ? primaryRecord.PriceAlertTriggeredTime
+                    : null);
+
+        if (!primaryRecord.TradeEntryTpTarget.HasValue)
+        {
+            return result +
+                "ORDERFLOW STATUS\n" +
+                "Cannot determine - primary HTF ERL TP Target is unavailable.";
+        }
+
+        if (!bodyExtreme.HasValue ||
+            double.IsNaN(bodyExtreme.Value) ||
+            double.IsInfinity(bodyExtreme.Value))
+        {
+            return result +
+                "ORDERFLOW STATUS\n" +
+                "Cannot determine - HTF candle-body extreme is unavailable.";
+        }
+
+        double primaryBoundary =
+            primaryFvg.Direction == FvgDirection.Bullish
+                ? primaryFvg.LowerPrice
+                : primaryFvg.UpperPrice;
+
+        double rangeLow =
+            Math.Min(primaryBoundary, bodyExtreme.Value);
+
+        double rangeHigh =
+            Math.Max(primaryBoundary, bodyExtreme.Value);
+
+        FvgDirection opposingDirection =
+            primaryFvg.Direction == FvgDirection.Bullish
+                ? FvgDirection.Bearish
+                : FvgDirection.Bullish;
+
+        List<FvgRecord> primaryMatches =
+            GetOpposingFvgOverlaps(
+                symbolName,
+                primaryTimeFrame,
+                opposingDirection,
+                rangeLow,
+                rangeHigh);
+
+        List<FvgRecord> secondaryMatches =
+            GetOpposingFvgOverlaps(
+                symbolName,
+                secondaryTimeFrame,
+                opposingDirection,
+                rangeLow,
+                rangeHigh);
+
+        bool isTrapped =
+            primaryMatches.Count > 0 ||
+            secondaryMatches.Count > 0;
+
+        result +=
+            "ORDERFLOW STATUS\n" +
+            "----------------------------------------\n" +
+            (isTrapped
+                ? "❗ TRAPPED ORDERFLOW DETECTED\n\n"
+                : "✔ NOT TRAPPED - No opposing-direction FVG overlap detected.\n\n");
+
+        result +=
+            $"Detection Range Low: {rangeLow}\n" +
+            $"Detection Range High: {rangeHigh}\n\n";
+
+        result +=
+            $"OPPOSING-DIRECTION {primaryTimeFrame.Name} FVGs\n" +
+            "----------------------------------------\n";
+
+        result += primaryMatches.Count == 0
+            ? "No matching active FVGs.\n\n"
+            : string.Join(
+                "\n\n------------------------------\n\n",
+                primaryMatches.ConvertAll(
+                    FormatTrappedOrderflowOpposingFvg));
+
+        result +=
+            $"\n\nOPPOSING-DIRECTION {secondaryTimeFrame.Name} FVGs\n" +
+            "----------------------------------------\n";
+
+        result += secondaryMatches.Count == 0
+            ? "No matching active FVGs.\n"
+            : string.Join(
+                "\n\n------------------------------\n\n",
+                secondaryMatches.ConvertAll(
+                    FormatTrappedOrderflowOpposingFvg));
+
+        return result;
+    }
+
+    private string FormatTrappedOrderflowOpposingFvg(
+        FvgRecord record)
+    {
+        FvgFormation fvg = record.Formation;
+
+        return
+            $"Timeframe: {fvg.TimeFrame.Name}\n" +
+            $"Direction: {fvg.Direction}\n" +
+            $"C3 Formation Time (PKT): " +
+            $"{fvg.ThirdCandleOpenTime.AddHours(5):d MMMM yyyy, h:mm tt}\n" +
+            $"C3 Confirmation Time (PKT): " +
+            $"{fvg.ThirdCandleCloseTime.AddHours(5):d MMMM yyyy, h:mm tt}\n" +
+            $"Lower Boundary: {fvg.LowerPrice}\n" +
+            $"Consequent Encroachment: {fvg.ConsequentEncroachment}\n" +
+            $"Upper Boundary: {fvg.UpperPrice}\n" +
+            $"Lifecycle: {record.State}\n" +
+            $"FVG ID:\n{fvg.Key}";
+    }
+
+    private void ShowTrappedOrderflowDetails(
+        string symbolName,
+        TimeFrame primaryTimeFrame)
+    {
+        if (_trappedOrderflowDetailWindow != null)
+        {
+            try
+            {
+                _trappedOrderflowDetailWindow.Close();
+            }
+            catch
+            {
+                // Ignore errors while replacing the window.
+            }
+        }
+
+        _trappedOrderflowDetailSymbol = symbolName;
+        _trappedOrderflowDetailTimeFrame = primaryTimeFrame;
+
+        _trappedOrderflowDetailText = new TextBlock
+        {
+            Text = FormatTrappedOrderflowDetails(
+                symbolName,
+                primaryTimeFrame),
+            FontSize = 15,
+            ForegroundColor = Color.White,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(15),
+            Padding = new Thickness(10)
+        };
+
+        ScrollViewer scrollViewer = new ScrollViewer
+        {
+            Content = _trappedOrderflowDetailText,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            BackgroundColor = Color.FromHex("#0F0F0F")
+        };
+
+        _trappedOrderflowDetailWindow = new Window
+        {
+            Title = $"Trapped Orderflow - {symbolName} - {primaryTimeFrame.Name}",
+            Child = scrollViewer,
+            Width = 750,
+            Height = 750,
+            MinWidth = 550,
+            MinHeight = 500,
+            WindowStartupLocation = WindowStartupLocation.CenterScreen,
+            Topmost = true
+        };
+
+        _trappedOrderflowDetailWindow.Closed += args =>
+        {
+            _trappedOrderflowDetailWindow = null;
+            _trappedOrderflowDetailText = null;
+            _trappedOrderflowDetailSymbol = null;
+        };
+
+        _trappedOrderflowDetailWindow.Show();
+    }
+
+    private void RefreshTrappedOrderflowDetailWindow()
+    {
+        if (_trappedOrderflowDetailText == null ||
+            string.IsNullOrWhiteSpace(_trappedOrderflowDetailSymbol))
+        {
+            return;
+        }
+
+        _trappedOrderflowDetailText.Text =
+            FormatTrappedOrderflowDetails(
+                _trappedOrderflowDetailSymbol,
+                _trappedOrderflowDetailTimeFrame);
+    }
+
     private void UpdateDashboardTrappedOrderflowCell(
         string symbolName,
         TimeFrame primaryTimeFrame)
     {
-        string key =
-            $"{symbolName}|{primaryTimeFrame.Name}";
+        string key = $"{symbolName}|{primaryTimeFrame.Name}";
 
         if (!_dashboardTrappedOrderflowTexts.TryGetValue(
                 key,
-                out TextBlock textBlock))
+                out Button button))
         {
             return;
         }
@@ -10523,28 +10858,23 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         if (!hasValidPrimary)
         {
-            textBlock.Text = "—";
-            textBlock.ForegroundColor = Color.LightGray;
-            textBlock.BackgroundColor =
-                Color.FromHex("#0F0F0F");
+            button.Text = "—";
+            button.ForegroundColor = Color.LightGray;
+            button.BackgroundColor = Color.FromHex("#0F0F0F");
 
+            RefreshTrappedOrderflowDetailWindow();
             return;
         }
 
-        textBlock.Text = displayText;
-        textBlock.ForegroundColor = Color.White;
-        textBlock.FontWeight = FontWeight.Bold;
+        button.Text = displayText;
+        button.ForegroundColor = Color.White;
+        button.FontWeight = FontWeight.Bold;
 
-        if (hasOpposingOverlap)
-        {
-            textBlock.BackgroundColor =
-                Color.FromArgb(255, 150, 50, 55);
-        }
-        else
-        {
-            textBlock.BackgroundColor =
-                Color.FromArgb(255, 35, 125, 70);
-        }
+        button.BackgroundColor = hasOpposingOverlap
+            ? Color.FromArgb(255, 150, 50, 55)
+            : Color.FromArgb(255, 35, 125, 70);
+
+        RefreshTrappedOrderflowDetailWindow();
     }
     
     private void AddDashboardPriceAlertCell(
