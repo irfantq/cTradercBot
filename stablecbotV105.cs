@@ -534,6 +534,19 @@ public partial class CustomFVGsDetectorEngine : Robot
     private readonly Dictionary<string, TradeEntrySignal>
         _tradeEntrySignals = new Dictionary<string, TradeEntrySignal>();
 
+    public sealed class APlusTradeEntrySignal
+    {
+        public string LtfFvgKey { get; init; }
+        public string HtfFvgKey { get; init; }
+        public DateTime TriggerTime { get; init; }
+
+        public string Key => HtfFvgKey;
+    }
+
+    private readonly Dictionary<string, APlusTradeEntrySignal>
+        _aPlusTradeEntrySignals =
+            new Dictionary<string, APlusTradeEntrySignal>();
+
 
     public sealed class PossibleCandidateSignal
     {
@@ -10419,6 +10432,137 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
         }
 
+
+        return true;
+    }
+
+    private bool IsAPlusTradeEntrySignalValid(
+        APlusTradeEntrySignal signal,
+        out TradeEntrySignal tradeEntrySignal,
+        out FvgRecord ltfRecord,
+        out FvgRecord htfRecord)
+    {
+        tradeEntrySignal = null;
+        ltfRecord = null;
+        htfRecord = null;
+
+        if (signal == null ||
+            string.IsNullOrWhiteSpace(signal.HtfFvgKey) ||
+            string.IsNullOrWhiteSpace(signal.LtfFvgKey))
+        {
+            return false;
+        }
+
+        if (!_fvgRegistry.TryGetValue(
+                signal.LtfFvgKey,
+                out ltfRecord) ||
+            ltfRecord?.Formation == null)
+        {
+            return false;
+        }
+
+        FvgFormation ltf = ltfRecord.Formation;
+
+        // A+ must be built on the exact latest actionable TE.
+        tradeEntrySignal =
+            FindLatestTradeEntrySignal(
+                ltf.SymbolName,
+                ltf.TimeFrame);
+
+        if (tradeEntrySignal == null ||
+            tradeEntrySignal.HtfFvgKey != signal.HtfFvgKey ||
+            tradeEntrySignal.LtfFvgKey != signal.LtfFvgKey ||
+            tradeEntrySignal.TriggerTime.ToUniversalTime() !=
+                signal.TriggerTime.ToUniversalTime())
+        {
+            return false;
+        }
+
+        if (!IsTradeEntrySignalCurrentlyActionable(
+                tradeEntrySignal,
+                out ltfRecord,
+                out htfRecord))
+        {
+            return false;
+        }
+
+        FvgFormation htf = htfRecord.Formation;
+
+        TimeFrame middleTimeFrame;
+
+        if (htf.TimeFrame == TimeFrame.Monthly &&
+            ltf.TimeFrame == TimeFrame.Daily)
+        {
+            middleTimeFrame = TimeFrame.Weekly;
+        }
+        else if (htf.TimeFrame == TimeFrame.Weekly &&
+                 ltf.TimeFrame == TimeFrame.Hour4)
+        {
+            middleTimeFrame = TimeFrame.Daily;
+        }
+        else if (htf.TimeFrame == TimeFrame.Daily &&
+                 ltf.TimeFrame == TimeFrame.Hour)
+        {
+            middleTimeFrame = TimeFrame.Hour4;
+        }
+        else
+        {
+            return false;
+        }
+
+        string intendedBias =
+            ltf.Direction == FvgDirection.Bullish
+                ? "Bullish"
+                : "Bearish";
+
+        // HTF and MTF must agree.
+        if (!TryGetMarketStructureAlignment(
+                ltf.SymbolName,
+                htf.TimeFrame,
+                middleTimeFrame,
+                out bool htfMtfAligned,
+                out string htfMtfTrend) ||
+            !htfMtfAligned ||
+            htfMtfTrend != intendedBias)
+        {
+            return false;
+        }
+
+        // MTF and LTF must also agree.
+        if (!TryGetMarketStructureAlignment(
+                ltf.SymbolName,
+                middleTimeFrame,
+                ltf.TimeFrame,
+                out bool mtfLtfAligned,
+                out string mtfLtfTrend) ||
+            !mtfLtfAligned ||
+            mtfLtfTrend != intendedBias)
+        {
+            return false;
+        }
+
+        // The Trapped Orderflow calculation must refer to
+        // the exact same latest active HTF FVG.
+        FvgRecord latestHtf =
+            FindLatestActiveFvg(
+                ltf.SymbolName,
+                htf.TimeFrame);
+
+        if (latestHtf == null ||
+            latestHtf.Key != htfRecord.Key)
+        {
+            return false;
+        }
+
+        if (!TryGetTrappedOrderflowResult(
+                ltf.SymbolName,
+                htf.TimeFrame,
+                out bool hasOpposingOverlap,
+                out string displayText) ||
+            hasOpposingOverlap)
+        {
+            return false;
+        }
 
         return true;
     }
