@@ -11759,6 +11759,47 @@ public partial class CustomFVGsDetectorEngine : Robot
         return $"{targetPrice} ({source} | {targetStatus})";
     }
 
+    private string FormatTrappedOrderflowBodyExtremeDetails(
+        FvgFormation fvg,
+        FvgRecord record)
+    {
+        if (fvg == null || record == null)
+            return "Not available";
+
+        double? bodyExtreme =
+            CalculateTrappedOrderflowBodyExtreme(
+                fvg,
+                record.TradeEntryTpTargetFrozen
+                    ? record.PriceAlertTriggeredTime
+                    : null);
+
+        if (!bodyExtreme.HasValue)
+            return "Not available";
+
+        Symbol symbol = Symbols.GetSymbol(fvg.SymbolName);
+
+        string price =
+            symbol != null
+                ? bodyExtreme.Value.ToString(
+                    $"F{symbol.Digits}",
+                    System.Globalization.CultureInfo.InvariantCulture)
+                : bodyExtreme.Value.ToString(
+                    System.Globalization.CultureInfo.InvariantCulture);
+
+        string label =
+            fvg.Direction == FvgDirection.Bullish
+                ? "Highest HTF Closed Candle Body"
+                : "Lowest HTF Closed Candle Body";
+
+        string status =
+            record.TradeEntryTpTargetFrozen &&
+            record.PriceAlertTriggeredTime.HasValue
+                ? "Frozen"
+                : "Updating";
+
+        return $"{label}: {price} ({status})";
+    }
+
     private string FormatTradeEntryFvgDetails(
         FvgFormation fvg,
         FvgRecord record,
@@ -11807,7 +11848,11 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"{priceAlertTime}\n\n" +
 
             $"HTF Swing ERL TP Target: " +
-            $"{FormatTradeEntryErlTargetDetails(fvg, record)}\n\n" +
+            $"{FormatTradeEntryErlTargetDetails(fvg, record)}\n" +
+
+            (tfType == "Higher TF"
+                ? FormatTrappedOrderflowBodyExtremeDetails(fvg, record) + "\n\n"
+                : "\n") +
 
             $"FVG Lifecycle: {record?.State}\n\n" +
 
