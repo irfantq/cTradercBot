@@ -587,8 +587,10 @@ public partial class CustomFVGsDetectorEngine : Robot
             new Dictionary<string, Button>();
 
     private Window _tradeEntryDetailWindow;
-
     private TextBlock _tradeEntryDetailText;
+
+    private Window _aPlusTradeEntryDetailWindow;
+    private TextBlock _aPlusTradeEntryDetailText;
 
     private Window _possibleCandidateDetailWindow;
     private TextBlock _possibleCandidateDetailText;
@@ -10584,6 +10586,19 @@ public partial class CustomFVGsDetectorEngine : Robot
             VerticalContentAlignment = VerticalAlignment.Center
         };
 
+        button.Click += args =>
+        {
+            APlusTradeEntrySignal signal =
+                FindLatestAPlusTradeEntrySignal(
+                    symbolName,
+                    timeFrame);
+
+            if (signal == null)
+                return;
+
+            ShowAPlusTradeEntryDetails(signal);
+        };
+
         _dashboardAPlusTradeEntryButtons[key] = button;
 
         dashboardGrid.AddChild(
@@ -11741,6 +11756,61 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Last CHoCH Time (PKT): {chochTime}";
     }
 
+    private string FormatAPlusTradeEntrySignal(
+        APlusTradeEntrySignal signal)
+    {
+        if (signal == null)
+            return "No A+ Trade Entry details available.";
+
+        if (!IsAPlusTradeEntrySignalValid(
+                signal,
+                out TradeEntrySignal tradeEntry,
+                out FvgRecord ltfRecord,
+                out FvgRecord htfRecord))
+        {
+            return
+                "A+ HIGH-PROBABLE TRADE ENTRY NO LONGER VALID\n\n" +
+                "The associated Trade Entry or A+ qualification " +
+                "is no longer valid.";
+        }
+
+        FvgFormation ltf = ltfRecord.Formation;
+        FvgFormation htf = htfRecord.Formation;
+
+        string ltfDetails =
+            FormatTradeEntryFvgDetails(
+                ltf,
+                ltfRecord,
+                "Lower TF");
+
+        string htfDetails =
+            FormatTradeEntryFvgDetails(
+                htf,
+                htfRecord,
+                "Higher TF");
+
+        string marketStructureDetails =
+            FormatTradeEntryMarketStructureDetails(ltf);
+
+        return
+            "💎 A+ HIGH-PROBABLE TRADE ENTRY CONFIRMED 💎\n\n" +
+            $"Symbol: {ltf.SymbolName}\n" +
+            $"Direction: {ltf.Direction}\n" +
+            $"Trigger Time (PKT): " +
+            $"{signal.TriggerTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt}\n\n" +
+            "MARKET STRUCTURE / CHoCH\n" +
+            "================================\n" +
+            marketStructureDetails +
+            "\n\n================================\n" +
+            "LOWER TIMEFRAME FVG\n" +
+            "================================\n\n" +
+            ltfDetails +
+            "\n\n================================\n" +
+            "ASSOCIATED HIGHER TIMEFRAME FVG\n" +
+            "================================\n\n" +
+            htfDetails;
+    }
+
     private string FormatTradeEntrySignal(
         TradeEntrySignal signal)
     {
@@ -12253,6 +12323,64 @@ public partial class CustomFVGsDetectorEngine : Robot
         };
 
         _tradeEntryDetailWindow.Show();
+    }
+
+    private void ShowAPlusTradeEntryDetails(
+        APlusTradeEntrySignal signal)
+    {
+        if (signal == null)
+            return;
+
+        if (_aPlusTradeEntryDetailWindow != null)
+        {
+            try
+            {
+                _aPlusTradeEntryDetailWindow.Close();
+            }
+            catch
+            {
+                // Ignore errors while replacing the window.
+            }
+        }
+
+        _aPlusTradeEntryDetailText = new TextBlock
+        {
+            Text = FormatAPlusTradeEntrySignal(signal),
+            FontSize = 15,
+            ForegroundColor = Color.White,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(15),
+            Padding = new Thickness(10)
+        };
+
+        ScrollViewer scrollViewer = new ScrollViewer
+        {
+            Content = _aPlusTradeEntryDetailText,
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            BackgroundColor = Color.FromHex("#0F0F0F")
+        };
+
+        _aPlusTradeEntryDetailWindow = new Window
+        {
+            Title = "💎 A+ High-Probable Trade Entry Details",
+            Child = scrollViewer,
+            Width = 600,
+            Height = 700,
+            MinWidth = 500,
+            MinHeight = 500,
+            WindowStartupLocation =
+                WindowStartupLocation.CenterScreen,
+            Topmost = true
+        };
+
+        _aPlusTradeEntryDetailWindow.Closed += args =>
+        {
+            _aPlusTradeEntryDetailWindow = null;
+            _aPlusTradeEntryDetailText = null;
+        };
+
+        _aPlusTradeEntryDetailWindow.Show();
     }
 
     private void ShowPossibleCandidateDetails(
