@@ -5976,12 +5976,19 @@ public partial class CustomFVGsDetectorEngine : Robot
                 bars.SymbolName,
                 bars.TimeFrame);
 
+        bool marketStructureBiasChanged = false;
+
         if (_marketStructureBySeries.TryGetValue(
                 marketStructureKey,
                 out MarketStructureBias marketStructure))
         {
+            bool previousBias = marketStructure.IsBullish;
+
             marketStructure.ProcessClosedBarsThrough(
                 closedCandleIndex);
+
+            marketStructureBiasChanged =
+                previousBias != marketStructure.IsBullish;
         }
 
         // Update the HTF Swing ERL TP Target from closed HTF candles
@@ -6099,6 +6106,11 @@ public partial class CustomFVGsDetectorEngine : Robot
             closedCandleTime;
 
         SaveFvgCheckpoints();
+
+        if (marketStructureBiasChanged)
+        {
+            RebuildTradeEntrySignalsAfterLifecycleRevalidation();
+        }
     }
 
     private void ProcessScheduledTradeEntryValidityChecks()
@@ -10306,6 +10318,29 @@ public partial class CustomFVGsDetectorEngine : Robot
         // Both FVGs must have the same direction.
         if (ltf.Direction != htf.Direction)
             return false;
+
+        // Current HTF and LTF biases must align
+        // and agree with the intended FVG direction.
+        if (!TryGetMarketStructureAlignment(
+                htf.SymbolName,
+                htf.TimeFrame,
+                ltf.TimeFrame,
+                out bool currentBiasesAligned,
+                out string currentBiasTrend))
+        {
+            return false;
+        }
+
+        string intendedBias =
+            ltf.Direction == FvgDirection.Bullish
+                ? "Bullish"
+                : "Bearish";
+
+        if (!currentBiasesAligned ||
+            currentBiasTrend != intendedBias)
+        {
+            return false;
+        }
 
         // The LTF FVG must follow whichever HTF confirmation
         // source is being used: authentic or recovered.
