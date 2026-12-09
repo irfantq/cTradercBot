@@ -2337,6 +2337,14 @@ public partial class CustomFVGsDetectorEngine : Robot
 
 
 
+        var sectionWatch11 = System.Diagnostics.Stopwatch.StartNew();
+
+        ProcessAPlusTradeEntryEmailQueue();
+
+        LogSlowTimerSection("APlusTradeEntryEmailQueue", sectionWatch11);
+
+
+
         TimeSpan timerDuration =
             DateTime.UtcNow - timerStartedUtc;
 
@@ -8161,6 +8169,37 @@ public partial class CustomFVGsDetectorEngine : Robot
         return false;
     }
 
+    private bool SetAPlusTradeEntryEmailQueueStatus(
+        string key,
+        EmailQueueStatus newStatus,
+        int attempts)
+    {
+        if (!_aPlusTradeEntryEmailQueueRecords.TryGetValue(
+                key,
+                out EmailQueueRecord record))
+        {
+            Print($"A+ EMAIL STATUS UPDATE FAILED | Missing key={key}");
+            return false;
+        }
+
+        EmailQueueStatus oldStatus = record.Status;
+        int oldAttempts = record.Attempts;
+        DateTime oldUpdatedUtc = record.UpdatedUtc;
+
+        record.Status = newStatus;
+        record.Attempts = attempts;
+        record.UpdatedUtc = DateTime.UtcNow;
+
+        if (SaveAPlusTradeEntryEmailQueueRecords())
+            return true;
+
+        record.Status = oldStatus;
+        record.Attempts = oldAttempts;
+        record.UpdatedUtc = oldUpdatedUtc;
+
+        return false;
+    }
+
     private void ProcessFvgEmailQueue()
     {
         if (!EnableFvgEmailAlerts ||
@@ -9076,6 +9115,154 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
     }
 
+    private void ProcessAPlusTradeEntryEmailQueue()
+    {
+        if (!EnableAPlusTradeEntryEmailAlerts ||
+            _aPlusTradeEntryEmailQueue.Count == 0)
+        {
+            return;
+        }
+
+        DateTime lastAnyEmailSend =
+            _lastTradeEntryEmailSendTime >
+            _lastAPlusTradeEntryEmailSendTime
+                ? _lastTradeEntryEmailSendTime
+                : _lastAPlusTradeEntryEmailSendTime;
+
+        if (Server.Time - lastAnyEmailSend <
+            TimeSpan.FromSeconds(
+                APlusTradeEntryEmailSendIntervalSeconds))
+        {
+            return;
+        }
+
+        APlusTradeEntrySignal signal =
+            _aPlusTradeEntryEmailQueue.Peek();
+
+        if (signal == null)
+        {
+            _aPlusTradeEntryEmailQueue.Dequeue();
+            return;
+        }
+
+        string key = signal.Key;
+
+        if (!_aPlusTradeEntryEmailQueueRecords.TryGetValue(
+                key,
+                out EmailQueueRecord record))
+        {
+            Print($"A+ EMAIL BLOCKED | Missing persistent record | Key={key}");
+            Stop();
+            return;
+        }
+
+        if (record.Status != EmailQueueStatus.Pending)
+        {
+            Print($"A+ EMAIL BLOCKED | Unexpected status={record.Status}");
+            Stop();
+            return;
+        }
+
+        if (!IsAPlusTradeEntrySignalValid(
+                signal,
+                out TradeEntrySignal tradeEntry,
+                out FvgRecord ltfRecord,
+                out FvgRecord htfRecord) ||
+            !_aPlusTradeEntrySignals.TryGetValue(
+                key,
+                out APlusTradeEntrySignal currentSignal) ||
+            currentSignal == null ||
+            currentSignal.LtfFvgKey != signal.LtfFvgKey ||
+            currentSignal.HtfFvgKey != signal.HtfFvgKey ||
+            currentSignal.TriggerTime.ToUniversalTime() !=
+                signal.TriggerTime.ToUniversalTime())
+        {
+            if (SetAPlusTradeEntryEmailQueueStatus(
+                    key,
+                    EmailQueueStatus.Cancelled,
+                    record.Attempts))
+            {
+                _aPlusTradeEntryEmailQueue.Dequeue();
+                _queuedAPlusTradeEntryEmailKeys.Remove(key);
+
+                Print($"A+ EMAIL CANCELLED | Signal no longer valid | Key={key}");
+            }
+
+            return;
+        }
+
+        int attemptNumber = record.Attempts + 1;
+
+        if (!SetAPlusTradeEntryEmailQueueStatus(
+                key,
+                EmailQueueStatus.Sending,
+                attemptNumber))
+        {
+            Print($"A+ EMAIL NOT SENT | Could not persist Sending | Key={key}");
+            return;
+        }
+
+        _aPlusTradeEntryEmailAttempts[key] = attemptNumber;
+        _aPlusTradeEntryEmailAttemptCount++;
+
+        try
+        {
+            SendAPlusTradeEntryEmail(signal);
+
+            _lastAPlusTradeEntryEmailSendTime = Server.Time;
+
+            if (!SetAPlusTradeEntryEmailQueueStatus(
+                    key,
+                    EmailQueueStatus.Submitted,
+                    attemptNumber))
+            {
+                Print($"A+ EMAIL SUBMISSION UNCERTAIN | Key={key}");
+                return;
+            }
+
+            _aPlusTradeEntryEmailQueue.Dequeue();
+            _queuedAPlusTradeEntryEmailKeys.Remove(key);
+            _submittedAPlusTradeEntryEmailKeys.Add(key);
+
+            _aPlusTradeEntryEmailSubmittedCount++;
+
+            Print($"A+ EMAIL SUBMITTED | Key={key} | Persisted=True");
+        }
+        catch (Exception ex)
+        {
+            _lastAPlusTradeEntryEmailSendTime = Server.Time;
+            _aPlusTradeEntryEmailFailedAttemptCount++;
+            _failedAPlusTradeEntryEmailKeys.Add(key);
+
+            if (SetAPlusTradeEntryEmailQueueStatus(
+                    key,
+                    EmailQueueStatus.NeedsReview,
+                    attemptNumber))
+            {
+                _aPlusTradeEntryEmailQueue.Dequeue();
+                _queuedAPlusTradeEntryEmailKeys.Remove(key);
+
+                Print(
+                    $"A+ EMAIL NEEDS REVIEW | " +
+                    $"Key={key} | Error={ex.Message} | AutomaticRetry=False");
+            }
+        }
+
+        if (_aPlusTradeEntryEmailQueue.Count !=
+            _lastLoggedPendingAPlusTradeEntryEmailCount)
+        {
+            _lastLoggedPendingAPlusTradeEntryEmailCount =
+                _aPlusTradeEntryEmailQueue.Count;
+
+            Print(
+                $"A+ EMAIL STATUS | " +
+                $"Total={_totalAPlusTradeEntryEmailsQueued} | " +
+                $"Submitted={_aPlusTradeEntryEmailSubmittedCount} | " +
+                $"Pending={_aPlusTradeEntryEmailQueue.Count} | " +
+                $"Failed={_aPlusTradeEntryEmailFailedAttemptCount}");
+        }
+    }
+
     private string FormatTradeEntryEmailSubject(TradeEntrySignal signal)
     {
         if (signal == null)
@@ -9170,6 +9357,67 @@ public partial class CustomFVGsDetectorEngine : Robot
             body);
     }
 
+    private TradeEntrySignal ConvertToTradeEntrySignal(
+        APlusTradeEntrySignal signal)
+    {
+        return new TradeEntrySignal
+        {
+            LtfFvgKey = signal.LtfFvgKey,
+            HtfFvgKey = signal.HtfFvgKey,
+            TriggerTime = signal.TriggerTime
+        };
+    }
+
+    private string FormatAPlusTradeEntryEmailSubject(
+        APlusTradeEntrySignal signal)
+    {
+        if (signal == null)
+            return "💎 A+ High-Probable Trade Entry Alert";
+
+        return FormatTradeEntryEmailSubject(
+            ConvertToTradeEntrySignal(signal))
+            .Replace(
+                "Trade Entry Alert",
+                "A+ High-Probable Trade Entry Alert");
+    }
+
+    private string FormatAPlusTradeEntryEmailBody(
+        APlusTradeEntrySignal signal)
+    {
+        if (!IsAPlusTradeEntrySignalValid(
+                signal,
+                out TradeEntrySignal tradeEntry,
+                out FvgRecord ltfRecord,
+                out FvgRecord htfRecord))
+        {
+            return "A+ HIGH-PROBABLE TRADE ENTRY NO LONGER VALID";
+        }
+
+        return FormatTradeEntrySignal(tradeEntry).Replace(
+            "TRADE ENTRY CONFIRMED",
+            "A+ HIGH-PROBABLE TRADE ENTRY CONFIRMED");
+    }
+
+    private void SendAPlusTradeEntryEmail(
+        APlusTradeEntrySignal signal)
+    {
+        if (!IsAPlusTradeEntrySignalValid(
+                signal,
+                out TradeEntrySignal tradeEntry,
+                out FvgRecord ltfRecord,
+                out FvgRecord htfRecord))
+        {
+            throw new InvalidOperationException(
+                $"A+ Trade Entry is no longer valid. Key={signal?.Key}");
+        }
+
+        Notifications.SendEmail(
+            EmailSender,
+            EmailReceiver,
+            FormatAPlusTradeEntryEmailSubject(signal),
+            FormatAPlusTradeEntryEmailBody(signal));
+    }
+
     private void QueueTradeEntryEmail(
         TradeEntrySignal signal)
     {
@@ -9250,6 +9498,67 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Pending={_tradeEntryEmailQueue.Count} | " +
             $"Status=Pending | Persisted=True");
 
+    }
+
+    private void QueueAPlusTradeEntryEmail(
+        APlusTradeEntrySignal signal)
+    {
+        if (signal == null)
+            return;
+
+        if (!IsAPlusTradeEntrySignalValid(
+                signal,
+                out TradeEntrySignal tradeEntry,
+                out FvgRecord ltfRecord,
+                out FvgRecord htfRecord))
+        {
+            Print($"A+ EMAIL QUEUE REJECTED | Key={signal.Key}");
+            return;
+        }
+
+        if (!EnableAPlusTradeEntryEmailAlerts)
+            return;
+
+        string key = signal.Key;
+
+        if (_aPlusTradeEntryEmailQueueRecords.ContainsKey(key) ||
+            _queuedAPlusTradeEntryEmailKeys.Contains(key) ||
+            _submittedAPlusTradeEntryEmailKeys.Contains(key))
+        {
+            Print($"A+ EMAIL DUPLICATE SUPPRESSED | Key={key}");
+            return;
+        }
+
+        DateTime nowUtc = DateTime.UtcNow;
+
+        EmailQueueRecord emailRecord = new EmailQueueRecord
+        {
+            Key = key,
+            Status = EmailQueueStatus.Pending,
+            Attempts = 0,
+            CreatedUtc = nowUtc,
+            UpdatedUtc = nowUtc,
+            Payload = SerializeAPlusTradeEntryEmailPayload(signal)
+        };
+
+        _aPlusTradeEntryEmailQueueRecords.Add(key, emailRecord);
+
+        if (!SaveAPlusTradeEntryEmailQueueRecords())
+        {
+            Print($"A+ EMAIL NOT QUEUED | Persistent save failed | Key={key}");
+            return;
+        }
+
+        _aPlusTradeEntryEmailQueue.Enqueue(signal);
+        _queuedAPlusTradeEntryEmailKeys.Add(key);
+
+        _totalAPlusTradeEntryEmailsQueued++;
+
+        Print(
+            $"A+ TRADE ENTRY EMAIL QUEUED | " +
+            $"Key={key} | " +
+            $"Pending={_aPlusTradeEntryEmailQueue.Count} | " +
+            $"Persisted=True");
     }
 
     private void InitializeFvgDashboard()
