@@ -6312,7 +6312,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             {
                 DetectTradeEntryForNewLtfFvg(fvg, true);
 
-                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
+                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation(true);
 
                 DetectPossibleCandidateForNewLtfFvg(fvg);
             }
@@ -8884,7 +8884,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"CurrentSignals={_tradeEntrySignals.Count}");
     }
 
-    private void RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation()
+    private void RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation(
+        bool allowEmail = false)
     {
         List<string> invalidKeys = new List<string>();
 
@@ -8934,6 +8935,9 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             _aPlusTradeEntrySignals.Add(candidate.Key, candidate);
             changed = true;
+
+            if (allowEmail)
+                QueueAPlusTradeEntryEmail(candidate);
         }
 
         if (changed)
