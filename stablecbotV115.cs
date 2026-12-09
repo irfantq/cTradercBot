@@ -656,6 +656,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         Trapped_Orderflow_M1_W1,
         LTF_Trade_Entry_D1,
         LTF_Possible_Candidate_D1,
+        LTF_APlus_High_Probable_Trade_Entry_D1,
 
         // =========== Swing Trading =========== 
         HTF_IRL_FVG_W1,
@@ -666,6 +667,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         LTF_IRL_FVG_4H,
         LTF_Trade_Entry_4H,
         LTF_Possible_Candidate_4H,
+        LTF_APlus_High_Probable_Trade_Entry_4H,
 
         // =========== Short-Term Swing Trading =========== 
         HTF_IRL_FVG_D1,
@@ -676,6 +678,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         LTF_IRL_FVG_1H,        
         LTF_Trade_Entry_1H,
         LTF_Possible_Candidate_1H,
+        LTF_APlus_High_Probable_Trade_Entry_1H,
     }
 
     private DashboardSortColumn _dashboardSortColumn =
@@ -9586,7 +9589,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             Margin = 0
         };
 
-        var headerGrid = new Grid(2, 25)
+        var headerGrid = new Grid(2, 28)
         {
             HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch,
@@ -9597,8 +9600,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         AddDashboardHeader(headerGrid);
 
-        AddDashboardVerticalSeparator(headerGrid, 0, 8, 2);
-        AddDashboardVerticalSeparator(headerGrid, 0, 16, 2);
+        AddDashboardVerticalSeparator(headerGrid, 0, 9, 2);
+        AddDashboardVerticalSeparator(headerGrid, 0, 18, 2);
 
         _fvgDashboard.AddChild(headerGrid);
 
@@ -9617,7 +9620,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         {
             string symbolName = symbols[row];
 
-            Grid rowGrid = new Grid(1, 25)
+            Grid rowGrid = new Grid(1, 28)
             {
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 VerticalAlignment = VerticalAlignment.Stretch,
@@ -9682,49 +9685,61 @@ public partial class CustomFVGsDetectorEngine : Robot
                 symbolName,
                 TimeFrame.Daily);       
 
+            // After D1 Possible Candidate
+            AddDashboardAPlusTradeEntryCell(
+                rowGrid, 0, 9,
+                symbolName,
+                TimeFrame.Daily);
+
 
             // -------------------------------------------------
             // SWING TRADING
             // -------------------------------------------------
 
             AddDashboardFvgButton(
-                rowGrid, 0, 9,
-                symbolName,
-                TimeFrame.Weekly);
-
-            AddDashboardPriceAlertCell(
                 rowGrid, 0, 10,
                 symbolName,
                 TimeFrame.Weekly);
 
-            AddDashboardTradeEntryTpCell(
+            AddDashboardPriceAlertCell(
                 rowGrid, 0, 11,
                 symbolName,
                 TimeFrame.Weekly);
 
-            AddDashboardBiasAlignmentCell(
+            AddDashboardTradeEntryTpCell(
                 rowGrid, 0, 12,
+                symbolName,
+                TimeFrame.Weekly);
+
+            AddDashboardBiasAlignmentCell(
+                rowGrid, 0, 13,
                 symbolName,
                 "W1-D1");
 
             // Trapped Orderflow Cell for W1-D1 will be Replaced Here
             AddDashboardTrappedOrderflowCell(
-                rowGrid, 0, 13,
+                rowGrid, 0, 14,
                 symbolName,
                 TimeFrame.Weekly);
 
             AddDashboardFvgButton(
-                rowGrid, 0, 14,
-                symbolName,
-                TimeFrame.Hour4);
-
-            AddDashboardTradeEntryCell(
                 rowGrid, 0, 15,
                 symbolName,
                 TimeFrame.Hour4);
 
-            AddDashboardPossibleCandidateCell(
+            AddDashboardTradeEntryCell(
                 rowGrid, 0, 16,
+                symbolName,
+                TimeFrame.Hour4);
+
+            AddDashboardPossibleCandidateCell(
+                rowGrid, 0, 17,
+                symbolName,
+                TimeFrame.Hour4);
+
+            // After 4H Possible Candidate
+            AddDashboardAPlusTradeEntryCell(
+                rowGrid, 0, 18,
                 symbolName,
                 TimeFrame.Hour4);
 
@@ -9734,43 +9749,49 @@ public partial class CustomFVGsDetectorEngine : Robot
             // -------------------------------------------------
 
             AddDashboardFvgButton(
-                rowGrid, 0, 17,
-                symbolName,
-                TimeFrame.Daily);
-
-            AddDashboardPriceAlertCell(
-                rowGrid, 0, 18,
-                symbolName,
-                TimeFrame.Daily);
-
-            AddDashboardTradeEntryTpCell(
                 rowGrid, 0, 19,
                 symbolName,
                 TimeFrame.Daily);
 
-            AddDashboardBiasAlignmentCell(
+            AddDashboardPriceAlertCell(
                 rowGrid, 0, 20,
+                symbolName,
+                TimeFrame.Daily);
+
+            AddDashboardTradeEntryTpCell(
+                rowGrid, 0, 21,
+                symbolName,
+                TimeFrame.Daily);
+
+            AddDashboardBiasAlignmentCell(
+                rowGrid, 0, 22,
                 symbolName,
                 "D1-4H");
 
             // Trapped Orderflow Cell for D1-4H will be Replaced Here
             AddDashboardTrappedOrderflowCell(
-                rowGrid, 0, 21,
+                rowGrid, 0, 23,
                 symbolName,
                 TimeFrame.Daily);
 
             AddDashboardFvgButton(
-                rowGrid, 0, 22,
+                rowGrid, 0, 24,
                 symbolName,
                 TimeFrame.Hour);
 
             AddDashboardTradeEntryCell(
-                rowGrid, 0, 23,
+                rowGrid, 0, 25,
                 symbolName,
                 TimeFrame.Hour);
 
             AddDashboardPossibleCandidateCell(
-                rowGrid, 0, 24,
+                rowGrid, 0, 26,
+                symbolName,
+                TimeFrame.Hour);
+
+            // After 1H Possible Candidate
+            AddDashboardAPlusTradeEntryCell(
+                rowGrid, 0, 27,
                 symbolName,
                 TimeFrame.Hour);
 
@@ -9780,10 +9801,10 @@ public partial class CustomFVGsDetectorEngine : Robot
             // -------------------------------------------------
 
             AddDashboardVerticalSeparator(
-                rowGrid, 0, 8, 1);
+                rowGrid, 0, 9, 1);
 
             AddDashboardVerticalSeparator(
-                rowGrid, 0, 16, 1);
+                rowGrid, 0, 18, 1);
 
 
             Border rowBorder = new Border
@@ -9867,27 +9888,30 @@ public partial class CustomFVGsDetectorEngine : Robot
         grid.Columns[5].SetWidthInStars(0.50);   // Mothly-Weekly Bias Alignment Column
         grid.Columns[6].SetWidthInStars(0.60);   // Monthly-Weekly Trapped Orderflow Column
         grid.Columns[7].SetWidthInStars(0.6);    // Daily LTF Trade Entry Column
-        grid.Columns[8].SetWidthInStars(0.3);    // Daily LTF Possible Candidate Column        
+        grid.Columns[8].SetWidthInStars(0.3);    // Daily LTF Possible Candidate Column      
+        grid.Columns[9].SetWidthInStars(0.3);    // Daily LTF A+ High-Probable Trade Entry Column  
 
         // Swing Trading
-        grid.Columns[9].SetWidthInStars(0.85);   // Weekly HTF IRL FVG Column
-        grid.Columns[10].SetWidthInStars(0.85);   // Weekly HTF IRL FVG Trigger Alert Column
-        grid.Columns[11].SetWidthInStars(0.5);   // Weekly Swing HTF ERL TP Target Column
-        grid.Columns[12].SetWidthInStars(0.50);  // Weekly-Daily Bias Alignment Column
-        grid.Columns[13].SetWidthInStars(0.60);  // Weekly-Daily Trapped Orderflow Column
-        grid.Columns[14].SetWidthInStars(0.85);  // 4 Hours LTF IRL FVG Column
-        grid.Columns[15].SetWidthInStars(0.6);   // 4 Hours LTF Trade Entry Column
-        grid.Columns[16].SetWidthInStars(0.3);   // 4 Hours LTF Possible Candidate Column
+        grid.Columns[10].SetWidthInStars(0.85);   // Weekly HTF IRL FVG Column
+        grid.Columns[11].SetWidthInStars(0.85);   // Weekly HTF IRL FVG Trigger Alert Column
+        grid.Columns[12].SetWidthInStars(0.5);   // Weekly Swing HTF ERL TP Target Column
+        grid.Columns[13].SetWidthInStars(0.50);  // Weekly-Daily Bias Alignment Column
+        grid.Columns[14].SetWidthInStars(0.60);  // Weekly-Daily Trapped Orderflow Column
+        grid.Columns[15].SetWidthInStars(0.85);  // 4 Hours LTF IRL FVG Column
+        grid.Columns[16].SetWidthInStars(0.6);   // 4 Hours LTF Trade Entry Column
+        grid.Columns[17].SetWidthInStars(0.3);   // 4 Hours LTF Possible Candidate Column
+        grid.Columns[18].SetWidthInStars(0.3);   // 4 Hours LTF A+ High-Probable Trade Entry Column  
 
         // Short-Term Swing Trading
-        grid.Columns[17].SetWidthInStars(0.85);  // Daily HTF IRL FVG Column
-        grid.Columns[18].SetWidthInStars(0.85);  // Daily HTF IRL FVG Trigger Alert Column
-        grid.Columns[19].SetWidthInStars(0.5);   // Daily Swing HTF ERL TP Target Column
-        grid.Columns[20].SetWidthInStars(0.50);  // Daily-4 Hours Bias Alignment Column
-        grid.Columns[21].SetWidthInStars(0.60);  // Daily-4 Hours Trapped Orderflow Column
-        grid.Columns[22].SetWidthInStars(0.85);  // 1 Hour LTF IRL FVG Column
-        grid.Columns[23].SetWidthInStars(0.6);   // 1 Hour LTF Trade Entry Column
-        grid.Columns[24].SetWidthInStars(0.3);   // 1 Hour LTF Possible Candidate Column
+        grid.Columns[19].SetWidthInStars(0.85);  // Daily HTF IRL FVG Column
+        grid.Columns[20].SetWidthInStars(0.85);  // Daily HTF IRL FVG Trigger Alert Column
+        grid.Columns[21].SetWidthInStars(0.5);   // Daily Swing HTF ERL TP Target Column
+        grid.Columns[22].SetWidthInStars(0.50);  // Daily-4 Hours Bias Alignment Column
+        grid.Columns[23].SetWidthInStars(0.60);  // Daily-4 Hours Trapped Orderflow Column
+        grid.Columns[24].SetWidthInStars(0.85);  // 1 Hour LTF IRL FVG Column
+        grid.Columns[25].SetWidthInStars(0.6);   // 1 Hour LTF Trade Entry Column
+        grid.Columns[26].SetWidthInStars(0.3);   // 1 Hour LTF Possible Candidate Column
+        grid.Columns[27].SetWidthInStars(0.3);   // 1 Hour LTF A+ High-Probable Trade Entry Column  
     }
 
     private void AddDashboardVerticalSeparator(
@@ -10515,6 +10539,50 @@ public partial class CustomFVGsDetectorEngine : Robot
             column);
     }
 
+    private void AddDashboardAPlusTradeEntryCell(
+        Grid dashboardGrid,
+        int row,
+        int column,
+        string symbolName,
+        TimeFrame timeFrame)
+    {
+        TextBlock textBlock = new TextBlock
+        {
+            Text = "—",
+
+            Padding =
+                new Thickness(3, 0, 3, 0),
+
+            FontSize = 11,
+            FontWeight = FontWeight.Bold,
+
+            ForegroundColor =
+                Color.LightGray,
+
+            BackgroundColor =
+                Color.FromHex("#0F0F0F"),
+
+            HorizontalAlignment =
+                HorizontalAlignment.Stretch,
+
+            VerticalAlignment =
+                VerticalAlignment.Center,
+
+            TextAlignment =
+                TextAlignment.Center,
+
+            IsHitTestVisible = false
+        };
+
+        Border border =
+            CreateDashboardCellBorder(textBlock);
+
+        dashboardGrid.AddChild(
+            border,
+            row,
+            column);
+    }
+
     private string GetTriggeredPriceAlertDashboardText(
         FvgRecord record)
     {
@@ -10577,19 +10645,19 @@ public partial class CustomFVGsDetectorEngine : Robot
             dashboardGrid,
             "Position Trading - (M1, W1, D1)",
             2,
-            7);
+            8);
 
         AddDashboardGroupHeader(
             dashboardGrid,
             "Swing Trading - (W1, D1, 4H)",
-            9,
-            8);
+            10,
+            9);
 
         AddDashboardGroupHeader(
             dashboardGrid,
             "Short-Term Swing Trading - (D1, 4H, 1H)",
-            17,
-            8);
+            19,
+            9);
 
         // -------------------------------------------------
         // FULL-HEIGHT HEADINGS
@@ -10637,95 +10705,110 @@ public partial class CustomFVGsDetectorEngine : Robot
             "D1 PC",
             DashboardSortColumn.LTF_Possible_Candidate_D1);
 
+        AddDashboardSortHeaderButton(
+            dashboardGrid, 1, 9,
+            "D1 A+",
+            DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_D1);
+
         // -------------------------------------------------
         // SWING TRADING SUB-COLUMNS
         // -------------------------------------------------
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 9,
+            dashboardGrid, 1, 10,
             "Weekly IRL FVG",
             DashboardSortColumn.HTF_IRL_FVG_W1);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 10,
+            dashboardGrid, 1, 11,
             "W1 IRL Trigger Alert",
             DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_W1);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 11,
+            dashboardGrid, 1, 12,
             "W1 ERL TP Target",
             DashboardSortColumn.HTF_Swing_ERL_TP_Target_W1);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 12,
+            dashboardGrid, 1, 13,
             "W1-D1 Align",
             DashboardSortColumn.Bias_Alignment_W1_D1);
 
         // Trapped Orderflow Header Sortable Button for W1-D1 will be Replaced Here
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 13,
+            dashboardGrid, 1, 14,
             "W1-D1 Trapped",
             DashboardSortColumn.Trapped_Orderflow_W1_D1);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 14,
+            dashboardGrid, 1, 15,
             "4H IRL FVG",
             DashboardSortColumn.LTF_IRL_FVG_4H);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 15,
+            dashboardGrid, 1, 16,
             "4H Entry",
             DashboardSortColumn.LTF_Trade_Entry_4H);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 16,
+            dashboardGrid, 1, 17,
             "4H PC",
             DashboardSortColumn.LTF_Possible_Candidate_4H);
+
+        AddDashboardSortHeaderButton(
+            dashboardGrid, 1, 18,
+            "4H A+",
+            DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_4H);
 
         // -------------------------------------------------
         // SHORT-TERM SWING TRADING SUB-COLUMNS
         // -------------------------------------------------
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 17,
+            dashboardGrid, 1, 19,
             "Daily IRL FVG",
             DashboardSortColumn.HTF_IRL_FVG_D1);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 18,
+            dashboardGrid, 1, 20,
             "D1 IRL Trigger Alert",
             DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_D1);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 19,
+            dashboardGrid, 1, 21,
             "D1 ERL TP Target",
             DashboardSortColumn.HTF_Swing_ERL_TP_Target_D1);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 20,
+            dashboardGrid, 1, 22,
             "D1-4H Align",
             DashboardSortColumn.Bias_Alignment_D1_4H);
 
         // Trapped Orderflow Header Sortable Button for D1-4H will be Replaced Here
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 21,
+            dashboardGrid, 1, 23,
             "D1-4H Trapped",
             DashboardSortColumn.Trapped_Orderflow_D1_4H);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 22,
+            dashboardGrid, 1, 24,
             "1H IRL FVG",
             DashboardSortColumn.LTF_IRL_FVG_1H);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 23,
+            dashboardGrid, 1, 25,
             "1H Entry",
             DashboardSortColumn.LTF_Trade_Entry_1H);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 24,
+            dashboardGrid, 1, 26,
             "1H PC",
             DashboardSortColumn.LTF_Possible_Candidate_1H);
+
+        AddDashboardSortHeaderButton(
+            dashboardGrid, 1, 27,
+            "1H A+",
+            DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_1H);
     }
 
     private void AddDashboardSymbolInfoHeader(
@@ -12273,7 +12356,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             string symbolName =
                 symbols[row];
 
-            Grid rowGrid = new Grid(1, 25)
+            Grid rowGrid = new Grid(1, 28)
             {
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 VerticalAlignment = VerticalAlignment.Stretch,
@@ -12338,49 +12421,61 @@ public partial class CustomFVGsDetectorEngine : Robot
                 symbolName,
                 TimeFrame.Daily);       
 
+            // After D1 Possible Candidate
+            AddDashboardAPlusTradeEntryCell(
+                rowGrid, 0, 9,
+                symbolName,
+                TimeFrame.Daily);
+
 
             // -------------------------------------------------
             // SWING TRADING
             // -------------------------------------------------
 
             AddDashboardFvgButton(
-                rowGrid, 0, 9,
-                symbolName,
-                TimeFrame.Weekly);
-
-            AddDashboardPriceAlertCell(
                 rowGrid, 0, 10,
                 symbolName,
                 TimeFrame.Weekly);
 
-            AddDashboardTradeEntryTpCell(
+            AddDashboardPriceAlertCell(
                 rowGrid, 0, 11,
                 symbolName,
                 TimeFrame.Weekly);
 
-            AddDashboardBiasAlignmentCell(
+            AddDashboardTradeEntryTpCell(
                 rowGrid, 0, 12,
+                symbolName,
+                TimeFrame.Weekly);
+
+            AddDashboardBiasAlignmentCell(
+                rowGrid, 0, 13,
                 symbolName,
                 "W1-D1");
 
             // Trapped Orderflow Cell for W1-D1 will be Replaced Here
             AddDashboardTrappedOrderflowCell(
-                rowGrid, 0, 13,
+                rowGrid, 0, 14,
                 symbolName,
                 TimeFrame.Weekly);
 
             AddDashboardFvgButton(
-                rowGrid, 0, 14,
-                symbolName,
-                TimeFrame.Hour4);
-
-            AddDashboardTradeEntryCell(
                 rowGrid, 0, 15,
                 symbolName,
                 TimeFrame.Hour4);
 
-            AddDashboardPossibleCandidateCell(
+            AddDashboardTradeEntryCell(
                 rowGrid, 0, 16,
+                symbolName,
+                TimeFrame.Hour4);
+
+            AddDashboardPossibleCandidateCell(
+                rowGrid, 0, 17,
+                symbolName,
+                TimeFrame.Hour4);
+
+            // After 4H Possible Candidate
+            AddDashboardAPlusTradeEntryCell(
+                rowGrid, 0, 18,
                 symbolName,
                 TimeFrame.Hour4);
 
@@ -12390,43 +12485,49 @@ public partial class CustomFVGsDetectorEngine : Robot
             // -------------------------------------------------
 
             AddDashboardFvgButton(
-                rowGrid, 0, 17,
-                symbolName,
-                TimeFrame.Daily);
-
-            AddDashboardPriceAlertCell(
-                rowGrid, 0, 18,
-                symbolName,
-                TimeFrame.Daily);
-
-            AddDashboardTradeEntryTpCell(
                 rowGrid, 0, 19,
                 symbolName,
                 TimeFrame.Daily);
 
-            AddDashboardBiasAlignmentCell(
+            AddDashboardPriceAlertCell(
                 rowGrid, 0, 20,
+                symbolName,
+                TimeFrame.Daily);
+
+            AddDashboardTradeEntryTpCell(
+                rowGrid, 0, 21,
+                symbolName,
+                TimeFrame.Daily);
+
+            AddDashboardBiasAlignmentCell(
+                rowGrid, 0, 22,
                 symbolName,
                 "D1-4H");
 
             // Trapped Orderflow Cell for D1-4H will be Replaced Here
             AddDashboardTrappedOrderflowCell(
-                rowGrid, 0, 21,
+                rowGrid, 0, 23,
                 symbolName,
                 TimeFrame.Daily);
 
             AddDashboardFvgButton(
-                rowGrid, 0, 22,
+                rowGrid, 0, 24,
                 symbolName,
                 TimeFrame.Hour);
 
             AddDashboardTradeEntryCell(
-                rowGrid, 0, 23,
+                rowGrid, 0, 25,
                 symbolName,
                 TimeFrame.Hour);
 
             AddDashboardPossibleCandidateCell(
-                rowGrid, 0, 24,
+                rowGrid, 0, 26,
+                symbolName,
+                TimeFrame.Hour);
+
+            // After 1H Possible Candidate
+            AddDashboardAPlusTradeEntryCell(
+                rowGrid, 0, 27,
                 symbolName,
                 TimeFrame.Hour);
 
@@ -12436,10 +12537,10 @@ public partial class CustomFVGsDetectorEngine : Robot
             // -------------------------------------------------
 
             AddDashboardVerticalSeparator(
-                rowGrid, 0, 8, 1);
+                rowGrid, 0, 9, 1);
 
             AddDashboardVerticalSeparator(
-                rowGrid, 0, 16, 1);
+                rowGrid, 0, 18, 1);
 
 
             Border rowBorder =
