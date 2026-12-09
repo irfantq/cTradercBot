@@ -5913,6 +5913,11 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         _marketStructureBySeries[key] = engine;
 
+        if (_startupCompleted && !_storageWriteFailed)
+        {
+            RebuildTradeEntrySignalsAfterLifecycleRevalidation();
+        }
+
         Print(
             $"MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | " +
             $"Symbol={args.Bars.SymbolName} | " +
