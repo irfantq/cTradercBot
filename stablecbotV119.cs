@@ -600,8 +600,10 @@ public partial class CustomFVGsDetectorEngine : Robot
     // -------------------------------------------------
 
     private Window _tradeEntryAlertWindow;
-
     private TextBlock _tradeEntryAlertText;
+
+    private Window _aPlusTradeEntryAlertWindow;
+    private TextBlock _aPlusTradeEntryAlertText;
 
     private readonly Dictionary<string, TextBlock>
         _dashboardTradeEntryTpTexts =
@@ -2829,6 +2831,22 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Elapsed={shutdownWatch.Elapsed}");
 
         _tradeEntryAlertText = null;
+
+        if (_aPlusTradeEntryAlertWindow != null)
+        {
+            try
+            {
+                _aPlusTradeEntryAlertWindow.Close();
+            }
+            catch
+            {
+                // Ignore window-close errors during shutdown.
+            }
+
+            _aPlusTradeEntryAlertWindow = null;
+        }
+
+        _aPlusTradeEntryAlertText = null;
 
         _dashboardTradeEntryButtons.Clear();
         _dashboardPossibleCandidateButtons.Clear();
@@ -6321,7 +6339,9 @@ public partial class CustomFVGsDetectorEngine : Robot
             {
                 DetectTradeEntryForNewLtfFvg(fvg, true);
 
-                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation(true);
+                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation(
+                    true,
+                    true);
 
                 DetectPossibleCandidateForNewLtfFvg(fvg);
             }
@@ -8885,7 +8905,9 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         RefreshTradeEntryAlertWindow();
 
-        RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
+        RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation(
+            false,
+            allowWindow);
 
         Print(
             $"TRADE ENTRY REBUILD COMPLETE | " +
@@ -8895,7 +8917,8 @@ public partial class CustomFVGsDetectorEngine : Robot
     }
 
     private void RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation(
-        bool allowEmail = false)
+        bool allowEmail = false,
+        bool allowWindow = false)
     {
         List<string> invalidKeys = new List<string>();
 
@@ -8948,6 +8971,9 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             if (allowEmail)
                 QueueAPlusTradeEntryEmail(candidate);
+
+            if (allowWindow)
+                AddAPlusTradeEntryAlertToCollectiveWindow(candidate);
         }
 
         if (changed)
@@ -8968,6 +8994,8 @@ public partial class CustomFVGsDetectorEngine : Robot
                     symbolName,
                     TimeFrame.Hour);
             }
+
+            RefreshAPlusTradeEntryAlertWindow();
         }
 
         Print(
@@ -12211,6 +12239,99 @@ public partial class CustomFVGsDetectorEngine : Robot
                   string.Join(
                       "\n\n================================\n\n",
                       validSignals.ConvertAll(FormatTradeEntrySignal));
+    }
+
+    private void AddAPlusTradeEntryAlertToCollectiveWindow(
+        APlusTradeEntrySignal signal)
+    {
+        if (signal == null ||
+            !IsAPlusTradeEntrySignalValid(
+                signal,
+                out TradeEntrySignal tradeEntry,
+                out FvgRecord ltfRecord,
+                out FvgRecord htfRecord))
+        {
+            return;
+        }
+
+        if (_startupReconciliationInProgress)
+            return;
+
+        if (_aPlusTradeEntryAlertWindow == null)
+        {
+            _aPlusTradeEntryAlertText = new TextBlock
+            {
+                FontSize = 14,
+                ForegroundColor = Color.White,
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(15),
+                Padding = new Thickness(10)
+            };
+
+            ScrollViewer scrollViewer = new ScrollViewer
+            {
+                Content = _aPlusTradeEntryAlertText,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                BackgroundColor = Color.FromHex("#0F0F0F")
+            };
+
+            _aPlusTradeEntryAlertWindow = new Window
+            {
+                Title = "💎 A+ High-Probable Trade Entry Alerts",
+                Child = scrollViewer,
+                Width = 750,
+                Height = 700,
+                MinWidth = 500,
+                MinHeight = 400,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                Topmost = true
+            };
+
+            _aPlusTradeEntryAlertWindow.Closed += args =>
+            {
+                _aPlusTradeEntryAlertWindow = null;
+                _aPlusTradeEntryAlertText = null;
+            };
+
+            _aPlusTradeEntryAlertWindow.Show();
+        }
+
+        RefreshAPlusTradeEntryAlertWindow();
+    }
+
+    private void RefreshAPlusTradeEntryAlertWindow()
+    {
+        if (_aPlusTradeEntryAlertText == null)
+            return;
+
+        List<APlusTradeEntrySignal> validSignals =
+            new List<APlusTradeEntrySignal>();
+
+        foreach (APlusTradeEntrySignal signal
+                 in _aPlusTradeEntrySignals.Values)
+        {
+            if (IsAPlusTradeEntrySignalValid(
+                    signal,
+                    out TradeEntrySignal tradeEntry,
+                    out FvgRecord ltfRecord,
+                    out FvgRecord htfRecord))
+            {
+                validSignals.Add(signal);
+            }
+        }
+
+        validSignals.Sort((a, b) =>
+            b.TriggerTime.CompareTo(a.TriggerTime));
+
+        _aPlusTradeEntryAlertText.Text =
+            validSignals.Count == 0
+                ? "NO ACTIVE A+ HIGH-PROBABLE TRADE ENTRY ALERTS"
+                : "💎 ACTIVE A+ HIGH-PROBABLE TRADE ENTRY ALERTS 💎\n\n" +
+                  string.Join(
+                      "\n\n================================\n\n",
+                      validSignals.ConvertAll(
+                          FormatAPlusTradeEntrySignal));
     }
 
     private string FormatPossibleCandidateSignal(
