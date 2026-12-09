@@ -10862,7 +10862,15 @@ public partial class CustomFVGsDetectorEngine : Robot
             button.ForegroundColor = Color.LightGray;
             button.BackgroundColor = Color.FromHex("#0F0F0F");
 
-            RefreshTrappedOrderflowDetailWindow();
+            if (string.Equals(
+                _trappedOrderflowDetailSymbol,
+                symbolName,
+                StringComparison.Ordinal) &&
+                _trappedOrderflowDetailTimeFrame == primaryTimeFrame)
+            {
+                RefreshTrappedOrderflowDetailWindow();
+            }
+
             return;
         }
 
@@ -10874,7 +10882,15 @@ public partial class CustomFVGsDetectorEngine : Robot
             ? Color.FromArgb(255, 150, 50, 55)
             : Color.FromArgb(255, 35, 125, 70);
 
-        RefreshTrappedOrderflowDetailWindow();
+        if (string.Equals(
+            _trappedOrderflowDetailSymbol,
+            symbolName,
+            StringComparison.Ordinal) &&
+            _trappedOrderflowDetailTimeFrame == primaryTimeFrame)
+        {
+            RefreshTrappedOrderflowDetailWindow();
+        }
+        
     }
     
     private void AddDashboardPriceAlertCell(
