@@ -6338,7 +6338,7 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         if (marketStructureBiasChanged)
         {
-            RebuildTradeEntrySignalsAfterLifecycleRevalidation();
+            RebuildTradeEntrySignalsAfterLifecycleRevalidation(true);
         }
     }
 
@@ -8786,7 +8786,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"CurrentSignals={_possibleCandidateSignals.Count}");
     }
 
-    private void RebuildTradeEntrySignalsAfterLifecycleRevalidation()
+    private void RebuildTradeEntrySignalsAfterLifecycleRevalidation(
+        bool allowWindow = false)
     {
         List<string> invalidKeys =
             new List<string>();
@@ -8846,7 +8847,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             DetectTradeEntryForNewLtfFvg(
                 record.Formation,
                 false,
-                false);
+                allowWindow);
 
             if (_tradeEntrySignals.Count > signalsBefore)
                 added = true;
