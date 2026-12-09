@@ -14197,6 +14197,66 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
+        if (sortColumn == DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_D1 ||
+            sortColumn == DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_4H ||
+            sortColumn == DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_1H)
+        {
+            TimeFrame ltfTimeFrame;
+
+            if (sortColumn == DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_D1)
+                ltfTimeFrame = TimeFrame.Daily;
+            else if (sortColumn == DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_4H)
+                ltfTimeFrame = TimeFrame.Hour4;
+            else
+                ltfTimeFrame = TimeFrame.Hour;
+
+            Dictionary<string, int> aPlusWatchlistOrder =
+                new Dictionary<string, int>();
+
+            for (int i = 0;
+                 i < _dashboardWatchlistSymbols.Count;
+                 i++)
+            {
+                aPlusWatchlistOrder[
+                    _dashboardWatchlistSymbols[i]] = i;
+            }
+
+            sortedSymbols.Sort((symbolA, symbolB) =>
+            {
+                APlusTradeEntrySignal signalA =
+                    FindLatestAPlusTradeEntrySignal(
+                        symbolA,
+                        ltfTimeFrame);
+
+                APlusTradeEntrySignal signalB =
+                    FindLatestAPlusTradeEntrySignal(
+                        symbolB,
+                        ltfTimeFrame);
+
+                if (signalA == null && signalB == null)
+                    return aPlusWatchlistOrder[symbolA].CompareTo(
+                        aPlusWatchlistOrder[symbolB]);
+
+                if (signalA == null)
+                    return 1;
+
+                if (signalB == null)
+                    return -1;
+
+                int result =
+                    signalB.TriggerTime.CompareTo(
+                        signalA.TriggerTime);
+
+                return result != 0
+                    ? result
+                    : aPlusWatchlistOrder[symbolA].CompareTo(
+                        aPlusWatchlistOrder[symbolB]);
+            });
+
+            RebuildDashboardRows(sortedSymbols);
+            return;
+        }
+
         if (sortColumn == DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_M1 ||
             sortColumn == DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_W1 ||
             sortColumn == DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_D1)
