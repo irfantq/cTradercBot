@@ -2658,6 +2658,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             SaveTradeEntrySignals();
 
+            SaveAPlusTradeEntrySignals();
+
             SavePossibleCandidateSignals();
 
             Print(
@@ -6050,7 +6052,12 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
 
             if (targetStateChanged)
+            {
                 SaveFvgRegistry();
+
+                if (_startupCompleted && !_storageWriteFailed)
+                    RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
+            }
         }
 
         // Monitor frozen HTF ERL targets using the
@@ -6079,6 +6086,8 @@ public partial class CustomFVGsDetectorEngine : Robot
                 // Remove any now-expired signals from the
                 // collective Trade Entry Alerts window.
                 RefreshTradeEntryAlertWindow();
+
+                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
             }
         }
 
