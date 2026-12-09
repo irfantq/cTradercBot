@@ -6272,7 +6272,9 @@ public partial class CustomFVGsDetectorEngine : Robot
             // the HTF ERL wick target does not extend.
             if (_startupCompleted && !_storageWriteFailed)
             {
-                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
+                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation(
+                    false,
+                    true);
             }
         }
 
