@@ -6113,6 +6113,9 @@ public partial class CustomFVGsDetectorEngine : Robot
                 bars.TimeFrame == TimeFrame.Hour)
             {
                 DetectTradeEntryForNewLtfFvg(fvg, true);
+
+                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
+
                 DetectPossibleCandidateForNewLtfFvg(fvg);
             }
         }
@@ -7776,6 +7779,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             return;
         }
+
+        RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
 
         Print(
             $"NEW {fvg.Direction} FVG | " +
