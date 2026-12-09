@@ -582,6 +582,10 @@ public partial class CustomFVGsDetectorEngine : Robot
         _dashboardPossibleCandidateButtons =
             new Dictionary<string, Button>();
 
+    private readonly Dictionary<string, Button>
+        _dashboardAPlusTradeEntryButtons =
+            new Dictionary<string, Button>();
+
     private Window _tradeEntryDetailWindow;
 
     private TextBlock _tradeEntryDetailText;
@@ -8945,7 +8949,24 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
 
         if (changed)
+        {
             SaveAPlusTradeEntrySignals();
+
+            foreach (string symbolName in _dashboardWatchlistSymbols)
+            {
+                UpdateDashboardAPlusTradeEntryCell(
+                    symbolName,
+                    TimeFrame.Daily);
+
+                UpdateDashboardAPlusTradeEntryCell(
+                    symbolName,
+                    TimeFrame.Hour4);
+
+                UpdateDashboardAPlusTradeEntryCell(
+                    symbolName,
+                    TimeFrame.Hour);
+            }
+        }
 
         Print(
             $"A+ TRADE ENTRY REBUILD COMPLETE | " +
@@ -10546,41 +10567,33 @@ public partial class CustomFVGsDetectorEngine : Robot
         string symbolName,
         TimeFrame timeFrame)
     {
-        TextBlock textBlock = new TextBlock
+        string key = $"{symbolName}|{timeFrame.Name}";
+
+        Button button = new Button
         {
             Text = "—",
-
-            Padding =
-                new Thickness(3, 0, 3, 0),
-
-            FontSize = 11,
+            FontSize = 13,
             FontWeight = FontWeight.Bold,
-
-            ForegroundColor =
-                Color.LightGray,
-
-            BackgroundColor =
-                Color.FromHex("#0F0F0F"),
-
-            HorizontalAlignment =
-                HorizontalAlignment.Stretch,
-
-            VerticalAlignment =
-                VerticalAlignment.Center,
-
-            TextAlignment =
-                TextAlignment.Center,
-
-            IsHitTestVisible = false
+            ForegroundColor = Color.LightGray,
+            BackgroundColor = Color.FromHex("#0F0F0F"),
+            BorderThickness = 0,
+            CornerRadius = 0,
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center
         };
 
-        Border border =
-            CreateDashboardCellBorder(textBlock);
+        _dashboardAPlusTradeEntryButtons[key] = button;
 
         dashboardGrid.AddChild(
-            border,
+            CreateDashboardCellBorder(button),
             row,
             column);
+
+        UpdateDashboardAPlusTradeEntryCell(
+            symbolName,
+            timeFrame);
     }
 
     private string GetTriggeredPriceAlertDashboardText(
@@ -11441,6 +11454,95 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
 
         return signal;
+    }
+
+    private APlusTradeEntrySignal FindLatestAPlusTradeEntrySignal(
+        string symbolName,
+        TimeFrame ltfTimeFrame)
+    {
+        TimeFrame htfTimeFrame;
+
+        if (ltfTimeFrame == TimeFrame.Daily)
+            htfTimeFrame = TimeFrame.Monthly;
+        else if (ltfTimeFrame == TimeFrame.Hour4)
+            htfTimeFrame = TimeFrame.Weekly;
+        else if (ltfTimeFrame == TimeFrame.Hour)
+            htfTimeFrame = TimeFrame.Daily;
+        else
+            return null;
+
+        FvgRecord selectedHtfRecord =
+            FindLatestActiveFvg(
+                symbolName,
+                htfTimeFrame);
+
+        if (selectedHtfRecord == null ||
+            !_aPlusTradeEntrySignals.TryGetValue(
+                selectedHtfRecord.Key,
+                out APlusTradeEntrySignal signal))
+        {
+            return null;
+        }
+
+        if (!IsAPlusTradeEntrySignalValid(
+                signal,
+                out TradeEntrySignal tradeEntry,
+                out FvgRecord ltfRecord,
+                out FvgRecord htfRecord))
+        {
+            return null;
+        }
+
+        if (htfRecord.Key != selectedHtfRecord.Key ||
+            ltfRecord.Formation.TimeFrame != ltfTimeFrame ||
+            !string.Equals(
+                ltfRecord.Formation.SymbolName,
+                symbolName,
+                StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        return signal;
+    }
+
+    private void UpdateDashboardAPlusTradeEntryCell(
+        string symbolName,
+        TimeFrame ltfTimeFrame)
+    {
+        string key = $"{symbolName}|{ltfTimeFrame.Name}";
+
+        if (!_dashboardAPlusTradeEntryButtons.TryGetValue(
+                key,
+                out Button button))
+        {
+            return;
+        }
+
+        APlusTradeEntrySignal signal =
+            FindLatestAPlusTradeEntrySignal(
+                symbolName,
+                ltfTimeFrame);
+
+        if (signal == null ||
+            !_fvgRegistry.TryGetValue(
+                signal.HtfFvgKey,
+                out FvgRecord htfRecord) ||
+            htfRecord?.Formation == null)
+        {
+            button.Text = "—";
+            button.ForegroundColor = Color.LightGray;
+            button.BackgroundColor = Color.FromHex("#0F0F0F");
+            return;
+        }
+
+        button.Text = "💎";
+        button.ForegroundColor = Color.White;
+
+        button.BackgroundColor =
+            htfRecord.Formation.Direction == FvgDirection.Bullish
+                ? Color.FromArgb(255, 35, 125, 70)
+                : Color.FromArgb(255, 150, 50, 55);
     }
 
     private void UpdateDashboardTradeEntryCell(
