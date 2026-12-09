@@ -1393,6 +1393,118 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         return found ? extreme : (double?)null;
     }
+
+    private double? CalculateTrappedOrderflowBodyExtreme(
+        FvgFormation fvg,
+        DateTime? upToTime = null)
+    {
+        if (fvg == null)
+            return null;
+
+        string seriesKey =
+            GetSeriesKey(fvg.SymbolName, fvg.TimeFrame);
+
+        if (!_barsBySeries.TryGetValue(
+                seriesKey,
+                out Bars bars) ||
+            bars == null ||
+            bars.Count < 3)
+        {
+            return null;
+        }
+
+        int lastClosedIndex = bars.Count - 2;
+
+        DateTime c2OpenUtc =
+            fvg.MiddleCandleOpenTime.ToUniversalTime();
+
+        DateTime c3OpenUtc =
+            fvg.ThirdCandleOpenTime.ToUniversalTime();
+
+        DateTime? cutoffUtc =
+            upToTime.HasValue
+                ? upToTime.Value.ToUniversalTime()
+                : (DateTime?)null;
+
+        int c2Index = -1;
+        int c3Index = -1;
+
+        for (int i = 0; i <= lastClosedIndex; i++)
+        {
+            DateTime candleOpenUtc =
+                bars.OpenTimes[i].ToUniversalTime();
+
+            if (candleOpenUtc == c2OpenUtc)
+                c2Index = i;
+
+            if (candleOpenUtc == c3OpenUtc)
+                c3Index = i;
+
+            if (c2Index >= 0 && c3Index >= 0)
+                break;
+        }
+
+        if (c2Index < 0 ||
+            c3Index < 0 ||
+            c2Index >= c3Index ||
+            c3Index > lastClosedIndex)
+        {
+            return null;
+        }
+
+        DateTime c3CloseUtc =
+            GetCandleCloseTime(
+                bars.OpenTimes[c3Index],
+                fvg.TimeFrame).ToUniversalTime();
+
+        if (cutoffUtc.HasValue &&
+            c3CloseUtc > cutoffUtc.Value)
+        {
+            return null;
+        }
+
+        double extreme =
+            fvg.Direction == FvgDirection.Bullish
+                ? double.MinValue
+                : double.MaxValue;
+
+        bool found = false;
+
+        for (int i = c2Index; i <= lastClosedIndex; i++)
+        {
+            DateTime candleCloseUtc =
+                GetCandleCloseTime(
+                    bars.OpenTimes[i],
+                    fvg.TimeFrame).ToUniversalTime();
+
+            if (cutoffUtc.HasValue &&
+                candleCloseUtc > cutoffUtc.Value)
+            {
+                continue;
+            }
+
+            double candleBodyExtreme =
+                fvg.Direction == FvgDirection.Bullish
+                    ? Math.Max(
+                        bars.OpenPrices[i],
+                        bars.ClosePrices[i])
+                    : Math.Min(
+                        bars.OpenPrices[i],
+                        bars.ClosePrices[i]);
+
+            if (!found ||
+                (fvg.Direction == FvgDirection.Bullish &&
+                 candleBodyExtreme > extreme) ||
+                (fvg.Direction == FvgDirection.Bearish &&
+                 candleBodyExtreme < extreme))
+            {
+                extreme = candleBodyExtreme;
+                found = true;
+            }
+        }
+
+        return found ? extreme : (double?)null;
+    }
    
     private bool UpdateHtfSwingErlTarget(
         FvgRecord record,
@@ -1441,6 +1553,10 @@ public partial class CustomFVGsDetectorEngine : Robot
         {
             return false;
         }
+
+        // Refresh the independent Trapped Orderflow body extreme
+        // whenever another eligible HTF candle has confirmed closed.
+        InvalidateTrappedOrderflowCache();
 
         DateTime candleClose =
             GetCandleCloseTime(candleOpen, fvg.TimeFrame);
@@ -9421,8 +9537,15 @@ public partial class CustomFVGsDetectorEngine : Robot
                 ? primaryFvg.LowerPrice
                 : primaryFvg.UpperPrice;
 
-        double target =
-            primaryRecord.TradeEntryTpTarget.Value;
+        double? bodyExtreme =
+            CalculateTrappedOrderflowBodyExtreme(
+                primaryFvg,
+                primaryRecord.TradeEntryTpTargetFrozen
+                    ? primaryRecord.PriceAlertTriggeredTime
+                    : null);
+
+        if (!bodyExtreme.HasValue)
+            return false;
 
         if (double.IsNaN(primaryBoundary) ||
             double.IsInfinity(primaryBoundary) ||
@@ -9434,10 +9557,10 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         // Normalize the primary FVG-to-ERL range.
         double rangeLow =
-            Math.Min(primaryBoundary, target);
+            Math.Min(primaryBoundary, bodyExtreme.Value);
 
         double rangeHigh =
-            Math.Max(primaryBoundary, target);
+            Math.Max(primaryBoundary, bodyExtreme.Value);
 
         FvgDirection opposingDirection =
             primaryFvg.Direction == FvgDirection.Bullish
