@@ -42,6 +42,9 @@ public partial class CustomFVGsDetectorEngine : Robot
     private string TradeEntryEmailQueueFilePath =>
         Path.Combine(BotDataPath, "trade_entry_email_queue.txt");
 
+    private string APlusTradeEntryEmailQueueFilePath =>
+        Path.Combine(BotDataPath, "a_plus_trade_entry_email_queue.txt");
+
     // cBot Data Storage Recovery Controls
     // Stage 5: Storage Recovery State.
     private bool _storageRecoveryFailed;
@@ -68,6 +71,9 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     [Parameter("Enable Trade Entry Email Alerts", DefaultValue = true, Group = "Trade Entry Email Alerts")]
     public bool EnableTradeEntryEmailAlerts { get; set; }
+
+    [Parameter("Enable A+ High-Probable Trade Entry Email Alerts", DefaultValue = true, Group = "A+ Trade Entry Email Alerts")]
+    public bool EnableAPlusTradeEntryEmailAlerts { get; set; }
 
     [Parameter("Enable FVG Price Alerts", DefaultValue = true, Group = "FVG Price Alerts")]
     public bool EnableFvgPriceAlerts { get; set; }
@@ -961,6 +967,48 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private const int TradeEntryEmailSendIntervalSeconds = 15;
 
+
+
+    // A+ HIGH-PROBABLE TRADE ENTRY EMAIL QUEUE STATE
+
+    private readonly Queue<APlusTradeEntrySignal>
+        _aPlusTradeEntryEmailQueue =
+            new Queue<APlusTradeEntrySignal>();
+
+    private readonly Dictionary<string, EmailQueueRecord>
+        _aPlusTradeEntryEmailQueueRecords =
+            new Dictionary<string, EmailQueueRecord>();
+
+    private readonly HashSet<string>
+        _queuedAPlusTradeEntryEmailKeys =
+            new HashSet<string>();
+
+    private readonly HashSet<string>
+        _submittedAPlusTradeEntryEmailKeys =
+            new HashSet<string>();
+
+    private readonly HashSet<string>
+        _failedAPlusTradeEntryEmailKeys =
+            new HashSet<string>();
+
+    private readonly Dictionary<string, int>
+        _aPlusTradeEntryEmailAttempts =
+            new Dictionary<string, int>();
+
+    private int _aPlusTradeEntryEmailAttemptCount;
+    private int _aPlusTradeEntryEmailSubmittedCount;
+    private int _aPlusTradeEntryEmailFailedAttemptCount;
+    private int _totalAPlusTradeEntryEmailsQueued;
+
+    private int _lastLoggedPendingAPlusTradeEntryEmailCount = -1;
+
+    private DateTime _lastAPlusTradeEntryEmailSendTime =
+        DateTime.MinValue;
+
+    private const int MaxAPlusTradeEntryEmailAttempts = 3;
+
+    private const int APlusTradeEntryEmailSendIntervalSeconds = 15;
+
     // -------------------------------------------------
     // STARTUP HISTORICAL REBUILD LIMITS
     // -------------------------------------------------
@@ -1112,6 +1160,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         if (EnableReconciliation ||
             EnableFvgEmailAlerts ||
             EnableTradeEntryEmailAlerts ||
+            EnableAPlusTradeEntryEmailAlerts ||
             EnableFvgPriceAlerts)
         {
             Timer.Start(1);
@@ -1154,6 +1203,13 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Submitted={_tradeEntryEmailSubmittedCount} | " +
             $"Pending={_tradeEntryEmailQueue.Count} | " +
             $"NeedsReview={_tradeEntryEmailFailedAttemptCount}");
+
+        Print(
+            $"A+ TRADE ENTRY EMAIL QUEUE READY | " +
+            $"Total={_totalAPlusTradeEntryEmailsQueued} | " +
+            $"Submitted={_aPlusTradeEntryEmailSubmittedCount} | " +
+            $"Pending={_aPlusTradeEntryEmailQueue.Count} | " +
+            $"NeedsReview={_aPlusTradeEntryEmailFailedAttemptCount}");
 
         Print(
             $"FVG ENGINE READY | " +
@@ -3376,6 +3432,14 @@ public partial class CustomFVGsDetectorEngine : Robot
             "Trade Entry Email Queue");
     }
 
+    private bool SaveAPlusTradeEntryEmailQueueRecords()
+    {
+        return SaveEmailQueueRecords(
+            APlusTradeEntryEmailQueueFilePath,
+            _aPlusTradeEntryEmailQueueRecords,
+            "A+ Trade Entry Email Queue");
+    }
+
     private string EncodeEmailPayloadField(string value)
     {
         return Convert.ToBase64String(
@@ -3500,6 +3564,45 @@ public partial class CustomFVGsDetectorEngine : Robot
         };
     }
 
+    private string SerializeAPlusTradeEntryEmailPayload(
+        APlusTradeEntrySignal signal)
+    {
+        string[] fields =
+        {
+            signal.LtfFvgKey,
+            signal.HtfFvgKey,
+            signal.TriggerTime.ToUniversalTime().ToString("O")
+        };
+
+        for (int i = 0; i < fields.Length; i++)
+            fields[i] = EncodeEmailPayloadField(fields[i]);
+
+        return string.Join("|", fields);
+    }
+
+    private APlusTradeEntrySignal DeserializeAPlusTradeEntryEmailPayload(
+        string payload)
+    {
+        string[] fields = payload.Split('|');
+
+        if (fields.Length != 3)
+            throw new InvalidDataException(
+                "Invalid A+ Trade Entry email payload field count.");
+
+        for (int i = 0; i < fields.Length; i++)
+            fields[i] = DecodeEmailPayloadField(fields[i]);
+
+        return new APlusTradeEntrySignal
+        {
+            LtfFvgKey = fields[0],
+            HtfFvgKey = fields[1],
+            TriggerTime = DateTime.Parse(
+                fields[2],
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.RoundtripKind)
+        };
+    }
+
     private void LoadEmailQueueRecords(
         string filePath,
         Dictionary<string, EmailQueueRecord> records,
@@ -3572,8 +3675,10 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             if (description == "FVG Email Queue")
                 saved = SaveFvgEmailQueueRecords();
-            else
+            else if (description == "Trade Entry Email Queue")
                 saved = SaveTradeEntryEmailQueueRecords();
+            else
+                saved = SaveAPlusTradeEntryEmailQueueRecords();
 
             if (!saved)
             {
@@ -3600,6 +3705,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                 TradeEntryEmailQueueFilePath,
                 _tradeEntryEmailQueueRecords,
                 "Trade Entry Email Queue");
+
+            LoadEmailQueueRecords(
+                APlusTradeEntryEmailQueueFilePath,
+                _aPlusTradeEntryEmailQueueRecords,
+                "A+ Trade Entry Email Queue");
 
             // Restore FVG queue records in their original creation order.
             List<EmailQueueRecord> fvgPending =
@@ -3729,6 +3839,63 @@ public partial class CustomFVGsDetectorEngine : Robot
                 $"FVG Submitted={_submittedFvgEmailKeys.Count} | " +
                 $"Trade Entry Pending={_tradeEntryEmailQueue.Count} | " +
                 $"Trade Entry Submitted={_submittedTradeEntryEmailKeys.Count}");
+                
+
+            // Restore A+ Trade Entry email queue in creation order.
+            List<EmailQueueRecord> aPlusPending =
+                new List<EmailQueueRecord>();
+
+            foreach (EmailQueueRecord record
+                     in _aPlusTradeEntryEmailQueueRecords.Values)
+            {
+                if (record.Status == EmailQueueStatus.Pending)
+                    aPlusPending.Add(record);
+
+                if (record.Status == EmailQueueStatus.Submitted)
+                    _submittedAPlusTradeEntryEmailKeys.Add(record.Key);
+            }
+
+            aPlusPending.Sort((a, b) =>
+                a.CreatedUtc.CompareTo(b.CreatedUtc));
+
+            foreach (EmailQueueRecord record in aPlusPending)
+            {
+                APlusTradeEntrySignal signal =
+                    DeserializeAPlusTradeEntryEmailPayload(record.Payload);
+
+                if (signal.Key != record.Key)
+                    throw new InvalidDataException(
+                        "Restored A+ Trade Entry email key does not match its payload.");
+
+                _aPlusTradeEntryEmailQueue.Enqueue(signal);
+                _queuedAPlusTradeEntryEmailKeys.Add(record.Key);
+                _aPlusTradeEntryEmailAttempts[record.Key] = record.Attempts;
+            }
+
+            _aPlusTradeEntryEmailAttemptCount = 0;
+            _aPlusTradeEntryEmailSubmittedCount = 0;
+            _aPlusTradeEntryEmailFailedAttemptCount = 0;
+
+            _totalAPlusTradeEntryEmailsQueued =
+                _aPlusTradeEntryEmailQueueRecords.Count;
+
+            foreach (EmailQueueRecord record
+                     in _aPlusTradeEntryEmailQueueRecords.Values)
+            {
+                _aPlusTradeEntryEmailAttemptCount += record.Attempts;
+
+                if (record.Status == EmailQueueStatus.Submitted)
+                    _aPlusTradeEntryEmailSubmittedCount++;
+
+                if (record.Status == EmailQueueStatus.Failed ||
+                    record.Status == EmailQueueStatus.NeedsReview)
+                {
+                    _aPlusTradeEntryEmailFailedAttemptCount++;
+                }
+            }
+
+            _lastLoggedPendingAPlusTradeEntryEmailCount =
+                _aPlusTradeEntryEmailQueue.Count;
         }
         catch (Exception ex)
         {
@@ -3764,6 +3931,16 @@ public partial class CustomFVGsDetectorEngine : Robot
                 Print(
                     $"TRADE ENTRY EMAIL QUEUE FILE CREATED | " +
                     $"Path={TradeEntryEmailQueueFilePath}");
+            }
+
+            if (!System.IO.File.Exists(APlusTradeEntryEmailQueueFilePath))
+            {
+                if (!SaveAPlusTradeEntryEmailQueueRecords())
+                    return;
+
+                Print(
+                    $"A+ TRADE ENTRY EMAIL QUEUE FILE CREATED | " +
+                    $"Path={APlusTradeEntryEmailQueueFilePath}");
             }
         }
         catch (Exception ex)
