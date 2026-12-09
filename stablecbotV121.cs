@@ -8009,7 +8009,14 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-        RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
+        bool isHigherTimeframe =
+            fvg.TimeFrame == TimeFrame.Monthly ||
+            fvg.TimeFrame == TimeFrame.Weekly ||
+            fvg.TimeFrame == TimeFrame.Daily;
+
+        RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation(
+            false,
+            isHigherTimeframe);
 
         Print(
             $"NEW {fvg.Direction} FVG | " +
