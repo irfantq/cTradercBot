@@ -6054,9 +6054,13 @@ public partial class CustomFVGsDetectorEngine : Robot
             if (targetStateChanged)
             {
                 SaveFvgRegistry();
+            }
 
-                if (_startupCompleted && !_storageWriteFailed)
-                    RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
+            // Trapped Orderflow body extremes can change even when
+            // the HTF ERL wick target does not extend.
+            if (_startupCompleted && !_storageWriteFailed)
+            {
+                RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
             }
         }
 
