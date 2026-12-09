@@ -28,6 +28,9 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private string TradeEntryFilePath =>
         Path.Combine(BotDataPath, "trade_entry_signals.txt");
+
+    private string APlusTradeEntryFilePath =>
+        Path.Combine(BotDataPath, "a_plus_trade_entry_signals.txt");
         
     private string PossibleCandidateFilePath =>
         Path.Combine(BotDataPath, "possible_candidate_signals.txt");
@@ -1014,6 +1017,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         RebuildHtfErlTargetSweepsFromLtfHistory();
 
         LoadTradeEntrySignals();
+
+        LoadAPlusTradeEntrySignals();
 
         LoadPossibleCandidateSignals();
 
@@ -3049,6 +3054,11 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
 
         return true;
+    }
+
+    private bool IsValidAPlusTradeEntryLines(string[] lines)
+    {
+        return IsValidTradeEntryLines(lines);
     }
 
     private bool IsValidPossibleCandidateLines(string[] lines)
@@ -6395,6 +6405,111 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
     }
 
+        private void SaveAPlusTradeEntrySignals()
+    {
+        try
+        {
+            List<string> lines = new List<string>();
+
+            foreach (APlusTradeEntrySignal signal
+                     in _aPlusTradeEntrySignals.Values)
+            {
+                if (signal == null ||
+                    string.IsNullOrWhiteSpace(signal.LtfFvgKey) ||
+                    string.IsNullOrWhiteSpace(signal.HtfFvgKey))
+                {
+                    continue;
+                }
+
+                string ltfKey = Convert.ToBase64String(
+                    System.Text.Encoding.UTF8.GetBytes(signal.LtfFvgKey));
+
+                string htfKey = Convert.ToBase64String(
+                    System.Text.Encoding.UTF8.GetBytes(signal.HtfFvgKey));
+
+                lines.Add(string.Join("|",
+                    ltfKey,
+                    htfKey,
+                    signal.TriggerTime.ToString("O")));
+            }
+
+            SaveStorageLinesAtomically(
+                APlusTradeEntryFilePath,
+                lines,
+                IsValidAPlusTradeEntryLines,
+                "A+ Trade Entry Signals");
+        }
+        catch (Exception ex)
+        {
+            HandleStorageWriteFailure(
+                "a_plus_trade_entry_signals.txt",
+                ex);
+        }
+    }
+
+    private void LoadAPlusTradeEntrySignals()
+    {
+        try
+        {
+            _aPlusTradeEntrySignals.Clear();
+
+            if (!System.IO.File.Exists(APlusTradeEntryFilePath) &&
+                !System.IO.File.Exists(GetStorageBackupPath(APlusTradeEntryFilePath)))
+            {
+                Print("A+ TRADE ENTRY LOAD | No existing file or backup found.");
+                return;
+            }
+
+            string[] lines = ReadStorageLinesWithBackup(
+                APlusTradeEntryFilePath,
+                IsValidAPlusTradeEntryLines,
+                "A+ Trade Entry Signals");
+
+            foreach (string line in lines)
+            {
+                if (string.IsNullOrWhiteSpace(line))
+                    continue;
+
+                string[] parts = line.Split('|');
+
+                string ltfKey = NormalizeFvgKey(
+                    System.Text.Encoding.UTF8.GetString(
+                        Convert.FromBase64String(parts[0])));
+
+                string htfKey = NormalizeFvgKey(
+                    System.Text.Encoding.UTF8.GetString(
+                        Convert.FromBase64String(parts[1])));
+
+                DateTime triggerTime = DateTime.Parse(
+                    parts[2],
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.RoundtripKind);
+
+                APlusTradeEntrySignal signal = new APlusTradeEntrySignal
+                {
+                    LtfFvgKey = ltfKey,
+                    HtfFvgKey = htfKey,
+                    TriggerTime = triggerTime
+                };
+
+                if (!_aPlusTradeEntrySignals.ContainsKey(signal.Key))
+                    _aPlusTradeEntrySignals.Add(signal.Key, signal);
+            }
+
+            Print(
+                $"A+ TRADE ENTRY SIGNALS LOADED | " +
+                $"Count={_aPlusTradeEntrySignals.Count}");
+        }
+        catch (Exception ex)
+        {
+            _storageRecoveryFailed = true;
+
+            Print(
+                $"A+ TRADE ENTRY RECOVERY FAILED | " +
+                $"Path={APlusTradeEntryFilePath} | Error={ex}");
+        }
+    }
+
     private void SavePossibleCandidateSignals()
     {
         try
@@ -8526,11 +8641,74 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         RefreshTradeEntryAlertWindow();
 
+        RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation();
+
         Print(
             $"TRADE ENTRY REBUILD COMPLETE | " +
             $"RemovedInvalid={invalidKeys.Count} | " +
             $"ActiveLtfCandidates={activeLtfRecords.Count} | " +
             $"CurrentSignals={_tradeEntrySignals.Count}");
+    }
+
+    private void RebuildAPlusTradeEntrySignalsAfterLifecycleRevalidation()
+    {
+        List<string> invalidKeys = new List<string>();
+
+        foreach (APlusTradeEntrySignal signal
+                 in _aPlusTradeEntrySignals.Values)
+        {
+            if (!IsAPlusTradeEntrySignalValid(
+                    signal,
+                    out TradeEntrySignal tradeEntry,
+                    out FvgRecord ltfRecord,
+                    out FvgRecord htfRecord))
+            {
+                invalidKeys.Add(signal.Key);
+            }
+        }
+
+        bool changed = false;
+
+        foreach (string key in invalidKeys)
+        {
+            _aPlusTradeEntrySignals.Remove(key);
+            changed = true;
+        }
+
+        foreach (TradeEntrySignal tradeEntry
+                 in _tradeEntrySignals.Values)
+        {
+            APlusTradeEntrySignal candidate =
+                new APlusTradeEntrySignal
+                {
+                    LtfFvgKey = tradeEntry.LtfFvgKey,
+                    HtfFvgKey = tradeEntry.HtfFvgKey,
+                    TriggerTime = tradeEntry.TriggerTime
+                };
+
+            if (_aPlusTradeEntrySignals.ContainsKey(candidate.Key))
+                continue;
+
+            if (!IsAPlusTradeEntrySignalValid(
+                    candidate,
+                    out TradeEntrySignal validatedTradeEntry,
+                    out FvgRecord ltfRecord,
+                    out FvgRecord htfRecord))
+            {
+                continue;
+            }
+
+            _aPlusTradeEntrySignals.Add(candidate.Key, candidate);
+            changed = true;
+        }
+
+        if (changed)
+            SaveAPlusTradeEntrySignals();
+
+        Print(
+            $"A+ TRADE ENTRY REBUILD COMPLETE | " +
+            $"RemovedInvalid={invalidKeys.Count} | " +
+            $"CurrentSignals={_aPlusTradeEntrySignals.Count}");
     }
 
     private void ProcessTradeEntryEmailQueue()
