@@ -4220,14 +4220,6 @@ public partial class CustomFVGsDetectorEngine : Robot
     {
         missingRecords = 0;
 
-        string existingPath =
-            System.IO.File.Exists(FvgRegistryFilePath)
-                ? FvgRegistryFilePath
-                : GetStorageBackupPath(FvgRegistryFilePath);
-
-        if (!System.IO.File.Exists(existingPath))
-            return true;
-
         HashSet<string> newKeys = new HashSet<string>();
 
         foreach (string line in newLines)
@@ -4238,7 +4230,10 @@ public partial class CustomFVGsDetectorEngine : Robot
             string[] parts = line.Split('|');
 
             if (parts.Length < 6)
+            {
+                missingRecords = -1;
                 return false;
+            }
 
             DateTime thirdCandleTime =
                 ParseRegistryUtcTime(parts[5]);
@@ -4250,26 +4245,51 @@ public partial class CustomFVGsDetectorEngine : Robot
             newKeys.Add(key);
         }
 
-        string[] existingLines =
-            System.IO.File.ReadAllLines(existingPath);
+        HashSet<string> existingKeys = new HashSet<string>();
 
-        foreach (string line in existingLines)
+        string backupPath =
+            GetStorageBackupPath(FvgRegistryFilePath);
+
+        string[] existingPaths =
         {
-            if (string.IsNullOrWhiteSpace(line))
+            FvgRegistryFilePath,
+            backupPath
+        };
+
+        foreach (string path in existingPaths)
+        {
+            if (!System.IO.File.Exists(path))
                 continue;
 
-            string[] parts = line.Split('|');
+            string[] existingLines =
+                System.IO.File.ReadAllLines(path);
 
-            if (parts.Length < 6)
-                return false;
+            foreach (string line in existingLines)
+            {
+                if (string.IsNullOrWhiteSpace(line))
+                    continue;
 
-            DateTime thirdCandleTime =
-                ParseRegistryUtcTime(parts[5]);
+                string[] parts = line.Split('|');
 
-            string key =
-                $"{parts[0]}|{parts[1]}|" +
-                $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
+                if (parts.Length < 6)
+                {
+                    missingRecords = -1;
+                    return false;
+                }
 
+                DateTime thirdCandleTime =
+                    ParseRegistryUtcTime(parts[5]);
+
+                string key =
+                    $"{parts[0]}|{parts[1]}|" +
+                    $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
+
+                existingKeys.Add(key);
+            }
+        }
+
+        foreach (string key in existingKeys)
+        {
             if (!newKeys.Contains(key) &&
                 (allowedRemovedKeys == null ||
                  !allowedRemovedKeys.Contains(key)))
