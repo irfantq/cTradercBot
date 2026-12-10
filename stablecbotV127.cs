@@ -13877,22 +13877,22 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"FVG Lower Price: {fvg.LowerPrice}\n\n" +
 
             $"◆  CANDLE 1:\n" +
-            $"Open: {fvg.FirstCandleOpenTime:d MMMM yyyy, dddd, h:mm tt} PKT\n" +
-            $"Close: {fvg.FirstCandleCloseTime:d MMMM yyyy, dddd, h:mm tt} PKT\n" +
+            $"Open: {FormatPakistanTime(fvg.FirstCandleOpenTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
+            $"Close: {FormatPakistanTime(fvg.FirstCandleCloseTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
             $"High: {fvg.FirstCandleHigh}\n" +
             $"Low: {fvg.FirstCandleLow}\n\n" +
 
             $"◆  CANDLE 2:\n" +
-            $"Open: {fvg.MiddleCandleOpenTime:d MMMM yyyy, dddd, h:mm tt} PKT\n" +
-            $"Close: {fvg.MiddleCandleCloseTime:d MMMM yyyy, dddd, h:mm tt} PKT\n\n" +
+            $"Open: {FormatPakistanTime(fvg.MiddleCandleOpenTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
+            $"Close: {FormatPakistanTime(fvg.MiddleCandleCloseTime, "d MMMM yyyy, dddd, h:mm tt")}\n\n" +
 
             $"◆  CANDLE 3:\n" +
-            $"Open: {fvg.ThirdCandleOpenTime:d MMMM yyyy, dddd, h:mm tt} PKT\n" +
-            $"Close: {fvg.ThirdCandleCloseTime:d MMMM yyyy, dddd, h:mm tt} PKT\n" +
+            $"Open: {FormatPakistanTime(fvg.ThirdCandleOpenTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
+            $"Close: {FormatPakistanTime(fvg.ThirdCandleCloseTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
             $"High: {fvg.ThirdCandleHigh}\n" +
             $"Low: {fvg.ThirdCandleLow}\n\n" +
 
-            $"Detected on: {activeFvg.DetectedTime:d MMMM yyyy, dddd, h:mm tt} PKT\n" +
+            $"Detected on: {FormatPakistanTime(activeFvg.DetectedTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
             $"Status: ACTIVE";
 
         // -------------------------------------------------
