@@ -4069,8 +4069,13 @@ public partial class CustomFVGsDetectorEngine : Robot
                 string[] mainLines =
                     System.IO.File.ReadAllLines(filePath);
 
+                bool mainContainsNoRecords =
+                    !Array.Exists(
+                        mainLines,
+                        line => !string.IsNullOrWhiteSpace(line));
+
                 bool mainIsUnexpectedlyEmpty =
-                    mainLines.Length == 0 &&
+                    mainContainsNoRecords &&
                     backupExists &&
                     new FileInfo(backupPath).Length > 0;
 
