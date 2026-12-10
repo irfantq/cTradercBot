@@ -637,6 +637,10 @@ public partial class CustomFVGsDetectorEngine : Robot
         
     private bool _fvgRegistrySavePending;
 
+    // Batch registry writes during historical reconciliation only.
+    private bool _isFvgRegistryBatching;
+    private bool _fvgRegistryBatchSavePending;
+
     private const int PriceAlertsPerTimerCycle = 5;
 
     private readonly Dictionary<string, DateTime> _lastProcessedBarTimes =
@@ -2436,193 +2440,217 @@ public partial class CustomFVGsDetectorEngine : Robot
     {
         bool anyClosedBarsProcessed = false;
 
-        foreach (KeyValuePair<string, Bars> series
-                 in _barsBySeries)
+        _isFvgRegistryBatching = true;
+
+        try
         {
-            Bars bars = series.Value;
-
-            try
+            foreach (KeyValuePair<string, Bars> series
+                     in _barsBySeries)
             {
-                if (bars == null || bars.Count < 3)
-                    continue;
+                Bars bars = series.Value;
 
-                int lastClosedIndex =
-                    GetReconciliationClosedBarIndex(bars);
-
-                if (lastClosedIndex < 2 ||
-                    lastClosedIndex >= bars.Count)
+                try
                 {
-                    continue;
-                }
+                    if (bars == null || bars.Count < 3)
+                        continue;
 
-                // Recover any Market Structure bars missed while the
-                // cBot was stopped or a BarClosed event was not processed.
-                if (_marketStructureBySeries.TryGetValue(
-                        series.Key,
-                        out MarketStructureBias marketStructure))
-                {
-                    marketStructure.ProcessClosedBarsThrough(
-                        lastClosedIndex);
-                }
+                    int lastClosedIndex =
+                        GetReconciliationClosedBarIndex(bars);
 
-                string seriesKey = series.Key;
-
-                bool isHistoricalRebuild =
-                    !_lastProcessedBarTimes.ContainsKey(seriesKey);
-
-                int startIndex;
-
-                if (isHistoricalRebuild)
-                {
-                    int startupLookback =
-                        GetStartupHistoricalBars(bars.TimeFrame);
-
-                    startIndex =
-                        Math.Max(
-                            2,
-                            lastClosedIndex - startupLookback + 1);
-
-                    Print(
-                        $"FVG HISTORICAL REBUILD START | " +
-                        $"{bars.SymbolName} | " +
-                        $"{GetTimeframeLabel(bars.TimeFrame)} | " +
-                        $"LookbackBars={startupLookback} | " +
-                        $"ScanningFrom={bars.OpenTimes[startIndex]:yyyy-MM-dd HH:mm:ss} | " +
-                        $"ScanningTo={bars.OpenTimes[lastClosedIndex]:yyyy-MM-dd HH:mm:ss}");
-                }
-                else
-                {
-                    startIndex = lastClosedIndex + 1;
-
-                    if (_lastProcessedBarTimes.TryGetValue(
-                            seriesKey,
-                            out DateTime lastProcessedTime))
+                    if (lastClosedIndex < 2 ||
+                        lastClosedIndex >= bars.Count)
                     {
-                        for (int i = 2; i <= lastClosedIndex; i++)
-                        {
-                            if (bars.OpenTimes[i] > lastProcessedTime)
-                            {
-                                startIndex = i;
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                for (int thirdCandleIndex = startIndex;
-                     thirdCandleIndex <= lastClosedIndex;
-                     thirdCandleIndex++)
-                {
-                    DateTime closedCandleTime = bars.OpenTimes[thirdCandleIndex];
-
-                    // ---------------------------------------------
-                    // Reconstruct HTF target updates from closed HTF candles.
-                    // ---------------------------------------------
-
-                    bool targetStateChanged = false;
-
-                    if (bars.TimeFrame == TimeFrame.Monthly ||
-                        bars.TimeFrame == TimeFrame.Weekly ||
-                        bars.TimeFrame == TimeFrame.Daily)
-                    {
-                        string htfSeriesKey =
-                            GetSeriesKey(
-                                bars.SymbolName,
-                                bars.TimeFrame);
-
-                        if (_fvgRecordsBySeries.TryGetValue(
-                                htfSeriesKey,
-                                out List<FvgRecord> htfRecords))
-                        {
-                            foreach (FvgRecord record in htfRecords)
-                            {
-                                if (record?.Formation == null ||
-                                    !string.Equals(
-                                        record.Formation.SymbolName,
-                                        bars.SymbolName,
-                                        StringComparison.Ordinal) ||
-                                    record.Formation.TimeFrame != bars.TimeFrame)
-                                {
-                                    continue;
-                                }
-
-                                if (UpdateHtfSwingErlTarget(
-                                        record,
-                                        thirdCandleIndex))
-                                {
-                                    targetStateChanged = true;
-                                }
-                            }
-                        }
+                        continue;
                     }
 
-                    // ---------------------------------------------
-                    // Reconstruct frozen HTF target sweeps from closed LTF candles.
-                    // ---------------------------------------------
-
-                    if (bars.TimeFrame == TimeFrame.Daily ||
-                        bars.TimeFrame == TimeFrame.Hour4 ||
-                        bars.TimeFrame == TimeFrame.Hour)
+                    // Recover any Market Structure bars missed while the
+                    // cBot was stopped or a BarClosed event was not processed.
+                    if (_marketStructureBySeries.TryGetValue(
+                            series.Key,
+                            out MarketStructureBias marketStructure))
                     {
-                        if (ProcessHtfErlTargetSweepsForClosedLtfCandle(
-                                bars,
-                                thirdCandleIndex))
-                        {
-                            targetStateChanged = true;
-                        }
+                        marketStructure.ProcessClosedBarsThrough(
+                            lastClosedIndex);
                     }
 
-                    if (targetStateChanged)
-                        SaveFvgRegistry();
+                    string seriesKey = series.Key;
 
-                    // FVG Detection
-                    if (TryDetectFvg(
-                        bars,
-                        thirdCandleIndex,
-                        out FvgFormation fvg))
+                    bool isHistoricalRebuild =
+                        !_lastProcessedBarTimes.ContainsKey(seriesKey);
+
+                    int startIndex;
+
+                    if (isHistoricalRebuild)
                     {
+                        int startupLookback =
+                            GetStartupHistoricalBars(bars.TimeFrame);
+
+                        startIndex =
+                            Math.Max(
+                                2,
+                                lastClosedIndex - startupLookback + 1);
+
                         Print(
-                            $"FVG RECONCILIATION FOUND | " +
-                            $"{fvg.SymbolName} | " +
-                            $"{GetTimeframeLabel(fvg.TimeFrame)} | " +
-                            $"{GetDirectionLabel(fvg.Direction)} | " +
-                            $"C3={fvg.ThirdCandleOpenTime:yyyy-MM-dd HH:mm:ss}");
+                            $"FVG HISTORICAL REBUILD START | " +
+                            $"{bars.SymbolName} | " +
+                            $"{GetTimeframeLabel(bars.TimeFrame)} | " +
+                            $"LookbackBars={startupLookback} | " +
+                            $"ScanningFrom={bars.OpenTimes[startIndex]:yyyy-MM-dd HH:mm:ss} | " +
+                            $"ScanningTo={bars.OpenTimes[lastClosedIndex]:yyyy-MM-dd HH:mm:ss}");
+                    }
+                    else
+                    {
+                        startIndex = lastClosedIndex + 1;
 
-                        ProcessNewFvg(fvg, true);
+                        if (_lastProcessedBarTimes.TryGetValue(
+                                seriesKey,
+                                out DateTime lastProcessedTime))
+                        {
+                            for (int i = 2; i <= lastClosedIndex; i++)
+                            {
+                                if (bars.OpenTimes[i] > lastProcessedTime)
+                                {
+                                    startIndex = i;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    for (int thirdCandleIndex = startIndex;
+                         thirdCandleIndex <= lastClosedIndex;
+                         thirdCandleIndex++)
+                    {
+                        DateTime closedCandleTime = bars.OpenTimes[thirdCandleIndex];
+
+                        // ---------------------------------------------
+                        // Reconstruct HTF target updates from closed HTF candles.
+                        // ---------------------------------------------
+
+                        bool targetStateChanged = false;
+
+                        if (bars.TimeFrame == TimeFrame.Monthly ||
+                            bars.TimeFrame == TimeFrame.Weekly ||
+                            bars.TimeFrame == TimeFrame.Daily)
+                        {
+                            string htfSeriesKey =
+                                GetSeriesKey(
+                                    bars.SymbolName,
+                                    bars.TimeFrame);
+
+                            if (_fvgRecordsBySeries.TryGetValue(
+                                    htfSeriesKey,
+                                    out List<FvgRecord> htfRecords))
+                            {
+                                foreach (FvgRecord record in htfRecords)
+                                {
+                                    if (record?.Formation == null ||
+                                        !string.Equals(
+                                            record.Formation.SymbolName,
+                                            bars.SymbolName,
+                                            StringComparison.Ordinal) ||
+                                        record.Formation.TimeFrame != bars.TimeFrame)
+                                    {
+                                        continue;
+                                    }
+
+                                    if (UpdateHtfSwingErlTarget(
+                                            record,
+                                            thirdCandleIndex))
+                                    {
+                                        targetStateChanged = true;
+                                    }
+                                }
+                            }
+                        }
+
+                        // ---------------------------------------------
+                        // Reconstruct frozen HTF target sweeps from closed LTF candles.
+                        // ---------------------------------------------
 
                         if (bars.TimeFrame == TimeFrame.Daily ||
                             bars.TimeFrame == TimeFrame.Hour4 ||
                             bars.TimeFrame == TimeFrame.Hour)
                         {
-                            DetectTradeEntryForNewLtfFvg(fvg, false);
-                            DetectPossibleCandidateForNewLtfFvg(fvg);
+                            if (ProcessHtfErlTargetSweepsForClosedLtfCandle(
+                                    bars,
+                                    thirdCandleIndex))
+                            {
+                                targetStateChanged = true;
+                            }
                         }
+
+                        if (targetStateChanged)
+                            SaveFvgRegistry();
+
+                        // FVG Detection
+                        if (TryDetectFvg(
+                            bars,
+                            thirdCandleIndex,
+                            out FvgFormation fvg))
+                        {
+                            Print(
+                                $"FVG RECONCILIATION FOUND | " +
+                                $"{fvg.SymbolName} | " +
+                                $"{GetTimeframeLabel(fvg.TimeFrame)} | " +
+                                $"{GetDirectionLabel(fvg.Direction)} | " +
+                                $"C3={fvg.ThirdCandleOpenTime:yyyy-MM-dd HH:mm:ss}");
+
+                            ProcessNewFvg(fvg, true);
+
+                            if (bars.TimeFrame == TimeFrame.Daily ||
+                                bars.TimeFrame == TimeFrame.Hour4 ||
+                                bars.TimeFrame == TimeFrame.Hour)
+                            {
+                                DetectTradeEntryForNewLtfFvg(fvg, false);
+                                DetectPossibleCandidateForNewLtfFvg(fvg);
+                            }
+                        }
+
+                        UpdateFvgMitigationForClosedBar(
+                            bars,
+                            thirdCandleIndex);
+
+                        _lastProcessedBarTimes[seriesKey] =
+                            closedCandleTime;
+
+                        anyClosedBarsProcessed = true;
                     }
 
-                    UpdateFvgMitigationForClosedBar(
-                        bars,
-                        thirdCandleIndex);
-
-                    _lastProcessedBarTimes[seriesKey] =
-                        closedCandleTime;
-
-                    anyClosedBarsProcessed = true;
                 }
-
+                catch (Exception ex)
+                {
+                    Print(
+                        $"FVG RECONCILIATION ERROR | " +
+                        $"{bars?.SymbolName} | " +
+                        $"{bars?.TimeFrame?.Name} | " +
+                        $"{ex.Message}");
+                }
             }
-            catch (Exception ex)
+        }
+        finally
+        {
+            _isFvgRegistryBatching = false;
+
+            if (_fvgRegistryBatchSavePending)
             {
-                Print(
-                    $"FVG RECONCILIATION ERROR | " +
-                    $"{bars?.SymbolName} | " +
-                    $"{bars?.TimeFrame?.Name} | " +
-                    $"{ex.Message}");
+                _fvgRegistryBatchSavePending = false;
+
+                if (!_storageWriteFailed)
+                {
+                    Print(
+                        $"FVG HISTORICAL REGISTRY BATCH FLUSH | " +
+                        $"Records={_fvgRegistry.Count}");
+
+                    SaveFvgRegistry();
+                }
             }
         }
 
         // Save the complete checkpoint collection once after
         // all symbol/timeframe series have been reconciled.
-        if (anyClosedBarsProcessed)
+        if (anyClosedBarsProcessed &&
+            !_storageWriteFailed)
         {
             SaveFvgCheckpoints();
         }
@@ -4315,6 +4343,13 @@ public partial class CustomFVGsDetectorEngine : Robot
     private void SaveFvgRegistry(
         HashSet<string> allowedRemovedKeys = null)
     {
+        if (_isFvgRegistryBatching &&
+            allowedRemovedKeys == null)
+        {
+            _fvgRegistryBatchSavePending = true;
+            return;
+        }
+
         try
         {
             Directory.CreateDirectory(BotDataPath);
