@@ -9393,20 +9393,10 @@ public partial class CustomFVGsDetectorEngine : Robot
         string ltfLabel =
             GetTimeframeLabel(ltf.TimeFrame);
 
-        DateTime displayTime =
-            ToPakistanTime(signal.TriggerTime).DateTime;
-
         string formattedTime =
-            displayTime.ToString(
-                "d MMM yyyy, ddd, h:mm",
-                System.Globalization.CultureInfo.InvariantCulture)
-            + " " +
-            displayTime.ToString(
-                "tt",
-                System.Globalization.CultureInfo.InvariantCulture)
-                .ToLowerInvariant();
-
-            formattedTime += " PKT (UTC+05:00)";
+            FormatPakistanTime(
+                signal.TriggerTime,
+                "d MMM yyyy, ddd, h:mm tt");
 
         return
             $"🔔 Trade Entry Alert | " +
