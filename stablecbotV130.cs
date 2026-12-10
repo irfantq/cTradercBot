@@ -9394,7 +9394,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             GetTimeframeLabel(ltf.TimeFrame);
 
         DateTime displayTime =
-            signal.TriggerTime.AddHours(5);
+            ToPakistanTime(signal.TriggerTime).DateTime;
 
         string formattedTime =
             displayTime.ToString(
@@ -9405,6 +9405,8 @@ public partial class CustomFVGsDetectorEngine : Robot
                 "tt",
                 System.Globalization.CultureInfo.InvariantCulture)
                 .ToLowerInvariant();
+
+            formattedTime += " PKT (UTC+05:00)";
 
         return
             $"🔔 Trade Entry Alert | " +
@@ -12131,9 +12133,9 @@ public partial class CustomFVGsDetectorEngine : Robot
             lastChochWasBullish.Value ? "Bullish" : "Bearish";
 
         string chochTime =
-            lastChochTime.Value.AddHours(5).ToString(
-                "d MMMM yyyy, dddd, h:mm tt",
-                System.Globalization.CultureInfo.InvariantCulture);
+            FormatPakistanTime(
+                lastChochTime.Value,
+                "d MMMM yyyy, dddd, h:mm tt");
 
         return
             $"Market Structure Bias: {bias}\n" +
@@ -12182,7 +12184,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Symbol: {ltf.SymbolName}\n" +
             $"Direction: {ltf.Direction}\n" +
             $"Trigger Time (PKT): " +
-            $"{signal.TriggerTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt}\n\n" +
+            $"{FormatPakistanTime(signal.TriggerTime, "d MMMM yyyy, dddd, h:mm tt")}\n\n" +
             "MARKET STRUCTURE / CHoCH\n" +
             "================================\n" +
             marketStructureDetails +
@@ -12256,7 +12258,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Symbol: {ltf.SymbolName}\n" +
             $"Direction: {ltf.Direction}\n" +
             $"Trigger Time (PKT): " +
-            $"{signal.TriggerTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt}\n\n" +
+            $"{FormatPakistanTime(signal.TriggerTime, "d MMMM yyyy, dddd, h:mm tt")}\n\n" +
 
             $"MARKET STRUCTURE / CHoCH\n" +
             $"================================\n" +
@@ -12742,7 +12744,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Symbol: {ltf.SymbolName}\n" +
             $"Direction: {ltf.Direction}\n" +
             $"Trigger Time (PKT): " +
-            $"{signal.TriggerTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt}\n\n" +
+            $"{FormatPakistanTime(signal.TriggerTime, "d MMMM yyyy, dddd, h:mm tt")}\n\n" +
 
             $"Market Structure / CHoCH: Not Required\n\n" +
 
