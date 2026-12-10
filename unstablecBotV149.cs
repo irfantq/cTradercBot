@@ -1031,8 +1031,8 @@ public partial class CustomFVGsDetectorEngine : Robot
     // STARTUP HISTORICAL REBUILD LIMITS
     // -------------------------------------------------
 
-    private const int StartupMonthlyBars = 240; // ~20 years
-    private const int StartupWeeklyBars = 104;  // ~2 years
+    private const int StartupMonthlyBars = 120; // ~10 years
+    private const int StartupWeeklyBars = 156;  // ~3 years
     private const int StartupDailyBars = 365;   // ~1 year
     private const int StartupHour4Bars = 540;   // ~90 days
     private const int StartupHour1Bars = 2160;  // ~90 days
