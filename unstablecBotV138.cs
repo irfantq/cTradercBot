@@ -4215,13 +4215,10 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private bool IsFvgRegistrySnapshotSafeToSave(
         List<string> newLines,
-        bool allowRecordRemoval,
+        HashSet<string> allowedRemovedKeys,
         out int missingRecords)
     {
         missingRecords = 0;
-
-        if (allowRecordRemoval)
-            return true;
 
         string existingPath =
             System.IO.File.Exists(FvgRegistryFilePath)
@@ -4273,15 +4270,19 @@ public partial class CustomFVGsDetectorEngine : Robot
                 $"{parts[0]}|{parts[1]}|" +
                 $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
 
-            if (!newKeys.Contains(key))
+            if (!newKeys.Contains(key) &&
+                (allowedRemovedKeys == null ||
+                 !allowedRemovedKeys.Contains(key)))
+            {
                 missingRecords++;
+            }
         }
 
         return missingRecords == 0;
     }
 
     private void SaveFvgRegistry(
-        bool allowRecordRemoval = false)
+        HashSet<string> allowedRemovedKeys = null)
     {
         try
         {
@@ -4371,9 +4372,9 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
 
             if (!IsFvgRegistrySnapshotSafeToSave(
-                    lines,
-                    allowRecordRemoval,
-                    out int missingRecords))
+                lines,
+                allowedRemovedKeys,
+                out int missingRecords))
             {
                 Print(
                     $"FVG REGISTRY SAVE BLOCKED | " +
@@ -5958,7 +5959,9 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         if (invalidKeys.Count > 0)
         {
-            SaveFvgRegistry(allowRecordRemoval: true);
+            SaveFvgRegistry(
+                new HashSet<string>(invalidKeys));
+
             SaveTradeEntrySignals();
 
             Print(
@@ -8789,11 +8792,6 @@ public partial class CustomFVGsDetectorEngine : Robot
                     out FvgRecord validatedLtfRecord,
                     out FvgRecord validatedHtfRecord))
             {
-                Print(
-                    $"TRADE ENTRY REJECTED BY FINAL VALIDATION | " +
-                    $"HTFKey={signal.HtfFvgKey} | " +
-                    $"LTFKey={signal.LtfFvgKey}");
-
                 continue;
             }
 
