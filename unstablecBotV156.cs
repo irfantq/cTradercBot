@@ -5111,6 +5111,100 @@ public partial class CustomFVGsDetectorEngine : Robot
     }
 
 
+    private bool SyncHistoricalPriceAlertFromRecovery(
+        FvgRecord record)
+    {
+        if (record == null ||
+            record.Formation == null ||
+            !record.RecoveryConfirmationTime.HasValue ||
+            record.PriceAlertTriggered)
+        {
+            return false;
+        }
+
+        FvgFormation fvg = record.Formation;
+
+        DateTime historicalTriggerTime =
+            record.RecoveryConfirmationTime.Value;
+
+        record.PriceAlertTriggeredTime =
+            historicalTriggerTime;
+
+        record.PriceAlertTriggered = true;
+
+        // Keep the actual Price Alert target separate
+        // from the independent Recovery target.
+        if (!record.TradeEntryTpTarget.HasValue)
+        {
+            record.TradeEntryTpTarget =
+                CalculateTradeEntryTpTarget(
+                    fvg,
+                    historicalTriggerTime);
+        }
+
+        record.TradeEntryTpTargetFrozen =
+            record.TradeEntryTpTarget.HasValue;
+
+        // Remove the platform alert if this FVG owns it
+        // exclusively. Do not remove another FVG's alert.
+        if (record.PriceAlertId.HasValue)
+        {
+            long alertId = record.PriceAlertId.Value;
+
+            if (!IsPriceAlertIdOwnedByAnotherFvg(
+                    alertId,
+                    record.Key))
+            {
+                PriceAlert alert =
+                    PriceAlerts.Find(alertId);
+
+                if (alert != null)
+                {
+                    bool removed =
+                        PriceAlerts.Remove(alert);
+
+                    Print(
+                        $"HISTORICAL PRICE ALERT CLEANUP | " +
+                        $"FVG={record.Key} | " +
+                        $"AlertId={alertId} | " +
+                        $"Removed={removed}");
+                }
+            }
+
+            SetFvgPriceAlertId(record, null);
+        }
+
+        InvalidateTrappedOrderflowCache();
+
+        string dashboardKey =
+            GetPriceAlertDashboardKey(
+                fvg.SymbolName,
+                fvg.TimeFrame);
+
+        if (!_latestTriggeredPriceAlertBySymbolAndTimeFrame.TryGetValue(
+                dashboardKey,
+                out FvgRecord existingRecord) ||
+            !existingRecord.PriceAlertTriggeredTime.HasValue ||
+            historicalTriggerTime >
+            existingRecord.PriceAlertTriggeredTime.Value)
+        {
+            _latestTriggeredPriceAlertBySymbolAndTimeFrame[
+                dashboardKey] = record;
+        }
+
+        Print(
+            $"FVG HISTORICAL PRICE ALERT RECOVERED | " +
+            $"Symbol={fvg.SymbolName} | " +
+            $"Timeframe={GetTimeframeLabel(fvg.TimeFrame)} | " +
+            $"Direction={GetDirectionLabel(fvg.Direction)} | " +
+            $"FVG={fvg.Key} | " +
+            $"TriggerTime={historicalTriggerTime:O} | " +
+            $"TradeEntryTarget={record.TradeEntryTpTarget}");
+
+        return true;
+    }
+
+
     private bool ProcessRecoveryForLtfBars(
         Bars ltfBars,
         int lastClosedIndex,
@@ -5151,11 +5245,21 @@ public partial class CustomFVGsDetectorEngine : Robot
                 continue;
             }
 
+                        
             FvgFormation fvg = record.Formation;
+
+            // Restore Price Alert state from an already-persisted
+            // historical recovery confirmation.
+            if (SyncHistoricalPriceAlertFromRecovery(record))
+            {
+                changed = true;
+                signalStateChanged = true;
+            }
 
             // Preserve the first recovered target sweep permanently.
             if (record.RecoveryTradeEntryTpTargetSwept)
                 continue;
+
 
             DateTime recoveryStartTime =
                 record.RecoveryConfirmationTime ??
@@ -5280,10 +5384,20 @@ public partial class CustomFVGsDetectorEngine : Robot
 
                     // The confirming candle cannot also sweep the target.
                     record.RecoveryScanCursor = confirmationTime;
+
                     changed = true;
                     signalStateChanged = true;
 
+                    // The same historical candle confirmation must also
+                    // restore the normal Price Alert state.
+                    if (SyncHistoricalPriceAlertFromRecovery(record))
+                    {
+                        changed = true;
+                        signalStateChanged = true;
+                    }
+
                     continue;
+
                 }
 
                 // Stage B: Monitor only candles after confirmation.
