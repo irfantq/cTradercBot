@@ -12439,7 +12439,7 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         return $"{label}: {price} ({status})";
     }
-
+        
     private string FormatTradeEntryFvgDetails(
         FvgFormation fvg,
         FvgRecord record,
@@ -12450,33 +12450,48 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         string priceAlertTime =
             record?.PriceAlertTriggeredTime.HasValue == true
-                ? record.PriceAlertTriggeredTime.Value
-                    .AddHours(5)
-                    .ToString("d MMMM yyyy, dddd, h:mm tt")
+                ? FormatPakistanTime(
+                    record.PriceAlertTriggeredTime.Value,
+                    "d MMMM yyyy, dddd, h:mm tt")
                 : "Not available";
 
         DateTime? thirdCandleOpenTime = null;
         DateTime? thirdCandleCloseTime = null;
 
-        if(tfType == "Lower TF") {
+        if (tfType == "Lower TF")
+        {
             thirdCandleOpenTime = fvg.ThirdCandleOpenTime;
             thirdCandleCloseTime = fvg.ThirdCandleCloseTime;
         }
-        else if(tfType == "Higher TF") {
+        else if (tfType == "Higher TF")
+        {
             thirdCandleOpenTime = fvg.ThirdCandleOpenTime;
             thirdCandleCloseTime = fvg.ThirdCandleCloseTime;
         }
+
+        string thirdCandleOpenDisplay =
+            thirdCandleOpenTime.HasValue
+                ? FormatPakistanTime(
+                    thirdCandleOpenTime.Value,
+                    "d MMMM yyyy, dddd, h:mm tt")
+                : "Not available";
+
+        string thirdCandleCloseDisplay =
+            thirdCandleCloseTime.HasValue
+                ? FormatPakistanTime(
+                    thirdCandleCloseTime.Value,
+                    "d MMMM yyyy, dddd, h:mm tt")
+                : "Not available";
 
         return
             $"Timeframe: {fvg.TimeFrame.Name}\n" +
             $"Direction: {fvg.Direction}\n\n" +
 
             $"FVG Formation (C3 Open, PKT): " +
-            $"{thirdCandleOpenTime:d MMMM yyyy, dddd, h:mm tt}\n" +
+            $"{thirdCandleOpenDisplay}\n" +
 
             $"FVG Confirmation (C3 Close, PKT): " +
-            $"{thirdCandleCloseTime:d MMMM yyyy, dddd, h:mm tt}\n\n" +
-
+            $"{thirdCandleCloseDisplay}\n\n" +
             $"Lower Boundary: {fvg.LowerPrice}\n" +
             $"Consequent Encroachment: {fvg.ConsequentEncroachment}\n" +
             $"Upper Boundary: {fvg.UpperPrice}\n\n" +
@@ -12489,7 +12504,6 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             $"HTF Swing ERL TP Target: " +
             $"{FormatTradeEntryErlTargetDetails(fvg, record)}\n" +
-
             (tfType == "Higher TF"
                 ? FormatTrappedOrderflowBodyExtremeDetails(fvg, record) + "\n\n"
                 : "\n") +
