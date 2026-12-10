@@ -2709,6 +2709,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             ProcessRecoveryForAllLoadedLtfBars();
             StartRecoveryHistoryLoading();
         }
+
+        LogFvgPriceAlertAudit();
     }
 
     private int GetReconciliationClosedBarIndex(Bars bars)
@@ -5383,38 +5385,37 @@ public partial class CustomFVGsDetectorEngine : Robot
                         continue;
                     }
 
+                    
                     DateTime confirmationTime = candleClose;
 
-                    double? recoveredTarget =
-                        CalculateTradeEntryTpTarget(
-                            fvg,
-                            confirmationTime);
-
-                    // Do not confirm or advance if target
-                    // reconstruction is unavailable.
-                    if (!recoveredTarget.HasValue)
-                        break;
-
-                    record.RecoveryConfirmationTime =
-                        confirmationTime;
-
-                    record.RecoveryTradeEntryTpTarget =
-                        recoveredTarget.Value;
-
-                    record.RecoveryTradeEntryTpTargetFrozen = true;
-
-                    // The confirming candle cannot also sweep the target.
+                    // Record the genuine historical boundary tap first.
+                    // Target reconstruction must not prevent Price Alert recovery.
+                    record.RecoveryConfirmationTime = confirmationTime;
                     record.RecoveryScanCursor = confirmationTime;
 
                     changed = true;
                     signalStateChanged = true;
 
-                    // The same historical candle confirmation must also
-                    // restore the normal Price Alert state.
+                    // Restore the normal Price Alert state independently.
                     if (SyncHistoricalPriceAlertFromRecovery(record))
                     {
                         changed = true;
                         signalStateChanged = true;
+                    }
+
+                    // Calculate the separate Recovery target if possible.
+                    // If unavailable, Stage B will retry it on a later scan.
+                    double? recoveredTarget =
+                        CalculateTradeEntryTpTarget(
+                            fvg,
+                            confirmationTime);
+
+                    if (recoveredTarget.HasValue)
+                    {
+                        record.RecoveryTradeEntryTpTarget =
+                            recoveredTarget.Value;
+
+                        record.RecoveryTradeEntryTpTargetFrozen = true;
                     }
 
                     continue;
@@ -7940,6 +7941,88 @@ public partial class CustomFVGsDetectorEngine : Robot
         return false;
     }
 
+    private bool IsFvgPriceAlertConfigurationCorrect(
+        PriceAlert alert,
+        Symbol symbol,
+        double alertPrice,
+        PriceAlertQuoteType quoteType,
+        PriceAlertCondition condition)
+    {
+        if (alert == null ||
+            symbol == null ||
+            alert.Symbol == null)
+        {
+            return false;
+        }
+
+        double tolerance =
+            Math.Max(symbol.TickSize * 0.5, 0.0000000001);
+
+        return
+            string.Equals(
+                alert.Symbol.Name,
+                symbol.Name,
+                StringComparison.Ordinal) &&
+            Math.Abs(alert.Price - alertPrice) <= tolerance &&
+            alert.QuoteType == quoteType &&
+            alert.Condition == condition;
+    }
+
+    private void RepairFvgPriceAlertIfNeeded(
+        PriceAlert alert,
+        Symbol symbol,
+        double alertPrice,
+        PriceAlertQuoteType quoteType,
+        PriceAlertCondition condition,
+        string message,
+        string fvgKey)
+    {
+        if (alert == null || symbol == null)
+            return;
+
+        bool settingsCorrect =
+            IsFvgPriceAlertConfigurationCorrect(
+                alert,
+                symbol,
+                alertPrice,
+                quoteType,
+                condition);
+
+        bool messageCorrect =
+            string.Equals(
+                alert.Message,
+                message,
+                StringComparison.Ordinal);
+
+        if (settingsCorrect && messageCorrect)
+            return;
+
+        try
+        {
+            alert.Update(
+                symbol,
+                alertPrice,
+                quoteType,
+                condition,
+                alert.ShowPopup,
+                message);
+
+            Print(
+                $"FVG PRICE ALERT CONFIGURATION REPAIRED | " +
+                $"FVG={fvgKey} | " +
+                $"Price={alertPrice} | " +
+                $"Quote={quoteType} | " +
+                $"Condition={condition}");
+        }
+        catch (Exception ex)
+        {
+            Print(
+                $"FVG PRICE ALERT CONFIGURATION REPAIR FAILED | " +
+                $"FVG={fvgKey} | " +
+                $"Error={ex.Message}");
+        }
+    }
+
     private void EnsureFvgPriceAlert(
         FvgFormation fvg,
         bool deferRegistrySave = false)
@@ -8072,37 +8155,14 @@ public partial class CustomFVGsDetectorEngine : Robot
             if (existingAlert != null &&
                 !sharedWithAnotherFvg)
             {
-                if (!string.Equals(
-                        existingAlert.Message,
-                        message,
-                        StringComparison.Ordinal))
-                {
-                    try
-                    {
-                        // Preserve the alert's existing settings.
-                        // Correct only its message.
-                        existingAlert.Update(
-                            existingAlert.Symbol,
-                            existingAlert.Price,
-                            existingAlert.QuoteType,
-                            existingAlert.Condition,
-                            existingAlert.ShowPopup,
-                            message);
-
-                        Print(
-                            $"FVG PRICE ALERT MESSAGE REPAIRED | " +
-                            $"FVG={fvg.Key} | " +
-                            $"PriceAlertId={existingAlert.Id}");
-                    }
-                    catch (Exception ex)
-                    {
-                        Print(
-                            $"FVG PRICE ALERT MESSAGE REPAIR FAILED | " +
-                            $"FVG={fvg.Key} | " +
-                            $"PriceAlertId={existingAlert.Id} | " +
-                            $"Error={ex.Message}");
-                    }
-                }
+                RepairFvgPriceAlertIfNeeded(
+                    existingAlert,
+                    symbol,
+                    alertPrice,
+                    quoteType,
+                    condition,
+                    message,
+                    fvg.Key);
 
                 return;
             }
@@ -8152,36 +8212,14 @@ public partial class CustomFVGsDetectorEngine : Robot
             else
                 SaveFvgRegistry();
 
-            if (!string.Equals(
-                    matchingAlert.Message,
-                    message,
-                    StringComparison.Ordinal))
-            {
-                try
-                {
-                    // Preserve the matched alert's existing settings.
-                    matchingAlert.Update(
-                        matchingAlert.Symbol,
-                        matchingAlert.Price,
-                        matchingAlert.QuoteType,
-                        matchingAlert.Condition,
-                        matchingAlert.ShowPopup,
-                        message);
-
-                    Print(
-                        $"FVG PRICE ALERT MESSAGE REPAIRED | " +
-                        $"FVG={fvg.Key} | " +
-                        $"PriceAlertId={matchingAlert.Id}");
-                }
-                catch (Exception ex)
-                {
-                    Print(
-                        $"FVG PRICE ALERT MESSAGE REPAIR FAILED | " +
-                        $"FVG={fvg.Key} | " +
-                        $"PriceAlertId={matchingAlert.Id} | " +
-                        $"Error={ex.Message}");
-                }
-            }
+            RepairFvgPriceAlertIfNeeded(
+                matchingAlert,
+                symbol,
+                alertPrice,
+                quoteType,
+                condition,
+                message,
+                fvg.Key);
 
             Print(
                 $"FVG PRICE ALERT REUSED | " +
@@ -8300,6 +8338,112 @@ public partial class CustomFVGsDetectorEngine : Robot
                 _pendingPriceAlertFvgKeys.Enqueue(record.Key);
             }
         }
+    }
+
+
+    private void LogFvgPriceAlertAudit()
+    {
+        int eligible = 0;
+        int historicallyOrLiveTriggered = 0;
+        int validAlerts = 0;
+        int missingAlerts = 0;
+        int invalidOwnedAlerts = 0;
+        int unconfirmed = 0;
+        int queued = 0;
+
+        foreach (FvgRecord record in _fvgRegistry.Values)
+        {
+            if (record == null ||
+                record.Formation == null ||
+                !record.IsActive ||
+                record.State != FvgLifecycleState.Active)
+            {
+                continue;
+            }
+
+            FvgFormation fvg = record.Formation;
+
+            if (fvg.TimeFrame != TimeFrame.Monthly &&
+                fvg.TimeFrame != TimeFrame.Weekly &&
+                fvg.TimeFrame != TimeFrame.Daily)
+            {
+                continue;
+            }
+
+            if (!IsSymbolInConfiguredWatchlists(fvg.SymbolName))
+                continue;
+
+            if (!IsConfirmedClosedFvg(fvg))
+            {
+                unconfirmed++;
+                continue;
+            }
+
+            eligible++;
+
+            if (record.PriceAlertTriggered)
+            {
+                historicallyOrLiveTriggered++;
+                continue;
+            }
+
+            double expectedPrice =
+                fvg.Direction == FvgDirection.Bullish
+                    ? fvg.UpperPrice
+                    : fvg.LowerPrice;
+
+            PriceAlertCondition expectedCondition =
+                fvg.Direction == FvgDirection.Bullish
+                    ? PriceAlertCondition.LowerOrEqual
+                    : PriceAlertCondition.HigherOrEqual;
+
+            Symbol symbol = Symbols.GetSymbol(fvg.SymbolName);
+
+            PriceAlert alert = null;
+
+            if (record.PriceAlertId.HasValue)
+            {
+                alert = PriceAlerts.Find(
+                    record.PriceAlertId.Value);
+            }
+
+            bool valid =
+                alert != null &&
+                !IsPriceAlertIdOwnedByAnotherFvg(
+                    record.PriceAlertId.Value,
+                    record.Key) &&
+                IsFvgPriceAlertConfigurationCorrect(
+                    alert,
+                    symbol,
+                    expectedPrice,
+                    PriceAlertQuoteType.Ask,
+                    expectedCondition);
+
+            if (valid)
+            {
+                validAlerts++;
+            }
+            else
+            {
+                missingAlerts++;
+
+                if (record.PriceAlertId.HasValue)
+                    invalidOwnedAlerts++;
+            }
+
+            if (_queuedPriceAlertFvgKeys.Contains(record.Key))
+                queued++;
+        }
+
+        Print(
+            $"FVG PRICE ALERT AUDIT | " +
+            $"Eligible={eligible} | " +
+            $"Triggered={historicallyOrLiveTriggered} | " +
+            $"ValidAlerts={validAlerts} | " +
+            $"MissingAlerts={missingAlerts} | " +
+            $"InvalidOwnedAlerts={invalidOwnedAlerts} | " +
+            $"Queued={queued} | " +
+            $"Unconfirmed={unconfirmed}");
     }
 
     private void ProcessQueuedPriceAlerts()
