@@ -15936,6 +15936,27 @@ public partial class CustomFVGsDetectorEngine : Robot
             : "Bearish 🟥";
     }
 
+    private static DateTimeOffset ToPakistanTime(DateTime utcTime)
+    {
+        DateTime explicitlyUtc =
+            DateTime.SpecifyKind(
+                utcTime,
+                DateTimeKind.Utc);
+
+        return new DateTimeOffset(explicitlyUtc)
+            .ToOffset(TimeSpan.FromHours(5));
+    }
+
+    private static string FormatPakistanTime(
+        DateTime utcTime,
+        string format = "dddd, d MMMM yyyy, hh:mm:ss tt")
+    {
+        return ToPakistanTime(utcTime).ToString(
+            format,
+            System.Globalization.CultureInfo.InvariantCulture)
+            + " PKT (UTC+05:00)";
+    }
+
     private void LogSlowTimerSection(
         string section,
         System.Diagnostics.Stopwatch watch)
