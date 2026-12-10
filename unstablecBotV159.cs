@@ -6678,6 +6678,14 @@ public partial class CustomFVGsDetectorEngine : Robot
                 TimeFrame.Hour);
         }
 
+
+        if (_startupCompleted && !_storageWriteFailed)
+        {
+            _recoverySignalRebuildPending = true;
+            FlushRecoverySignalRebuildIfReady();
+        }
+
+
         Print(
             $"MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | " +
             $"Symbol={args.Bars.SymbolName} | " +
