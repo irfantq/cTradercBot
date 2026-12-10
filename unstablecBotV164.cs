@@ -8236,6 +8236,37 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
 
 
+        // Do not ask cTrader to create an alert when the
+        // current Ask quote has already crossed its boundary.
+        // Historical recovery will confirm the tap only after
+        // the appropriate LTF candle has fully closed.
+        bool quoteAlreadyCrossed =
+            symbol.Ask > 0 &&
+            (condition == PriceAlertCondition.LowerOrEqual
+                ? symbol.Ask <= alertPrice
+                : symbol.Ask >= alertPrice);
+
+        if (quoteAlreadyCrossed)
+        {
+            Print(
+                $"FVG PRICE ALERT DEFERRED | " +
+                $"Reason=Ask quote already crossed boundary | " +
+                $"Symbol={symbol.Name} | " +
+                $"Timeframe={GetTimeframeLabel(fvg.TimeFrame)} | " +
+                $"Direction={directionText} | " +
+                $"Ask={symbol.Ask} | " +
+                $"Boundary={alertPrice} | " +
+                $"FVG={fvg.Key} | " +
+                $"RecoveryConfirmationTime=" +
+                $"{record.RecoveryConfirmationTime?.ToString("O") ?? "NONE"} | " +
+                $"RecoveryScanCursor=" +
+                $"{record.RecoveryScanCursor?.ToString("O") ?? "NONE"} | " +
+                $"Action=WAIT_FOR_COMPLETED_LTF_CANDLE");
+
+            return;
+        }
+
+
         try
         {
             PriceAlert priceAlert =
