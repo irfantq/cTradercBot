@@ -8425,8 +8425,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         string directionLabel = GetDirectionLabel(fvg.Direction);
 
         string subject =
-            $"🔔 {timeframeLabel} FVG Alert   |   {directionLabel}   |   {fvg.SymbolName}   |   {fvg.ThirdCandleCloseTime.AddHours(5):d MMM yyyy, ddd, h:mm tt}";
-
+            $"🔔 {timeframeLabel} FVG Alert   |   {directionLabel}   |   {fvg.SymbolName}   |   {FormatPakistanTime(fvg.ThirdCandleCloseTime, "d MMM yyyy, ddd, h:mm tt")}";
+        
         string body =
             $"New {timeframeLabel} {directionLabel} Fair Value Gap detected on {fvg.SymbolName}.\n\n" +
 
@@ -8440,18 +8440,18 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"FVG Lower Price: {fvg.LowerPrice}\n\n" +
 
             $"◆ CANDLE 1:\n" +
-            $"Open: {fvg.FirstCandleOpenTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt} PKT\n" +
-            $"Close: {fvg.FirstCandleCloseTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt} PKT\n" +
+            $"Open: {FormatPakistanTime(fvg.FirstCandleOpenTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
+            $"Close: {FormatPakistanTime(fvg.FirstCandleCloseTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
             $"High: {fvg.FirstCandleHigh}\n" +
             $"Low: {fvg.FirstCandleLow}\n\n" +
 
             $"◆ CANDLE 2:\n" +
-            $"Open: {fvg.MiddleCandleOpenTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt} PKT\n" +
-            $"Close: {fvg.MiddleCandleCloseTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt} PKT\n\n" +
+            $"Open: {FormatPakistanTime(fvg.MiddleCandleOpenTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
+            $"Close: {FormatPakistanTime(fvg.MiddleCandleCloseTime, "d MMMM yyyy, dddd, h:mm tt")}\n\n" +
 
             $"◆ CANDLE 3:\n" +
-            $"Open: {fvg.ThirdCandleOpenTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt} PKT\n" +
-            $"Close: {fvg.ThirdCandleCloseTime.AddHours(5):d MMMM yyyy, dddd, h:mm tt} PKT\n" +
+            $"Open: {FormatPakistanTime(fvg.ThirdCandleOpenTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
+            $"Close: {FormatPakistanTime(fvg.ThirdCandleCloseTime, "d MMMM yyyy, dddd, h:mm tt")}\n" +
             $"High: {fvg.ThirdCandleHigh}\n" +
             $"Low: {fvg.ThirdCandleLow}\n\n" +
 
