@@ -10082,6 +10082,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalContentAlignment = VerticalAlignment.Center,
 
             TextAlignment = TextAlignment.Center,
 
@@ -10904,8 +10906,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         {
             Text = "—",
 
-            Padding =
-                new Thickness(3, 0, 3, 0),
+            Padding = new Thickness(3, 0, 3, 0),
 
             FontSize = 11,
             FontWeight = FontWeight.Bold,
@@ -10957,7 +10958,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         Button button = new Button
         {
             Text = "—",
-            FontSize = 13,
+            FontSize = 11,
+            Padding = new Thickness(3, 0, 3, 0),
             FontWeight = FontWeight.Bold,
             ForegroundColor = Color.LightGray,
             BackgroundColor = Color.FromHex("#0F0F0F"),
@@ -13317,6 +13319,8 @@ public partial class CustomFVGsDetectorEngine : Robot
                 BackgroundColor = Color.FromHex("#0F0F0F"),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 VerticalAlignment = VerticalAlignment.Center,
+                HorizontalContentAlignment = HorizontalAlignment.Center,
+                VerticalContentAlignment = VerticalAlignment.Center,
                 TextAlignment = TextAlignment.Center,
                 IsHitTestVisible = false
             };
