@@ -15092,10 +15092,10 @@ public partial class CustomFVGsDetectorEngine : Robot
         // Match the PKT convention already used elsewhere
         // in this cBot.
         DateTime confirmationPakt =
-            fvgConfirmationTime.AddHours(5);
+            ToPakistanTime(fvgConfirmationTime).DateTime;
 
         DateTime nowPakt =
-            Server.Time.AddHours(5);
+            ToPakistanTime(Server.Time).DateTime;
 
         // Monday 00:00 is the beginning of the calendar week.
         DateTime currentWeekStart =
