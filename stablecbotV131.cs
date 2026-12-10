@@ -10752,9 +10752,9 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Timeframe: {fvg.TimeFrame.Name}\n" +
             $"Direction: {fvg.Direction}\n" +
             $"C3 Formation Time (PKT): " +
-            $"{fvg.ThirdCandleOpenTime.AddHours(5):d MMMM yyyy, h:mm tt}\n" +
+            $"{FormatPakistanTime(fvg.ThirdCandleOpenTime, "d MMMM yyyy, h:mm tt")}\n" +
             $"C3 Confirmation Time (PKT): " +
-            $"{fvg.ThirdCandleCloseTime.AddHours(5):d MMMM yyyy, h:mm tt}\n" +
+            $"{FormatPakistanTime(fvg.ThirdCandleCloseTime, "d MMMM yyyy, h:mm tt")}\n" +
             $"Lower Boundary: {fvg.LowerPrice}\n" +
             $"Consequent Encroachment: {fvg.ConsequentEncroachment}\n" +
             $"Upper Boundary: {fvg.UpperPrice}\n" +
@@ -12386,9 +12386,9 @@ public partial class CustomFVGsDetectorEngine : Robot
             {
                 targetStatus +=
                     " at " +
-                    sweptTime.Value.AddHours(5)
-                        .ToString("d MMMM yyyy, h:mm tt") +
-                    " PKT";
+                    FormatPakistanTime(
+                        sweptTime.Value,
+                        "d MMMM yyyy, h:mm tt");
             }
         }
         else
@@ -14123,7 +14123,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"🔔 {GetTimeframeLabel(fvg.TimeFrame)} FVG Alert   |   " +
             $"{fvgDirectionText}   |   " +
             $"{fvg.SymbolName}   |   " +
-            $"{fvg.ThirdCandleCloseTime.AddHours(5):d MMM yyyy, ddd, h:mm tt}";
+            $"{FormatPakistanTime(fvg.ThirdCandleCloseTime, "d MMM yyyy, ddd, h:mm tt")}";
 
         if (fvg.TimeFrame == TimeFrame.Monthly)
         {
