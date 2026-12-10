@@ -1060,6 +1060,33 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         Print($"FVG: Loaded {_barsBySeries.Count} symbol/timeframe series.");
 
+        Bars timeAuditBars = null;
+
+        foreach (Bars candidate in _barsBySeries.Values)
+        {
+            if (candidate != null && candidate.Count > 0)
+            {
+                timeAuditBars = candidate;
+                break;
+            }
+        }
+
+        string barsOpenTimeKind = "Unavailable";
+
+        if (timeAuditBars != null)
+        {
+            barsOpenTimeKind =
+                timeAuditBars.OpenTimes[
+                    timeAuditBars.Count - 1].Kind.ToString();
+        }
+
+        Print(
+            "TIMEZONE AUDIT | " +
+            "AlgoTimeZone=" + TimeZone.DisplayName + " | " +
+            "Server.Time.Kind=" + Server.Time.Kind + " | " +
+            "Server.TimeInUtc.Kind=" + Server.TimeInUtc.Kind + " | " +
+            "Bars.OpenTimes.Kind=" + barsOpenTimeKind);
+
         InitializeMarketStructureEngines();
 
         LoadFvgRegistry();
