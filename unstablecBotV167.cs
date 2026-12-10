@@ -5846,22 +5846,12 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         ProcessRecoveryForChangedHistory(args.Bars);
 
-        // Revalidate Hourly FVG lifecycle after older Hourly
-        // history has been added by the recovery-history loader.
+        // Hourly lifecycle revalidation is already performed
+        // by OnFvgBarsHistoryLoaded for these same Bars.
+        // Keep the signal rebuild request, but do not scan twice.
         if (args.Bars.TimeFrame == TimeFrame.Hour &&
             !_storageWriteFailed)
         {
-            Print(
-                $"HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | " +
-                $"Symbol={args.Bars.SymbolName} | " +
-                $"Added={args.Count} | " +
-                $"FirstLoadedBar={args.Bars.OpenTimes[0]:O}");
-
-            RevalidateFvgRegistryFromHistory(
-                TimeFrame.Hour,
-                args.Bars.SymbolName);
-
-            // Refresh signals against the updated lifecycle states.
             _recoverySignalRebuildPending = true;
         }
 
