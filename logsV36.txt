@@ -1,0 +1,900 @@
+10/12/2026 23:26:08.479 | Info | CBot instance [Custom FVGs Detector Engine, AVAUSD, Month1] started.
+10/12/2026 23:26:10.558 | Info | Custom FVG Detector Engine starting...
+10/12/2026 23:26:56.870 | Info | FVG: Loaded 180 symbol/timeframe series.
+10/12/2026 23:26:56.870 | Info | TIMEZONE AUDIT | AlgoTimeZone=(UTC) Coordinated Universal Time | Server.Time.Kind=Utc | Server.TimeInUtc.Kind=Utc | Bars.OpenTimes.Kind=Utc
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Monthly | ProcessedBars=22 | Bias=Bullish | LastCHoCH=2026-06-30 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Weekly | ProcessedBars=95 | Bias=Bullish | LastCHoCH=2026-03-15 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Daily | ProcessedBars=473 | Bias=Bullish | LastCHoCH=2026-11-11 22:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Hour4 | ProcessedBars=1369 | Bias=Bullish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Hour | ProcessedBars=1699 | Bias=Bullish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-03-28 22:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-15 22:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Daily | ProcessedBars=1612 | Bias=Bullish | LastCHoCH=2026-12-01 22:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bullish | LastCHoCH=2026-12-09 06:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-10-30 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-03-29 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Daily | ProcessedBars=1705 | Bias=Bullish | LastCHoCH=2026-11-06 22:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bullish | LastCHoCH=2026-12-09 18:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bullish | LastCHoCH=2026-12-09 11:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-06-30 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-21 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Daily | ProcessedBars=1445 | Bias=Bullish | LastCHoCH=2026-11-11 22:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Hour4 | ProcessedBars=1304 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Hour | ProcessedBars=1710 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Monthly | ProcessedBars=313 | Bias=Bearish | LastCHoCH=2026-10-30 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Weekly | ProcessedBars=777 | Bias=Bearish | LastCHoCH=2026-03-15 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Daily | ProcessedBars=1435 | Bias=Bearish | LastCHoCH=2026-09-14 21:00:00
+10/12/2026 23:26:56.886 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Hour4 | ProcessedBars=1247 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Hour | ProcessedBars=3817 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Monthly | ProcessedBars=313 | Bias=Bearish | LastCHoCH=2026-11-30 21:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Weekly | ProcessedBars=779 | Bias=Bearish | LastCHoCH=2026-09-27 21:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Daily | ProcessedBars=1479 | Bias=Bearish | LastCHoCH=2026-11-12 22:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Hour4 | ProcessedBars=1496 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-01-31 22:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Daily | ProcessedBars=1475 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Hour4 | ProcessedBars=1478 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 15:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=None
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Daily | ProcessedBars=1610 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-02-28 22:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-08-02 21:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Daily | ProcessedBars=1457 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Hour4 | ProcessedBars=1377 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-05-30 21:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-13 21:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Daily | ProcessedBars=1584 | Bias=Bearish | LastCHoCH=2026-11-13 22:00:00
+10/12/2026 23:26:56.901 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bullish | LastCHoCH=2026-12-08 18:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 15:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-11-30 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-08-02 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Daily | ProcessedBars=1587 | Bias=Bearish | LastCHoCH=2026-11-05 22:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-09-30 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Daily | ProcessedBars=1441 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bearish | LastCHoCH=2026-12-10 14:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Hour | ProcessedBars=1625 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-01-31 22:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-21 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Daily | ProcessedBars=1698 | Bias=Bullish | LastCHoCH=2026-11-25 22:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-04-30 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Daily | ProcessedBars=1441 | Bias=Bearish | LastCHoCH=2026-11-16 22:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bearish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Hour | ProcessedBars=1625 | Bias=Bearish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-07-30 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-10-18 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Daily | ProcessedBars=1441 | Bias=Bearish | LastCHoCH=2026-11-27 22:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Hour4 | ProcessedBars=1363 | Bias=Bearish | LastCHoCH=2026-12-09 10:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Hour | ProcessedBars=1625 | Bias=Bearish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-10-30 21:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-22 22:00:00
+10/12/2026 23:26:56.917 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Daily | ProcessedBars=1612 | Bias=Bearish | LastCHoCH=2026-12-01 22:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-09 02:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bullish | LastCHoCH=2026-12-10 17:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-11-30 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Daily | ProcessedBars=1470 | Bias=Bullish | LastCHoCH=2026-10-15 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Hour4 | ProcessedBars=1457 | Bias=Bullish | LastCHoCH=2026-12-10 22:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bullish | LastCHoCH=2026-12-10 17:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-04-30 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-07-19 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Daily | ProcessedBars=1441 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bullish | LastCHoCH=2026-12-07 14:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Hour | ProcessedBars=1625 | Bias=Bearish | LastCHoCH=2026-12-10 13:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-04-30 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-06 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Daily | ProcessedBars=1441 | Bias=Bearish | LastCHoCH=2026-11-19 22:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bullish | LastCHoCH=2026-12-07 18:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Hour | ProcessedBars=1625 | Bias=Bearish | LastCHoCH=2026-12-10 13:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2025-09-30 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Daily | ProcessedBars=1441 | Bias=Bearish | LastCHoCH=2026-09-30 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bullish | LastCHoCH=2026-12-09 02:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Hour | ProcessedBars=1625 | Bias=Bearish | LastCHoCH=2026-12-10 15:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2024-12-30 22:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-10-18 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Daily | ProcessedBars=1445 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Hour4 | ProcessedBars=1304 | Bias=Bullish | LastCHoCH=2026-12-09 02:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Hour | ProcessedBars=1709 | Bias=Bearish | LastCHoCH=2026-12-10 07:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-09-30 21:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Daily | ProcessedBars=1441 | Bias=Bullish | LastCHoCH=2026-12-07 22:00:00
+10/12/2026 23:26:56.933 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bullish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Hour | ProcessedBars=1625 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-07-30 21:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-14 21:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Daily | ProcessedBars=1441 | Bias=Bullish | LastCHoCH=2026-12-07 22:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bullish | LastCHoCH=2026-11-27 06:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Hour | ProcessedBars=1625 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-01-31 22:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Daily | ProcessedBars=1441 | Bias=Bearish | LastCHoCH=2026-10-15 21:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Hour | ProcessedBars=1625 | Bias=Bearish | LastCHoCH=2026-12-10 23:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-07-30 21:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-20 21:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Daily | ProcessedBars=1742 | Bias=Bullish | LastCHoCH=2026-12-08 22:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Hour4 | ProcessedBars=10427 | Bias=Bullish | LastCHoCH=2026-11-27 02:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Hour | ProcessedBars=1625 | Bias=Bullish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-08-31 21:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-07-19 21:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Daily | ProcessedBars=1441 | Bias=Bullish | LastCHoCH=2026-12-01 22:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bearish | LastCHoCH=2026-12-09 22:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Hour | ProcessedBars=1625 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-05-30 21:00:00
+10/12/2026 23:26:56.948 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-05-31 21:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Daily | ProcessedBars=1441 | Bias=Bullish | LastCHoCH=2026-11-03 22:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bullish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Hour | ProcessedBars=1625 | Bias=Bearish | LastCHoCH=2026-12-10 23:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2024-07-30 21:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-28 21:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Daily | ProcessedBars=1441 | Bias=Bullish | LastCHoCH=2026-10-28 21:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Hour4 | ProcessedBars=1283 | Bias=Bullish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Hour | ProcessedBars=1625 | Bias=Bullish | LastCHoCH=2026-12-10 07:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2022-05-30 21:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-15 22:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Daily | ProcessedBars=1427 | Bias=Bearish | LastCHoCH=2026-11-10 22:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Hour4 | ProcessedBars=1194 | Bias=Bullish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Hour | ProcessedBars=1297 | Bias=Bearish | LastCHoCH=2026-12-10 23:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-06-30 21:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Daily | ProcessedBars=1459 | Bias=Bearish | LastCHoCH=2026-10-14 21:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Hour4 | ProcessedBars=1414 | Bias=Bearish | LastCHoCH=2026-12-03 10:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Hour | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bearish | LastCHoCH=2026-11-30 21:00:00
+10/12/2026 23:26:56.964 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-01 21:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Daily | ProcessedBars=1443 | Bias=Bearish | LastCHoCH=2026-10-14 21:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Hour4 | ProcessedBars=1314 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Hour | ProcessedBars=1693 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-07-30 21:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Weekly | ProcessedBars=433 | Bias=Bearish | LastCHoCH=2026-10-04 21:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Daily | ProcessedBars=1689 | Bias=Bearish | LastCHoCH=2026-11-05 22:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-04 22:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Hour | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-01-31 22:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-22 22:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Daily | ProcessedBars=1668 | Bias=Bullish | LastCHoCH=2026-11-27 22:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Hour | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Monthly | ProcessedBars=77 | Bias=Bearish | LastCHoCH=2026-06-30 21:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Weekly | ProcessedBars=344 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Daily | ProcessedBars=1421 | Bias=Bullish | LastCHoCH=2026-12-03 22:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Hour4 | ProcessedBars=4647 | Bias=Bearish | LastCHoCH=2026-12-10 22:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Hour | ProcessedBars=1258 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Monthly | ProcessedBars=77 | Bias=Bearish | LastCHoCH=2026-06-30 21:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Weekly | ProcessedBars=344 | Bias=Bearish | LastCHoCH=2026-06-07 21:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Daily | ProcessedBars=1623 | Bias=Bullish | LastCHoCH=2026-12-03 22:00:00
+10/12/2026 23:26:56.979 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 23:26:56.995 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Hour | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 23:26:56.995 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Monthly | ProcessedBars=119 | Bias=Bullish | LastCHoCH=2026-03-28 22:00:00
+10/12/2026 23:26:56.995 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Weekly | ProcessedBars=521 | Bias=Bearish | LastCHoCH=2026-11-22 22:00:00
+10/12/2026 23:26:56.995 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Daily | ProcessedBars=1449 | Bias=Bearish | LastCHoCH=2026-11-04 22:00:00
+10/12/2026 23:26:56.995 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Hour4 | ProcessedBars=1359 | Bias=Bullish | LastCHoCH=2026-12-09 14:00:00
+10/12/2026 23:26:56.995 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Hour | ProcessedBars=1874 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 23:26:57.323 | Info | FVG REGISTRY LOADED | Records=21500 | Skipped=0
+10/12/2026 23:26:57.636 | Info | ERL TARGET WICK MIGRATION COMPLETE | Checked=4121 | CorrectedTargets=0 | SweepStatesReset=0 | Unavailable=0 | RegistrySaved=False
+10/12/2026 23:26:57.651 | Info | HTF ERL LTF SWEEP RECONSTRUCTION COMPLETE | RegistryChanged=False
+10/12/2026 23:26:57.651 | Info | TRADE ENTRY SIGNALS LOADED | Loaded=110 | Skipped=0
+10/12/2026 23:26:57.651 | Info | A+ TRADE ENTRY SIGNALS LOADED | Count=5
+10/12/2026 23:26:57.651 | Info | POSSIBLE CANDIDATES LOADED | Loaded=65 | Skipped=0
+10/12/2026 23:26:57.667 | Info | EMAIL QUEUE LOADED | File=FVG Email Queue | Records=43
+10/12/2026 23:26:57.667 | Info | EMAIL QUEUE LOADED | File=Trade Entry Email Queue | Records=2
+10/12/2026 23:26:57.667 | Info | EMAIL QUEUE LOADED | File=A+ Trade Entry Email Queue | Records=0
+10/12/2026 23:26:57.667 | Info | PERSISTENT EMAIL QUEUES RESTORED | FVG Pending=0 | FVG Submitted=43 | Trade Entry Pending=0 | Trade Entry Submitted=2
+10/12/2026 23:26:57.979 | Info | FVG SERIES INDEX REBUILT | Series=180 | Records=21500
+10/12/2026 23:26:57.995 | Info | FVG PRICE ALERT OWNERSHIP INDEX REBUILT | AlertIds=346
+10/12/2026 23:26:57.995 | Info | FVG REGISTRY FILE EXISTS | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Bytes=7822552
+10/12/2026 23:26:58.011 | Info | FVG CHECKPOINTS LOADED | Loaded=180 | Skipped=0
+10/12/2026 23:26:58.042 | Info | DASHBOARD SYMBOL CACHE INITIALIZED | Requested=36 | Resolved=36 | Duration=31ms
+10/12/2026 23:26:58.104 | Info | FVG DASHBOARD INITIALIZED | Symbols=36 | Rows=37
+10/12/2026 23:26:58.745 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=110 | Backup=True
+10/12/2026 23:26:58.745 | Info | TRADE ENTRY SIGNALS SAVED | Count=110 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 23:26:58.745 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=5
+10/12/2026 23:26:58.745 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2035 | CurrentSignals=110
+10/12/2026 23:26:59.042 | Info | POSSIBLE CANDIDATE REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfRecords=2035 | CurrentSignals=65
+10/12/2026 23:26:59.058 | Info | FVG STARTUP RECONCILIATION MODE | Recovered/missed candles will be registered without email alerts.
+10/12/2026 23:26:59.058 | Info | FVG / TRADE ENTRY: Stage 2 timer started.
+10/12/2026 23:26:59.073 | Info | FVG: Startup initialization completed.
+10/12/2026 23:26:59.073 | Info | FVG EMAIL QUEUE READY | Total=43 | Submitted=43 | Pending=0 | NeedsReview=0
+10/12/2026 23:26:59.073 | Info | TRADE ENTRY EMAIL QUEUE READY | Total=2 | Submitted=2 | Pending=0 | NeedsReview=0
+10/12/2026 23:26:59.073 | Info | A+ TRADE ENTRY EMAIL QUEUE READY | Total=0 | Submitted=0 | Pending=0 | NeedsReview=0
+10/12/2026 23:26:59.073 | Info | FVG ENGINE READY | Series=180 | Reconciliation=ON | EmailAlerts=ON | PriceAlerts=ON
+10/12/2026 23:26:59.120 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=1005 | Total=2705
+10/12/2026 23:26:59.120 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=DXY.cash | Added=1005 | FirstLoadedBar=2026-06-12T15:00:00.0000000Z
+10/12/2026 23:26:59.151 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:26:59.151 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=DXY.cash|Hour | Duration=25ms
+10/12/2026 23:27:00.417 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=USDJPY | Timeframe=Hour | FVG=USDJPY|Hour|2026-08-17T09:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.448 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=AUDUSD | Timeframe=Hour | FVG=AUDUSD|Hour|2026-08-17T07:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.464 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=NZDUSD | Timeframe=Hour | FVG=NZDUSD|Hour|2026-08-17T07:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.464 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=NZDUSD | Timeframe=Hour | FVG=NZDUSD|Hour|2026-08-17T12:00:00.0000000Z|Bearish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.464 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=EURJPY | Timeframe=Hour | FVG=EURJPY|Hour|2026-08-17T08:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.479 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=GBPJPY | Timeframe=Hour | FVG=GBPJPY|Hour|2026-08-17T09:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.479 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=GBPJPY | Timeframe=Hour | FVG=GBPJPY|Hour|2026-08-17T10:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.479 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=AUDJPY | Timeframe=Hour | FVG=AUDJPY|Hour|2026-08-17T09:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.479 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=AUDJPY | Timeframe=Hour | FVG=AUDJPY|Hour|2026-08-17T10:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.495 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=CADJPY | Timeframe=Hour | FVG=CADJPY|Hour|2026-08-17T09:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.511 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=EURAUD | Timeframe=Hour | FVG=EURAUD|Hour|2026-08-17T10:00:00.0000000Z|Bearish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.511 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=EURAUD | Timeframe=Hour | FVG=EURAUD|Hour|2026-08-17T11:00:00.0000000Z|Bearish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.526 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=GBPAUD | Timeframe=Hour | FVG=GBPAUD|Hour|2026-08-17T10:00:00.0000000Z|Bearish | FirstLoadedBar=2026-08-17T13:00:00.0000000Z
+10/12/2026 23:27:00.636 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=US500.cash | Timeframe=Hour | FVG=US500.cash|Hour|2026-08-11T06:00:00.0000000Z|Bearish | FirstLoadedBar=2026-08-11T11:00:00.0000000Z
+10/12/2026 23:27:00.636 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=US500.cash | Timeframe=Hour | FVG=US500.cash|Hour|2026-08-11T07:00:00.0000000Z|Bearish | FirstLoadedBar=2026-08-11T11:00:00.0000000Z
+10/12/2026 23:27:00.667 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=GER40.cash | Timeframe=Hour | FVG=GER40.cash|Hour|2026-08-11T02:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-11T03:00:00.0000000Z
+10/12/2026 23:27:00.698 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=XAGUSD | Timeframe=Hour | FVG=XAGUSD|Hour|2026-08-11T11:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-11T16:00:00.0000000Z
+10/12/2026 23:27:00.729 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:00.745 | Info | HTF ERL LTF SWEEP RECONSTRUCTION COMPLETE | RegistryChanged=False
+10/12/2026 23:27:01.058 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=110 | Backup=True
+10/12/2026 23:27:01.058 | Info | TRADE ENTRY SIGNALS SAVED | Count=110 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 23:27:01.073 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=5
+10/12/2026 23:27:01.073 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2035 | CurrentSignals=110
+10/12/2026 23:27:01.370 | Info | POSSIBLE CANDIDATE REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfRecords=2035 | CurrentSignals=65
+10/12/2026 23:27:01.417 | Info | FVG PRICE ALERT AUDIT | Eligible=848 | Triggered=505 | ValidAlerts=343 | MissingAlerts=0 | InvalidOwnedAlerts=0 | QueuedForProcessing=343 | Unconfirmed=0
+10/12/2026 23:27:01.417 | Info | SLOW TIMER SECTION | Section=Reconciliation | Duration=1342ms
+10/12/2026 23:27:01.433 | Info | FVG REGISTRY STATUS | Total=21500 | Active=2514 | Mitigated=18986
+10/12/2026 23:27:01.448 | Info | DASHBOARD PERFORMANCE | Total=6ms | Spread=0ms | FVGCells=2ms | Title=0ms | PriceAlerts=1ms | TradeEntryTP=1ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+10/12/2026 23:27:01.448 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 23:27:18.292 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:18.292 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=DXY.cash | TimeFrame=Hour | Added=1042 | Duration=2ms | ProcessedBars=3746
+10/12/2026 23:27:18.292 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=1042 | Total=3747
+10/12/2026 23:27:18.292 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=DXY.cash | Added=1042 | FirstLoadedBar=2026-04-06T00:00:00.0000000Z
+10/12/2026 23:27:18.308 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:18.308 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=DXY.cash|Hour | Duration=12ms
+10/12/2026 23:27:18.558 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:18.558 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=DXY.cash | TimeFrame=Hour | Added=994 | Duration=0ms | ProcessedBars=4740
+10/12/2026 23:27:18.558 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=994 | Total=4741
+10/12/2026 23:27:18.558 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=DXY.cash | Added=994 | FirstLoadedBar=2026-01-28T01:00:00.0000000Z
+10/12/2026 23:27:18.573 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:18.573 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=DXY.cash|Hour | Duration=20ms
+10/12/2026 23:27:18.776 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:18.776 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:18.776 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:18.776 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USDJPY | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:18.792 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:18.792 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=11ms
+10/12/2026 23:27:19.026 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:19.026 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 23:27:19.026 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1153 | Total=4308
+10/12/2026 23:27:19.026 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USDJPY | Added=1153 | FirstLoadedBar=2026-04-03T11:00:00.0000000Z
+10/12/2026 23:27:19.042 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:19.042 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=16ms
+10/12/2026 23:27:19.276 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:19.276 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1190 | Duration=0ms | ProcessedBars=5497
+10/12/2026 23:27:19.276 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1190 | Total=5498
+10/12/2026 23:27:19.276 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USDJPY | Added=1190 | FirstLoadedBar=2026-01-25T22:00:00.0000000Z
+10/12/2026 23:27:19.292 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:19.292 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=22ms
+10/12/2026 23:27:19.511 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:19.511 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6602
+10/12/2026 23:27:19.511 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1105 | Total=6603
+10/12/2026 23:27:19.511 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USDJPY | Added=1105 | FirstLoadedBar=2025-11-18T21:00:00.0000000Z
+10/12/2026 23:27:19.542 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:19.542 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=24ms
+10/12/2026 23:27:19.761 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:19.761 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1152 | Duration=0ms | ProcessedBars=7754
+10/12/2026 23:27:19.761 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1152 | Total=7755
+10/12/2026 23:27:19.761 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USDJPY | Added=1152 | FirstLoadedBar=2025-09-11T20:00:00.0000000Z
+10/12/2026 23:27:19.792 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:19.792 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=31ms
+10/12/2026 23:27:19.995 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3153
+10/12/2026 23:27:19.995 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour4 | Added=1153 | Total=3154
+10/12/2026 23:27:19.995 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:20.214 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour4 | Added=1167 | Duration=0ms | ProcessedBars=4320
+10/12/2026 23:27:20.214 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour4 | Added=1167 | Total=4321
+10/12/2026 23:27:20.214 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:20.417 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=5472
+10/12/2026 23:27:20.417 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour4 | Added=1152 | Total=5473
+10/12/2026 23:27:20.417 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:20.620 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:20.620 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:20.620 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:20.620 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USDCAD | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:20.636 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:20.636 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour | Duration=12ms
+10/12/2026 23:27:20.854 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:20.854 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 23:27:20.854 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour | Added=1153 | Total=4308
+10/12/2026 23:27:20.854 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USDCAD | Added=1153 | FirstLoadedBar=2026-04-03T11:00:00.0000000Z
+10/12/2026 23:27:20.870 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:20.870 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour | Duration=18ms
+10/12/2026 23:27:21.058 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCHF | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2456
+10/12/2026 23:27:21.058 | Info | RECOVERY HISTORY EXTENDED | Series=USDCHF|Hour4 | Added=1152 | Total=2457
+10/12/2026 23:27:21.058 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:21.245 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3609
+10/12/2026 23:27:21.245 | Info | RECOVERY HISTORY EXTENDED | Series=USDCHF|Hour4 | Added=1153 | Total=3610
+10/12/2026 23:27:21.245 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:21.448 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDUSD | TimeFrame=Hour4 | Added=1158 | Duration=0ms | ProcessedBars=2636
+10/12/2026 23:27:21.464 | Info | RECOVERY HISTORY EXTENDED | Series=AUDUSD|Hour4 | Added=1158 | Total=2637
+10/12/2026 23:27:21.464 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDUSD|Hour4 | Duration=0ms
+10/12/2026 23:27:21.683 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDUSD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3153
+10/12/2026 23:27:21.683 | Info | RECOVERY HISTORY EXTENDED | Series=NZDUSD|Hour4 | Added=1153 | Total=3154
+10/12/2026 23:27:21.683 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDUSD|Hour4 | Duration=0ms
+10/12/2026 23:27:21.886 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDUSD | TimeFrame=Hour4 | Added=1167 | Duration=0ms | ProcessedBars=4320
+10/12/2026 23:27:21.886 | Info | RECOVERY HISTORY EXTENDED | Series=NZDUSD|Hour4 | Added=1167 | Total=4321
+10/12/2026 23:27:21.886 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDUSD|Hour4 | Duration=0ms
+10/12/2026 23:27:22.058 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURJPY | TimeFrame=Daily | Added=288 | Duration=0ms | ProcessedBars=1745
+10/12/2026 23:27:22.058 | Info | RECOVERY HISTORY EXTENDED | Series=EURJPY|Daily | Added=288 | Total=1746
+10/12/2026 23:27:22.058 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURJPY|Daily | Duration=0ms
+10/12/2026 23:27:22.261 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURJPY | TimeFrame=Hour4 | Added=1155 | Duration=0ms | ProcessedBars=2532
+10/12/2026 23:27:22.261 | Info | RECOVERY HISTORY EXTENDED | Series=EURJPY|Hour4 | Added=1155 | Total=2533
+10/12/2026 23:27:22.261 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURJPY|Hour4 | Duration=0ms
+10/12/2026 23:27:22.495 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3153
+10/12/2026 23:27:22.495 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour4 | Added=1153 | Total=3154
+10/12/2026 23:27:22.495 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour4 | Duration=0ms
+10/12/2026 23:27:22.714 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:22.714 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1153 | Duration=1ms | ProcessedBars=3154
+10/12/2026 23:27:22.714 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:22.714 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPJPY | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:22.729 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:22.729 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=13ms
+10/12/2026 23:27:22.933 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:22.933 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 23:27:22.933 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1153 | Total=4308
+10/12/2026 23:27:22.933 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPJPY | Added=1153 | FirstLoadedBar=2026-04-03T11:00:00.0000000Z
+10/12/2026 23:27:22.948 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:22.948 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=16ms
+10/12/2026 23:27:23.167 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:23.167 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1190 | Duration=1ms | ProcessedBars=5497
+10/12/2026 23:27:23.167 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1190 | Total=5498
+10/12/2026 23:27:23.167 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPJPY | Added=1190 | FirstLoadedBar=2026-01-25T22:00:00.0000000Z
+10/12/2026 23:27:23.183 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:23.183 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=23ms
+10/12/2026 23:27:23.401 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:23.401 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6602
+10/12/2026 23:27:23.401 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1105 | Total=6603
+10/12/2026 23:27:23.401 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPJPY | Added=1105 | FirstLoadedBar=2025-11-18T21:00:00.0000000Z
+10/12/2026 23:27:23.433 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:23.433 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=27ms
+10/12/2026 23:27:23.698 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:23.698 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1152 | Duration=0ms | ProcessedBars=7754
+10/12/2026 23:27:23.698 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1152 | Total=7755
+10/12/2026 23:27:23.698 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPJPY | Added=1152 | FirstLoadedBar=2025-09-11T20:00:00.0000000Z
+10/12/2026 23:27:23.729 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:23.729 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=29ms
+10/12/2026 23:27:23.979 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:23.979 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1175 | Duration=0ms | ProcessedBars=8929
+10/12/2026 23:27:23.979 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1175 | Total=8930
+10/12/2026 23:27:23.979 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPJPY | Added=1175 | FirstLoadedBar=2025-07-06T21:00:00.0000000Z
+10/12/2026 23:27:24.026 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:24.026 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=49ms
+10/12/2026 23:27:24.198 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Daily | Added=155 | Duration=0ms | ProcessedBars=1742
+10/12/2026 23:27:24.198 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Daily | Added=155 | Total=1743
+10/12/2026 23:27:24.198 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Daily | Duration=0ms
+10/12/2026 23:27:24.464 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:24.464 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:24.464 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:24.464 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDJPY | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:24.479 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:24.479 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=15ms
+10/12/2026 23:27:24.683 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:24.683 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 23:27:24.683 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1153 | Total=4308
+10/12/2026 23:27:24.683 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDJPY | Added=1153 | FirstLoadedBar=2026-04-03T11:00:00.0000000Z
+10/12/2026 23:27:24.698 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:24.698 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=15ms
+10/12/2026 23:27:24.901 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:24.901 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1190 | Duration=0ms | ProcessedBars=5497
+10/12/2026 23:27:24.901 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1190 | Total=5498
+10/12/2026 23:27:24.901 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDJPY | Added=1190 | FirstLoadedBar=2026-01-25T22:00:00.0000000Z
+10/12/2026 23:27:24.917 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:24.917 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=21ms
+10/12/2026 23:27:25.136 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:25.136 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1105 | Duration=1ms | ProcessedBars=6602
+10/12/2026 23:27:25.136 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1105 | Total=6603
+10/12/2026 23:27:25.136 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDJPY | Added=1105 | FirstLoadedBar=2025-11-18T21:00:00.0000000Z
+10/12/2026 23:27:25.167 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:25.167 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=25ms
+10/12/2026 23:27:25.386 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:25.386 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1152 | Duration=1ms | ProcessedBars=7754
+10/12/2026 23:27:25.386 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1152 | Total=7755
+10/12/2026 23:27:25.386 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDJPY | Added=1152 | FirstLoadedBar=2025-09-11T20:00:00.0000000Z
+10/12/2026 23:27:25.417 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:25.417 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=32ms
+10/12/2026 23:27:25.604 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Daily | Added=303 | Duration=0ms | ProcessedBars=1744
+10/12/2026 23:27:25.604 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Daily | Added=303 | Total=1745
+10/12/2026 23:27:25.604 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Daily | Duration=0ms
+10/12/2026 23:27:25.808 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:25.808 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:25.808 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Hour4 | Duration=0ms
+10/12/2026 23:27:26.011 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:26.011 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:26.011 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Hour4 | Duration=0ms
+10/12/2026 23:27:26.245 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4741
+10/12/2026 23:27:26.245 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Hour4 | Added=1153 | Total=4742
+10/12/2026 23:27:26.245 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Hour4 | Duration=0ms
+10/12/2026 23:27:26.495 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:26.495 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2778
+10/12/2026 23:27:26.495 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Hour | Added=1153 | Total=2779
+10/12/2026 23:27:26.495 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=NZDJPY | Added=1153 | FirstLoadedBar=2026-07-02T04:00:00.0000000Z
+10/12/2026 23:27:26.495 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:26.495 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Hour | Duration=8ms
+10/12/2026 23:27:26.698 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:26.698 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:26.698 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:26.698 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=CADJPY | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:26.714 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:26.714 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=13ms
+10/12/2026 23:27:26.933 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:26.933 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 23:27:26.933 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1153 | Total=4308
+10/12/2026 23:27:26.933 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=CADJPY | Added=1153 | FirstLoadedBar=2026-04-03T11:00:00.0000000Z
+10/12/2026 23:27:26.948 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:26.948 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=21ms
+10/12/2026 23:27:27.183 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:27.183 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1190 | Duration=0ms | ProcessedBars=5497
+10/12/2026 23:27:27.183 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1190 | Total=5498
+10/12/2026 23:27:27.183 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=CADJPY | Added=1190 | FirstLoadedBar=2026-01-25T22:00:00.0000000Z
+10/12/2026 23:27:27.214 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:27.214 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=19ms
+10/12/2026 23:27:27.433 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:27.433 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6602
+10/12/2026 23:27:27.433 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1105 | Total=6603
+10/12/2026 23:27:27.433 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=CADJPY | Added=1105 | FirstLoadedBar=2025-11-18T21:00:00.0000000Z
+10/12/2026 23:27:27.448 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:27.448 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=24ms
+10/12/2026 23:27:27.698 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:27.698 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1152 | Duration=0ms | ProcessedBars=7754
+10/12/2026 23:27:27.698 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1152 | Total=7755
+10/12/2026 23:27:27.698 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=CADJPY | Added=1152 | FirstLoadedBar=2025-09-11T20:00:00.0000000Z
+10/12/2026 23:27:27.729 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:27.729 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=31ms
+10/12/2026 23:27:27.933 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CHFJPY | TimeFrame=Daily | Added=301 | Duration=0ms | ProcessedBars=1742
+10/12/2026 23:27:27.933 | Info | RECOVERY HISTORY EXTENDED | Series=CHFJPY|Daily | Added=301 | Total=1743
+10/12/2026 23:27:27.933 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CHFJPY|Daily | Duration=0ms
+10/12/2026 23:27:28.120 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CHFJPY | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:28.120 | Info | RECOVERY HISTORY EXTENDED | Series=CHFJPY|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:28.120 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CHFJPY|Hour4 | Duration=0ms
+10/12/2026 23:27:28.339 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:28.339 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CHFJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2778
+10/12/2026 23:27:28.339 | Info | RECOVERY HISTORY EXTENDED | Series=CHFJPY|Hour | Added=1153 | Total=2779
+10/12/2026 23:27:28.339 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=CHFJPY | Added=1153 | FirstLoadedBar=2026-07-02T04:00:00.0000000Z
+10/12/2026 23:27:28.339 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:28.339 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CHFJPY|Hour | Duration=10ms
+10/12/2026 23:27:28.558 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:28.558 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURGBP | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2778
+10/12/2026 23:27:28.558 | Info | RECOVERY HISTORY EXTENDED | Series=EURGBP|Hour | Added=1153 | Total=2779
+10/12/2026 23:27:28.558 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=EURGBP | Added=1153 | FirstLoadedBar=2026-07-02T04:00:00.0000000Z
+10/12/2026 23:27:28.573 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:28.573 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURGBP|Hour | Duration=10ms
+10/12/2026 23:27:28.761 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:28.761 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURGBP | TimeFrame=Hour | Added=1159 | Duration=0ms | ProcessedBars=3937
+10/12/2026 23:27:28.761 | Info | RECOVERY HISTORY EXTENDED | Series=EURGBP|Hour | Added=1159 | Total=3938
+10/12/2026 23:27:28.761 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=EURGBP | Added=1159 | FirstLoadedBar=2026-04-26T21:00:00.0000000Z
+10/12/2026 23:27:28.776 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:28.776 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURGBP|Hour | Duration=13ms
+10/12/2026 23:27:28.995 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:28.995 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURAUD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:28.995 | Info | RECOVERY HISTORY EXTENDED | Series=EURAUD|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:28.995 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=EURAUD | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:28.995 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:28.995 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURAUD|Hour | Duration=12ms
+10/12/2026 23:27:29.229 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:29.229 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURAUD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 23:27:29.229 | Info | RECOVERY HISTORY EXTENDED | Series=EURAUD|Hour | Added=1153 | Total=4308
+10/12/2026 23:27:29.229 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=EURAUD | Added=1153 | FirstLoadedBar=2026-04-03T11:00:00.0000000Z
+10/12/2026 23:27:29.245 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:29.245 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURAUD|Hour | Duration=19ms
+10/12/2026 23:27:29.464 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:29.464 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURAUD | TimeFrame=Hour | Added=1190 | Duration=1ms | ProcessedBars=5497
+10/12/2026 23:27:29.464 | Info | RECOVERY HISTORY EXTENDED | Series=EURAUD|Hour | Added=1190 | Total=5498
+10/12/2026 23:27:29.464 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=EURAUD | Added=1190 | FirstLoadedBar=2026-01-25T22:00:00.0000000Z
+10/12/2026 23:27:29.479 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:29.479 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURAUD|Hour | Duration=23ms
+10/12/2026 23:27:29.714 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:29.714 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURAUD | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6602
+10/12/2026 23:27:29.714 | Info | RECOVERY HISTORY EXTENDED | Series=EURAUD|Hour | Added=1105 | Total=6603
+10/12/2026 23:27:29.714 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=EURAUD | Added=1105 | FirstLoadedBar=2025-11-18T21:00:00.0000000Z
+10/12/2026 23:27:29.745 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:29.745 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURAUD|Hour | Duration=24ms
+10/12/2026 23:27:29.933 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:29.933 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPAUD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:29.933 | Info | RECOVERY HISTORY EXTENDED | Series=GBPAUD|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:29.933 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPAUD | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:29.948 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:29.948 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPAUD|Hour | Duration=9ms
+10/12/2026 23:27:30.183 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:30.183 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPAUD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 23:27:30.183 | Info | RECOVERY HISTORY EXTENDED | Series=GBPAUD|Hour | Added=1153 | Total=4308
+10/12/2026 23:27:30.183 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPAUD | Added=1153 | FirstLoadedBar=2026-04-03T11:00:00.0000000Z
+10/12/2026 23:27:30.198 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:30.198 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPAUD|Hour | Duration=14ms
+10/12/2026 23:27:30.433 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:30.433 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPAUD | TimeFrame=Hour | Added=1190 | Duration=0ms | ProcessedBars=5497
+10/12/2026 23:27:30.433 | Info | RECOVERY HISTORY EXTENDED | Series=GBPAUD|Hour | Added=1190 | Total=5498
+10/12/2026 23:27:30.433 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPAUD | Added=1190 | FirstLoadedBar=2026-01-25T22:00:00.0000000Z
+10/12/2026 23:27:30.448 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:30.448 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPAUD|Hour | Duration=18ms
+10/12/2026 23:27:30.698 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:30.698 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPAUD | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6602
+10/12/2026 23:27:30.698 | Info | RECOVERY HISTORY EXTENDED | Series=GBPAUD|Hour | Added=1105 | Total=6603
+10/12/2026 23:27:30.698 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPAUD | Added=1105 | FirstLoadedBar=2025-11-18T21:00:00.0000000Z
+10/12/2026 23:27:30.729 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:30.729 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPAUD|Hour | Duration=25ms
+10/12/2026 23:27:30.917 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCAD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:30.917 | Info | RECOVERY HISTORY EXTENDED | Series=EURCAD|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:30.917 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:31.120 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:31.120 | Info | RECOVERY HISTORY EXTENDED | Series=EURCAD|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:31.120 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:31.308 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCAD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:31.308 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCAD|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:31.308 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:31.511 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:31.511 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCAD|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:31.511 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:31.745 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4741
+10/12/2026 23:27:31.745 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCAD|Hour4 | Added=1153 | Total=4742
+10/12/2026 23:27:31.745 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:31.917 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:31.917 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:31.917 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:32.104 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:32.104 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:32.104 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour4 | Duration=0ms
+10/12/2026 23:27:32.308 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:32.308 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2778
+10/12/2026 23:27:32.308 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour | Added=1153 | Total=2779
+10/12/2026 23:27:32.308 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCAD | Added=1153 | FirstLoadedBar=2026-07-02T04:00:00.0000000Z
+10/12/2026 23:27:32.308 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:32.308 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour | Duration=10ms
+10/12/2026 23:27:32.542 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:32.542 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour | Added=1159 | Duration=0ms | ProcessedBars=3937
+10/12/2026 23:27:32.542 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour | Added=1159 | Total=3938
+10/12/2026 23:27:32.542 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCAD | Added=1159 | FirstLoadedBar=2026-04-26T21:00:00.0000000Z
+10/12/2026 23:27:32.558 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:32.558 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour | Duration=14ms
+10/12/2026 23:27:32.776 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:32.776 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour | Added=1154 | Duration=0ms | ProcessedBars=5091
+10/12/2026 23:27:32.776 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour | Added=1154 | Total=5092
+10/12/2026 23:27:32.776 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCAD | Added=1154 | FirstLoadedBar=2026-02-17T20:00:00.0000000Z
+10/12/2026 23:27:32.792 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:32.792 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour | Duration=19ms
+10/12/2026 23:27:33.026 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:33.026 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6196
+10/12/2026 23:27:33.042 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour | Added=1105 | Total=6197
+10/12/2026 23:27:33.042 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCAD | Added=1105 | FirstLoadedBar=2025-12-11T19:00:00.0000000Z
+10/12/2026 23:27:33.058 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:33.058 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour | Duration=19ms
+10/12/2026 23:27:33.229 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDCAD | TimeFrame=Daily | Added=297 | Duration=0ms | ProcessedBars=1742
+10/12/2026 23:27:33.229 | Info | RECOVERY HISTORY EXTENDED | Series=NZDCAD|Daily | Added=297 | Total=1743
+10/12/2026 23:27:33.229 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDCAD|Daily | Duration=0ms
+10/12/2026 23:27:33.464 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:33.464 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDCAD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2862
+10/12/2026 23:27:33.464 | Info | RECOVERY HISTORY EXTENDED | Series=NZDCAD|Hour | Added=1153 | Total=2863
+10/12/2026 23:27:33.464 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=NZDCAD | Added=1153 | FirstLoadedBar=2026-06-26T16:00:00.0000000Z
+10/12/2026 23:27:33.479 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:33.479 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDCAD|Hour | Duration=8ms
+10/12/2026 23:27:33.714 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCHF | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:33.714 | Info | RECOVERY HISTORY EXTENDED | Series=EURCHF|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:33.714 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:33.917 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:33.917 | Info | RECOVERY HISTORY EXTENDED | Series=EURCHF|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:33.917 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:34.104 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4741
+10/12/2026 23:27:34.104 | Info | RECOVERY HISTORY EXTENDED | Series=EURCHF|Hour4 | Added=1153 | Total=4742
+10/12/2026 23:27:34.104 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:34.292 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:34.292 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCHF | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2778
+10/12/2026 23:27:34.292 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCHF|Hour | Added=1153 | Total=2779
+10/12/2026 23:27:34.292 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPCHF | Added=1153 | FirstLoadedBar=2026-07-02T04:00:00.0000000Z
+10/12/2026 23:27:34.308 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:34.308 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCHF|Hour | Duration=7ms
+10/12/2026 23:27:34.526 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:34.526 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCHF | TimeFrame=Hour | Added=1159 | Duration=0ms | ProcessedBars=3937
+10/12/2026 23:27:34.526 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCHF|Hour | Added=1159 | Total=3938
+10/12/2026 23:27:34.526 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GBPCHF | Added=1159 | FirstLoadedBar=2026-04-26T21:00:00.0000000Z
+10/12/2026 23:27:34.542 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:34.542 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCHF|Hour | Duration=15ms
+10/12/2026 23:27:34.729 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:34.729 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:34.729 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:34.917 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:34.917 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:34.917 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:35.120 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4741
+10/12/2026 23:27:35.136 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour4 | Added=1153 | Total=4742
+10/12/2026 23:27:35.136 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:35.339 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:35.339 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2778
+10/12/2026 23:27:35.339 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1153 | Total=2779
+10/12/2026 23:27:35.339 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCHF | Added=1153 | FirstLoadedBar=2026-07-02T04:00:00.0000000Z
+10/12/2026 23:27:35.354 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:35.354 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=8ms
+10/12/2026 23:27:35.542 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:35.542 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1159 | Duration=0ms | ProcessedBars=3937
+10/12/2026 23:27:35.542 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1159 | Total=3938
+10/12/2026 23:27:35.542 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCHF | Added=1159 | FirstLoadedBar=2026-04-26T21:00:00.0000000Z
+10/12/2026 23:27:35.558 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:35.558 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=16ms
+10/12/2026 23:27:35.823 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:35.823 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1154 | Duration=0ms | ProcessedBars=5091
+10/12/2026 23:27:35.823 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1154 | Total=5092
+10/12/2026 23:27:35.823 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCHF | Added=1154 | FirstLoadedBar=2026-02-17T20:00:00.0000000Z
+10/12/2026 23:27:35.839 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:35.839 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=20ms
+10/12/2026 23:27:36.073 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:36.073 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6196
+10/12/2026 23:27:36.073 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1105 | Total=6197
+10/12/2026 23:27:36.073 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCHF | Added=1105 | FirstLoadedBar=2025-12-11T19:00:00.0000000Z
+10/12/2026 23:27:36.089 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:36.089 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=20ms
+10/12/2026 23:27:36.323 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:36.323 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1173 | Duration=0ms | ProcessedBars=7369
+10/12/2026 23:27:36.323 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1173 | Total=7370
+10/12/2026 23:27:36.323 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDCHF | Added=1173 | FirstLoadedBar=2025-10-05T21:00:00.0000000Z
+10/12/2026 23:27:36.354 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:36.354 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=28ms
+10/12/2026 23:27:36.589 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADCHF | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:36.589 | Info | RECOVERY HISTORY EXTENDED | Series=CADCHF|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:36.589 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:36.792 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:36.792 | Info | RECOVERY HISTORY EXTENDED | Series=CADCHF|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:36.792 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:36.979 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4741
+10/12/2026 23:27:36.979 | Info | RECOVERY HISTORY EXTENDED | Series=CADCHF|Hour4 | Added=1153 | Total=4742
+10/12/2026 23:27:36.979 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADCHF|Hour4 | Duration=0ms
+10/12/2026 23:27:37.183 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:37.183 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADCHF | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2778
+10/12/2026 23:27:37.183 | Info | RECOVERY HISTORY EXTENDED | Series=CADCHF|Hour | Added=1153 | Total=2779
+10/12/2026 23:27:37.183 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=CADCHF | Added=1153 | FirstLoadedBar=2026-07-02T04:00:00.0000000Z
+10/12/2026 23:27:37.198 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:37.198 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADCHF|Hour | Duration=9ms
+10/12/2026 23:27:37.386 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURNZD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:37.386 | Info | RECOVERY HISTORY EXTENDED | Series=EURNZD|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:37.386 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURNZD|Hour4 | Duration=0ms
+10/12/2026 23:27:37.589 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURNZD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:37.589 | Info | RECOVERY HISTORY EXTENDED | Series=EURNZD|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:37.589 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURNZD|Hour4 | Duration=0ms
+10/12/2026 23:27:37.792 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPNZD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2435
+10/12/2026 23:27:37.792 | Info | RECOVERY HISTORY EXTENDED | Series=GBPNZD|Hour4 | Added=1152 | Total=2436
+10/12/2026 23:27:37.792 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPNZD|Hour4 | Duration=0ms
+10/12/2026 23:27:37.995 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPNZD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3588
+10/12/2026 23:27:37.995 | Info | RECOVERY HISTORY EXTENDED | Series=GBPNZD|Hour4 | Added=1153 | Total=3589
+10/12/2026 23:27:37.995 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPNZD|Hour4 | Duration=0ms
+10/12/2026 23:27:38.214 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPNZD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4741
+10/12/2026 23:27:38.214 | Info | RECOVERY HISTORY EXTENDED | Series=GBPNZD|Hour4 | Added=1153 | Total=4742
+10/12/2026 23:27:38.214 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPNZD|Hour4 | Duration=0ms
+10/12/2026 23:27:38.433 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=2347
+10/12/2026 23:27:38.433 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour4 | Added=1153 | Total=2348
+10/12/2026 23:27:38.433 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour4 | Duration=0ms
+10/12/2026 23:27:38.667 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:38.667 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2450
+10/12/2026 23:27:38.667 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1153 | Total=2451
+10/12/2026 23:27:38.667 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDNZD | Added=1153 | FirstLoadedBar=2026-07-21T20:00:00.0000000Z
+10/12/2026 23:27:38.683 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:38.683 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=7ms
+10/12/2026 23:27:38.886 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:38.886 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3603
+10/12/2026 23:27:38.886 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1153 | Total=3604
+10/12/2026 23:27:38.886 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDNZD | Added=1153 | FirstLoadedBar=2026-05-14T19:00:00.0000000Z
+10/12/2026 23:27:38.886 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:38.886 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=11ms
+10/12/2026 23:27:39.104 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:39.104 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1174 | Duration=0ms | ProcessedBars=4777
+10/12/2026 23:27:39.104 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1174 | Total=4778
+10/12/2026 23:27:39.104 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDNZD | Added=1174 | FirstLoadedBar=2026-03-08T21:00:00.0000000Z
+10/12/2026 23:27:39.120 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:39.120 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=15ms
+10/12/2026 23:27:39.339 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:39.339 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1130 | Duration=0ms | ProcessedBars=5907
+10/12/2026 23:27:39.339 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1130 | Total=5908
+10/12/2026 23:27:39.339 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDNZD | Added=1130 | FirstLoadedBar=2025-12-30T20:00:00.0000000Z
+10/12/2026 23:27:39.354 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:39.354 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=14ms
+10/12/2026 23:27:39.636 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:39.636 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1128 | Duration=0ms | ProcessedBars=7035
+10/12/2026 23:27:39.636 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1128 | Total=7036
+10/12/2026 23:27:39.636 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDNZD | Added=1128 | FirstLoadedBar=2025-10-23T19:00:00.0000000Z
+10/12/2026 23:27:39.651 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:39.651 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=24ms
+10/12/2026 23:27:39.964 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:39.964 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1174 | Duration=0ms | ProcessedBars=8209
+10/12/2026 23:27:39.964 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1174 | Total=8210
+10/12/2026 23:27:39.964 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDNZD | Added=1174 | FirstLoadedBar=2025-08-17T21:00:00.0000000Z
+10/12/2026 23:27:39.979 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:39.979 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=25ms
+10/12/2026 23:27:40.198 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US500.cash | TimeFrame=Daily | Added=685 | Duration=0ms | ProcessedBars=2144
+10/12/2026 23:27:40.198 | Info | RECOVERY HISTORY EXTENDED | Series=US500.cash|Daily | Added=685 | Total=2145
+10/12/2026 23:27:40.198 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US500.cash|Daily | Duration=0ms
+10/12/2026 23:27:40.417 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US500.cash | TimeFrame=Hour4 | Added=1141 | Duration=0ms | ProcessedBars=2555
+10/12/2026 23:27:40.417 | Info | RECOVERY HISTORY EXTENDED | Series=US500.cash|Hour4 | Added=1141 | Total=2556
+10/12/2026 23:27:40.417 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US500.cash|Hour4 | Duration=0ms
+10/12/2026 23:27:40.651 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US100.cash | TimeFrame=Daily | Added=700 | Duration=0ms | ProcessedBars=2143
+10/12/2026 23:27:40.651 | Info | RECOVERY HISTORY EXTENDED | Series=US100.cash|Daily | Added=700 | Total=2144
+10/12/2026 23:27:40.651 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US100.cash|Daily | Duration=0ms
+10/12/2026 23:27:40.964 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US100.cash | TimeFrame=Hour4 | Added=1146 | Duration=0ms | ProcessedBars=2460
+10/12/2026 23:27:40.964 | Info | RECOVERY HISTORY EXTENDED | Series=US100.cash|Hour4 | Added=1146 | Total=2461
+10/12/2026 23:27:40.964 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US100.cash|Hour4 | Duration=0ms
+10/12/2026 23:27:41.183 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour4 | Added=1140 | Duration=0ms | ProcessedBars=3140
+10/12/2026 23:27:41.183 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour4 | Added=1140 | Total=3141
+10/12/2026 23:27:41.183 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour4 | Duration=0ms
+10/12/2026 23:27:41.401 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:41.401 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1097 | Duration=0ms | ProcessedBars=3097
+10/12/2026 23:27:41.401 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1097 | Total=3098
+10/12/2026 23:27:41.401 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=US30.cash | Added=1097 | FirstLoadedBar=2026-06-04T10:00:00.0000000Z
+10/12/2026 23:27:41.417 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:41.417 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=13ms
+10/12/2026 23:27:41.698 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:41.698 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1105 | Duration=1ms | ProcessedBars=4202
+10/12/2026 23:27:41.698 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1105 | Total=4203
+10/12/2026 23:27:41.698 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=US30.cash | Added=1105 | FirstLoadedBar=2026-03-29T22:00:00.0000000Z
+10/12/2026 23:27:41.714 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:41.714 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=22ms
+10/12/2026 23:27:41.979 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:41.979 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1101 | Duration=0ms | ProcessedBars=5303
+10/12/2026 23:27:41.979 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1101 | Total=5304
+10/12/2026 23:27:41.979 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=US30.cash | Added=1101 | FirstLoadedBar=2026-01-20T21:00:00.0000000Z
+10/12/2026 23:27:42.011 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:42.011 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=24ms
+10/12/2026 23:27:42.261 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:42.261 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1036 | Duration=0ms | ProcessedBars=6339
+10/12/2026 23:27:42.261 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1036 | Total=6340
+10/12/2026 23:27:42.261 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=US30.cash | Added=1036 | FirstLoadedBar=2025-11-13T20:00:00.0000000Z
+10/12/2026 23:27:42.292 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:42.292 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=25ms
+10/12/2026 23:27:42.558 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:42.558 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1125 | Duration=0ms | ProcessedBars=7464
+10/12/2026 23:27:42.558 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1125 | Total=7465
+10/12/2026 23:27:42.558 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=US30.cash | Added=1125 | FirstLoadedBar=2025-09-07T22:00:00.0000000Z
+10/12/2026 23:27:42.589 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:42.589 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=33ms
+10/12/2026 23:27:42.823 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:42.823 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1093 | Duration=0ms | ProcessedBars=8557
+10/12/2026 23:27:42.823 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1093 | Total=8558
+10/12/2026 23:27:42.823 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=US30.cash | Added=1093 | FirstLoadedBar=2025-07-01T22:00:00.0000000Z
+10/12/2026 23:27:42.870 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:42.870 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=38ms
+10/12/2026 23:27:43.104 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:43.104 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1128 | Duration=0ms | ProcessedBars=2386
+10/12/2026 23:27:43.104 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1128 | Total=2387
+10/12/2026 23:27:43.104 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=XAUUSD | Added=1128 | FirstLoadedBar=2026-07-19T22:00:00.0000000Z
+10/12/2026 23:27:43.120 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:43.120 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=6ms
+10/12/2026 23:27:43.354 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:43.354 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1094 | Duration=0ms | ProcessedBars=3480
+10/12/2026 23:27:43.354 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1094 | Total=3481
+10/12/2026 23:27:43.354 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=XAUUSD | Added=1094 | FirstLoadedBar=2026-05-12T22:00:00.0000000Z
+10/12/2026 23:27:43.354 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:43.354 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=9ms
+10/12/2026 23:27:43.636 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:43.636 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1082 | Duration=0ms | ProcessedBars=4562
+10/12/2026 23:27:43.636 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1082 | Total=4563
+10/12/2026 23:27:43.636 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=XAUUSD | Added=1082 | FirstLoadedBar=2026-03-05T21:00:00.0000000Z
+10/12/2026 23:27:43.651 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:43.651 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=14ms
+10/12/2026 23:27:43.901 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:43.901 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1099 | Duration=0ms | ProcessedBars=5661
+10/12/2026 23:27:43.901 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1099 | Total=5662
+10/12/2026 23:27:43.901 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=XAUUSD | Added=1099 | FirstLoadedBar=2025-12-28T23:00:00.0000000Z
+10/12/2026 23:27:43.917 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:43.917 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=17ms
+10/12/2026 23:27:44.136 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:44.136 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1074 | Duration=0ms | ProcessedBars=6735
+10/12/2026 23:27:44.136 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1074 | Total=6736
+10/12/2026 23:27:44.136 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=XAUUSD | Added=1074 | FirstLoadedBar=2025-10-21T22:00:00.0000000Z
+10/12/2026 23:27:44.151 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:44.151 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=20ms
+10/12/2026 23:27:44.386 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:44.386 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1102 | Duration=0ms | ProcessedBars=7837
+10/12/2026 23:27:44.386 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1102 | Total=7838
+10/12/2026 23:27:44.386 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=XAUUSD | Added=1102 | FirstLoadedBar=2025-08-14T22:00:00.0000000Z
+10/12/2026 23:27:44.401 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:44.401 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=23ms
+10/12/2026 23:27:44.620 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAGUSD | TimeFrame=Hour4 | Added=1146 | Duration=0ms | ProcessedBars=3146
+10/12/2026 23:27:44.620 | Info | RECOVERY HISTORY EXTENDED | Series=XAGUSD|Hour4 | Added=1146 | Total=3147
+10/12/2026 23:27:44.620 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAGUSD|Hour4 | Duration=0ms
+10/12/2026 23:27:44.823 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAGUSD | TimeFrame=Hour4 | Added=1159 | Duration=0ms | ProcessedBars=4305
+10/12/2026 23:27:44.823 | Info | RECOVERY HISTORY EXTENDED | Series=XAGUSD|Hour4 | Added=1159 | Total=4306
+10/12/2026 23:27:44.823 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAGUSD|Hour4 | Duration=0ms
+10/12/2026 23:27:45.026 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:45.026 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAGUSD | TimeFrame=Hour | Added=1098 | Duration=0ms | ProcessedBars=3098
+10/12/2026 23:27:45.026 | Info | RECOVERY HISTORY EXTENDED | Series=XAGUSD|Hour | Added=1098 | Total=3099
+10/12/2026 23:27:45.026 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=XAGUSD | Added=1098 | FirstLoadedBar=2026-06-04T15:00:00.0000000Z
+10/12/2026 23:27:45.042 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:45.042 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAGUSD|Hour | Duration=13ms
+10/12/2026 23:27:45.276 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:45.276 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAGUSD | TimeFrame=Hour | Added=1096 | Duration=0ms | ProcessedBars=4194
+10/12/2026 23:27:45.276 | Info | RECOVERY HISTORY EXTENDED | Series=XAGUSD|Hour | Added=1096 | Total=4195
+10/12/2026 23:27:45.276 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=XAGUSD | Added=1096 | FirstLoadedBar=2026-03-29T22:00:00.0000000Z
+10/12/2026 23:27:45.292 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:45.292 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAGUSD|Hour | Duration=14ms
+10/12/2026 23:27:45.511 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Daily | Added=1132 | Duration=0ms | ProcessedBars=2581
+10/12/2026 23:27:45.511 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Daily | Added=1132 | Total=2582
+10/12/2026 23:27:45.511 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Daily | Duration=0ms
+10/12/2026 23:27:45.776 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:45.776 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Hour | Added=1097 | Duration=0ms | ProcessedBars=2971
+10/12/2026 23:27:45.776 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Hour | Added=1097 | Total=2972
+10/12/2026 23:27:45.776 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USOIL.cash | Added=1097 | FirstLoadedBar=2026-06-12T03:00:00.0000000Z
+10/12/2026 23:27:45.792 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:45.792 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Hour | Duration=14ms
+10/12/2026 23:27:46.011 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:46.011 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Hour | Added=1130 | Duration=0ms | ProcessedBars=4101
+10/12/2026 23:27:46.011 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Hour | Added=1130 | Total=4102
+10/12/2026 23:27:46.011 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USOIL.cash | Added=1130 | FirstLoadedBar=2026-04-05T22:00:00.0000000Z
+10/12/2026 23:27:46.026 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:46.026 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Hour | Duration=19ms
+10/12/2026 23:27:46.266 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:46.266 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Hour | Added=1080 | Duration=0ms | ProcessedBars=5181
+10/12/2026 23:27:46.266 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Hour | Added=1080 | Total=5182
+10/12/2026 23:27:46.266 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USOIL.cash | Added=1080 | FirstLoadedBar=2026-01-27T21:00:00.0000000Z
+10/12/2026 23:27:46.282 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:46.282 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Hour | Duration=25ms
+10/12/2026 23:27:46.532 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:46.532 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Hour | Added=1042 | Duration=0ms | ProcessedBars=6223
+10/12/2026 23:27:46.532 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Hour | Added=1042 | Total=6224
+10/12/2026 23:27:46.532 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=USOIL.cash | Added=1042 | FirstLoadedBar=2025-11-20T20:00:00.0000000Z
+10/12/2026 23:27:46.563 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:46.563 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Hour | Duration=27ms
+10/12/2026 23:27:46.813 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:46.813 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDUSD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:46.813 | Info | RECOVERY HISTORY EXTENDED | Series=AUDUSD|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:46.813 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=AUDUSD | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:46.829 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:46.829 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDUSD|Hour | Duration=13ms
+10/12/2026 23:27:47.032 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:47.032 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDUSD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:47.032 | Info | RECOVERY HISTORY EXTENDED | Series=NZDUSD|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:47.032 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=NZDUSD | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:47.048 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:47.048 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDUSD|Hour | Duration=16ms
+10/12/2026 23:27:47.329 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:47.329 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 23:27:47.329 | Info | RECOVERY HISTORY EXTENDED | Series=EURJPY|Hour | Added=1153 | Total=3155
+10/12/2026 23:27:47.329 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=EURJPY | Added=1153 | FirstLoadedBar=2026-06-10T12:00:00.0000000Z
+10/12/2026 23:27:47.344 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:47.344 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURJPY|Hour | Duration=17ms
+10/12/2026 23:27:47.594 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:47.594 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US500.cash | TimeFrame=Hour | Added=1097 | Duration=0ms | ProcessedBars=3097
+10/12/2026 23:27:47.594 | Info | RECOVERY HISTORY EXTENDED | Series=US500.cash|Hour | Added=1097 | Total=3098
+10/12/2026 23:27:47.594 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=US500.cash | Added=1097 | FirstLoadedBar=2026-06-04T10:00:00.0000000Z
+10/12/2026 23:27:47.610 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:47.610 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US500.cash|Hour | Duration=13ms
+10/12/2026 23:27:47.813 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:47.813 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GER40.cash | TimeFrame=Hour | Added=1095 | Duration=0ms | ProcessedBars=3095
+10/12/2026 23:27:47.813 | Info | RECOVERY HISTORY EXTENDED | Series=GER40.cash|Hour | Added=1095 | Total=3096
+10/12/2026 23:27:47.813 | Info | HOURLY LIFECYCLE REVALIDATION AFTER HISTORY LOAD | Symbol=GER40.cash | Added=1095 | FirstLoadedBar=2026-06-04T02:00:00.0000000Z
+10/12/2026 23:27:47.829 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21500
+10/12/2026 23:27:47.829 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GER40.cash|Hour | Duration=10ms
+10/12/2026 23:27:48.126 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=110 | Backup=True
+10/12/2026 23:27:48.126 | Info | TRADE ENTRY SIGNALS SAVED | Count=110 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 23:27:48.141 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=5
+10/12/2026 23:27:48.141 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2035 | CurrentSignals=110
+10/12/2026 23:27:48.407 | Info | POSSIBLE CANDIDATE REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfRecords=2035 | CurrentSignals=65
+10/12/2026 23:27:48.407 | Info | RECOVERY SIGNAL REBUILD COMPLETE | Reason=Historical loading sequence completed
+10/12/2026 23:28:02.079 | Info | DASHBOARD PERFORMANCE | Total=4ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=2ms
+10/12/2026 23:28:02.079 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 23:29:02.063 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+10/12/2026 23:29:03.063 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 23:30:02.075 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+10/12/2026 23:30:03.075 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 23:31:02.075 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+10/12/2026 23:31:03.075 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 23:31:12.935 | Info | SHUTDOWN DIAGNOSTIC | Phase=OnStop ENTER | Time=2026-12-10T23:31:13.2682950Z
+10/12/2026 23:31:12.935 | Info | SHUTDOWN DIAGNOSTIC | Phase=WINDOW CLEANUP START | Elapsed=00:00:00.0000321
+10/12/2026 23:31:12.935 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG REGISTRY SAVE START | Elapsed=00:00:00.0005118
+10/12/2026 23:31:13.575 | Info | STORAGE SAVE SUCCESS | File=FVG Registry | Records=21500 | Backup=True
+10/12/2026 23:31:13.575 | Info | FVG REGISTRY SAVED | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Records=21500 | FileExists=True | Bytes=7822552
+10/12/2026 23:31:13.575 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG REGISTRY SAVE END | Elapsed=00:00:00.6371910
+10/12/2026 23:31:13.575 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG CHECKPOINT SAVE START | Series=180 | Elapsed=00:00:00.6371965
+10/12/2026 23:31:13.575 | Info | STORAGE SAVE SUCCESS | File=FVG Checkpoints | Records=180 | Backup=True
+10/12/2026 23:31:13.575 | Info | FVG CHECKPOINTS SAVED | Series=180 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_checkpoints.txt
+10/12/2026 23:31:13.575 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG CHECKPOINT SAVE END | Elapsed=00:00:00.6428437
+10/12/2026 23:31:13.575 | Info | SHUTDOWN DIAGNOSTIC | Phase=TRADE ENTRY SAVE START | Elapsed=00:00:00.6428478
+10/12/2026 23:31:13.591 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=110 | Backup=True
+10/12/2026 23:31:13.591 | Info | TRADE ENTRY SIGNALS SAVED | Count=110 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 23:31:13.606 | Info | STORAGE SAVE SUCCESS | File=A+ Trade Entry Signals | Records=5 | Backup=True
+10/12/2026 23:31:13.606 | Info | STORAGE SAVE SUCCESS | File=Possible Candidate Signals | Records=65 | Backup=True
+10/12/2026 23:31:13.606 | Info | SHUTDOWN DIAGNOSTIC | Phase=TRADE ENTRY SAVE END | Elapsed=00:00:00.6687009
+10/12/2026 23:31:13.606 | Info | SHUTDOWN DIAGNOSTIC | Phase=WINDOW CLEANUP END | Elapsed=00:00:00.6687857
+10/12/2026 23:31:13.606 | Info | Custom FVG Detector Engine stopped. FVG alerts generated this session: 0
+10/12/2026 23:31:13.606 | Info | SHUTDOWN DIAGNOSTIC | Phase=OnStop EXIT | Elapsed=00:00:00.6688044
+10/12/2026 23:38:12.872 | Info | CBot instance [Custom FVGs Detector Engine, AVAUSD, Month1] stopped by user.
