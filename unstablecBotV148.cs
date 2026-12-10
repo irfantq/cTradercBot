@@ -634,6 +634,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private readonly HashSet<string> _queuedPriceAlertFvgKeys =
         new HashSet<string>();
+        
+    private bool _fvgRegistrySavePending;
 
     private const int PriceAlertsPerTimerCycle = 5;
 
@@ -7612,7 +7614,9 @@ public partial class CustomFVGsDetectorEngine : Robot
         return false;
     }
 
-    private void EnsureFvgPriceAlert(FvgFormation fvg)
+    private void EnsureFvgPriceAlert(
+        FvgFormation fvg,
+        bool deferRegistrySave = false)
     {
         if (fvg == null)
             return;
@@ -7780,7 +7784,6 @@ public partial class CustomFVGsDetectorEngine : Robot
             // The alert no longer exists, or its ID is shared
             // with another FVG. Give this FVG its own alert.
             SetFvgPriceAlertId(record, null);
-            SaveFvgRegistry();
         }
 
         // NEW: look for an existing cTrader alert
@@ -7817,7 +7820,11 @@ public partial class CustomFVGsDetectorEngine : Robot
             // If Update fails, the next queue pass can retry this
             // same alert instead of creating another one.
             SetFvgPriceAlertId(record, matchingAlert.Id);
-            SaveFvgRegistry();
+
+            if (deferRegistrySave)
+                _fvgRegistrySavePending = true;
+            else
+                SaveFvgRegistry();
 
             if (!string.Equals(
                     matchingAlert.Message,
@@ -7878,7 +7885,6 @@ public partial class CustomFVGsDetectorEngine : Robot
             // If the message update fails, the alert remains
             // linked to this FVG and can be repaired on retry.
             SetFvgPriceAlertId(record, priceAlert.Id);
-            SaveFvgRegistry();
 
             priceAlert.Update(
                 symbol,
@@ -7887,6 +7893,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                 condition,
                 true,
                 message);
+
+            if (deferRegistrySave)
+                _fvgRegistrySavePending = true;
+            else
+                SaveFvgRegistry();
 
             Print(
                 $"FVG PRICE ALERT CREATED | " +
@@ -7902,6 +7913,14 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
         catch (Exception ex)
         {
+            // If alert creation succeeded but its message update failed,
+            // persist the ID immediately so the alert remains recoverable.
+            if (record.PriceAlertId.HasValue)
+            {
+                SaveFvgRegistry();
+                _fvgRegistrySavePending = false;
+            }
+
             Print(
                 $"FVG PRICE ALERT ERROR | " +
                 $"Symbol={symbol.Name} | " +
@@ -7990,9 +8009,18 @@ public partial class CustomFVGsDetectorEngine : Robot
                 continue;
             }
 
-            EnsureFvgPriceAlert(record.Formation);
+            EnsureFvgPriceAlert(
+                record.Formation,
+                deferRegistrySave: true);
 
             processed++;
+        }
+
+        // Persist all successful alert ownership changes together.
+        if (_fvgRegistrySavePending)
+        {
+            _fvgRegistrySavePending = false;
+            SaveFvgRegistry();
         }
     }
 
