@@ -4213,7 +4213,75 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
     }
 
-    private void SaveFvgRegistry()
+    private bool IsFvgRegistrySnapshotSafeToSave(
+        List<string> newLines,
+        bool allowRecordRemoval,
+        out int missingRecords)
+    {
+        missingRecords = 0;
+
+        if (allowRecordRemoval)
+            return true;
+
+        string existingPath =
+            System.IO.File.Exists(FvgRegistryFilePath)
+                ? FvgRegistryFilePath
+                : GetStorageBackupPath(FvgRegistryFilePath);
+
+        if (!System.IO.File.Exists(existingPath))
+            return true;
+
+        HashSet<string> newKeys = new HashSet<string>();
+
+        foreach (string line in newLines)
+        {
+            if (string.IsNullOrWhiteSpace(line))
+                continue;
+
+            string[] parts = line.Split('|');
+
+            if (parts.Length < 6)
+                return false;
+
+            DateTime thirdCandleTime =
+                ParseRegistryUtcTime(parts[5]);
+
+            string key =
+                $"{parts[0]}|{parts[1]}|" +
+                $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
+
+            newKeys.Add(key);
+        }
+
+        string[] existingLines =
+            System.IO.File.ReadAllLines(existingPath);
+
+        foreach (string line in existingLines)
+        {
+            if (string.IsNullOrWhiteSpace(line))
+                continue;
+
+            string[] parts = line.Split('|');
+
+            if (parts.Length < 6)
+                return false;
+
+            DateTime thirdCandleTime =
+                ParseRegistryUtcTime(parts[5]);
+
+            string key =
+                $"{parts[0]}|{parts[1]}|" +
+                $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
+
+            if (!newKeys.Contains(key))
+                missingRecords++;
+        }
+
+        return missingRecords == 0;
+    }
+
+    private void SaveFvgRegistry(
+        bool allowRecordRemoval = false)
     {
         try
         {
@@ -4300,6 +4368,20 @@ public partial class CustomFVGsDetectorEngine : Robot
                         record.RecoveryTradeEntryTpTargetSweptTime?.ToString("O") ?? string.Empty);
 
                 lines.Add(line);
+            }
+
+            if (!IsFvgRegistrySnapshotSafeToSave(
+                    lines,
+                    allowRecordRemoval,
+                    out int missingRecords))
+            {
+                Print(
+                    $"FVG REGISTRY SAVE BLOCKED | " +
+                    $"Reason=ExistingRecordsMissingFromSnapshot | " +
+                    $"MissingRecords={missingRecords} | " +
+                    $"CurrentRecords={lines.Count}");
+
+                return;
             }
 
             SaveStorageLinesAtomically(
@@ -5876,7 +5958,7 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         if (invalidKeys.Count > 0)
         {
-            SaveFvgRegistry();
+            SaveFvgRegistry(allowRecordRemoval: true);
             SaveTradeEntrySignals();
 
             Print(
