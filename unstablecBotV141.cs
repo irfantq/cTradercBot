@@ -4212,7 +4212,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             HandleStorageWriteFailure("fvg_registry.txt", ex);
         }
     }
-
+        
     private bool IsFvgRegistrySnapshotSafeToSave(
         List<string> newLines,
         HashSet<string> allowedRemovedKeys,
@@ -4245,51 +4245,34 @@ public partial class CustomFVGsDetectorEngine : Robot
             newKeys.Add(key);
         }
 
-        HashSet<string> existingKeys = new HashSet<string>();
+        // Select exactly one authoritative snapshot:
+        // valid main file, or backup recovery if main is invalid.
+        string[] existingLines =
+            ReadStorageLinesWithBackup(
+                FvgRegistryFilePath,
+                IsValidFvgRegistryLines,
+                "FVG Registry");
 
-        string backupPath =
-            GetStorageBackupPath(FvgRegistryFilePath);
-
-        string[] existingPaths =
+        foreach (string line in existingLines)
         {
-            FvgRegistryFilePath,
-            backupPath
-        };
-
-        foreach (string path in existingPaths)
-        {
-            if (!System.IO.File.Exists(path))
+            if (string.IsNullOrWhiteSpace(line))
                 continue;
 
-            string[] existingLines =
-                System.IO.File.ReadAllLines(path);
+            string[] parts = line.Split('|');
 
-            foreach (string line in existingLines)
+            if (parts.Length < 6)
             {
-                if (string.IsNullOrWhiteSpace(line))
-                    continue;
-
-                string[] parts = line.Split('|');
-
-                if (parts.Length < 6)
-                {
-                    missingRecords = -1;
-                    return false;
-                }
-
-                DateTime thirdCandleTime =
-                    ParseRegistryUtcTime(parts[5]);
-
-                string key =
-                    $"{parts[0]}|{parts[1]}|" +
-                    $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
-
-                existingKeys.Add(key);
+                missingRecords = -1;
+                return false;
             }
-        }
 
-        foreach (string key in existingKeys)
-        {
+            DateTime thirdCandleTime =
+                ParseRegistryUtcTime(parts[5]);
+
+            string key =
+                $"{parts[0]}|{parts[1]}|" +
+                $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
+
             if (!newKeys.Contains(key) &&
                 (allowedRemovedKeys == null ||
                  !allowedRemovedKeys.Contains(key)))
