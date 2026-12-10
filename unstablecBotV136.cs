@@ -7042,6 +7042,22 @@ public partial class CustomFVGsDetectorEngine : Robot
                 continue;
             }
 
+            // Never change lifecycle state unless loaded history
+            // reaches back to the FVG formation candle.
+            if (bars.OpenTimes[0] >
+                fvg.ThirdCandleOpenTime)
+            {
+                Print(
+                    $"FVG HISTORY REVALIDATION SKIPPED | " +
+                    $"Reason=IncompleteHistory | " +
+                    $"Symbol={fvg.SymbolName} | " +
+                    $"Timeframe={fvg.TimeFrame.Name} | " +
+                    $"FVG={fvg.Key} | " +
+                    $"FirstLoadedBar={bars.OpenTimes[0]:O}");
+
+                continue;
+            }
+
             int lastClosedIndex =
                 bars.Count - 2;
 
