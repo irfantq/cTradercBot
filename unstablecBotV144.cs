@@ -3041,7 +3041,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
 
             string recordKey =
-                $"{p[0]}|{p[1]}|" +
+                $"{p[0]}|{TimeFrame.Parse(p[1]).Name}|" +
                 $"{thirdCandleTime.UtcDateTime:O}|{p[2]}";
 
             if (!recordKeys.Add(recordKey))
@@ -4793,7 +4793,19 @@ public partial class CustomFVGsDetectorEngine : Robot
                             RecoveryTradeEntryTpTargetSweptTime = recoveryTradeEntryTpTargetSweptTime
                         };
 
-                    _fvgRegistry[record.Key] = record;
+                    if (_fvgRegistry.ContainsKey(record.Key))
+                    {
+                        skipped++;
+
+                        Print(
+                            $"FVG REGISTRY RECORD SKIPPED | " +
+                            $"Reason=DuplicateNormalizedFvgKey | " +
+                            $"Key={record.Key}");
+
+                        continue;
+                    }
+
+                    _fvgRegistry.Add(record.Key, record);
 
                     loaded++;
                 }
