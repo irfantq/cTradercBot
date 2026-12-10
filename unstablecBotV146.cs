@@ -4511,7 +4511,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                         $"FVG REGISTRY RECORD SKIPPED | " +
                         $"Reason=InvalidFieldCount | " +
                         $"Fields={parts.Length} | " +
-                        $"Expected=20, 22, 23, 24 25, 26, or 27");
+                        $"Expected=20 or 22 through 33");
 
                     continue;
                 }
