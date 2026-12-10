@@ -2801,6 +2801,25 @@ public partial class CustomFVGsDetectorEngine : Robot
                     "Reason=Registry is empty during shutdown.");
             }
 
+
+            if (!_storageWriteFailed &&
+                _lastProcessedBarTimes.Count > 0)
+            {
+                Print(
+                    $"SHUTDOWN DIAGNOSTIC | " +
+                    $"Phase=FVG CHECKPOINT SAVE START | " +
+                    $"Series={_lastProcessedBarTimes.Count} | " +
+                    $"Elapsed={shutdownWatch.Elapsed}");
+
+                SaveFvgCheckpoints();
+
+                Print(
+                    $"SHUTDOWN DIAGNOSTIC | " +
+                    $"Phase=FVG CHECKPOINT SAVE END | " +
+                    $"Elapsed={shutdownWatch.Elapsed}");
+            }
+
+
             Print(
                 $"SHUTDOWN DIAGNOSTIC | " +
                 $"Phase=TRADE ENTRY SAVE START | " +
@@ -5532,6 +5551,96 @@ public partial class CustomFVGsDetectorEngine : Robot
     }
 
 
+    private void ProcessRecoveryForChangedHistory(Bars changedBars)
+    {
+        if (changedBars == null || changedBars.Count < 2)
+            return;
+
+        string symbolName = changedBars.SymbolName;
+
+        TimeFrame[] affectedLtfTimeFrames;
+
+        if (changedBars.TimeFrame == TimeFrame.Monthly)
+            affectedLtfTimeFrames = new[] { TimeFrame.Daily };
+        else if (changedBars.TimeFrame == TimeFrame.Weekly)
+            affectedLtfTimeFrames = new[] { TimeFrame.Hour4 };
+        else if (changedBars.TimeFrame == TimeFrame.Daily)
+            affectedLtfTimeFrames = new[]
+            {
+                TimeFrame.Daily,
+                TimeFrame.Hour
+            };
+        else if (changedBars.TimeFrame == TimeFrame.Hour4)
+            affectedLtfTimeFrames = new[] { TimeFrame.Hour4 };
+        else if (changedBars.TimeFrame == TimeFrame.Hour)
+            affectedLtfTimeFrames = new[] { TimeFrame.Hour };
+        else
+            return;
+
+        foreach (TimeFrame ltfTimeFrame in affectedLtfTimeFrames)
+        {
+            string seriesKey =
+                GetSeriesKey(symbolName, ltfTimeFrame);
+
+            if (!_barsBySeries.TryGetValue(
+                    seriesKey,
+                    out Bars ltfBars) ||
+                ltfBars == null ||
+                ltfBars.Count < 2)
+            {
+                continue;
+            }
+
+            ProcessRecoveryForLtfBars(
+                ltfBars,
+                ltfBars.Count - 2,
+                true);
+        }
+
+        if (_recoveryRegistrySavePending)
+        {
+            SaveFvgRegistry();
+
+            if (_storageWriteFailed)
+                return;
+
+            _recoveryRegistrySavePending = false;
+        }
+
+        if (_recoveryBatchSignalRebuildPending)
+        {
+            _recoveryBatchSignalRebuildPending = false;
+            _recoverySignalRebuildPending = true;
+        }
+    }
+
+    private void FlushRecoverySignalRebuildIfReady()
+    {
+        if (_isStopping ||
+            !_startupCompleted ||
+            _storageWriteFailed ||
+            _recoveryHistoryLoadsInProgress.Count > 0)
+        {
+            return;
+        }
+
+        if (!_recoverySignalRebuildPending &&
+            !_recoveryBatchSignalRebuildPending)
+        {
+            return;
+        }
+
+        _recoverySignalRebuildPending = false;
+        _recoveryBatchSignalRebuildPending = false;
+
+        RebuildTradeEntrySignalsAfterLifecycleRevalidation();
+        RebuildPossibleCandidateSignalsFromRegistry();
+
+        Print(
+            "RECOVERY SIGNAL REBUILD COMPLETE | " +
+            "Reason=Historical loading sequence completed");
+    }
+
     private void StartHourlyLifecycleHistoryLoading()
     {
         if (_isStopping ||
@@ -5718,6 +5827,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             StartRecoveryHistoryLoading();
             StartHourlyLifecycleHistoryLoading();
 
+            FlushRecoverySignalRebuildIfReady();
+
             return;
         }
 
@@ -5732,7 +5843,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         System.Diagnostics.Stopwatch recoveryStopwatch =
         System.Diagnostics.Stopwatch.StartNew();
 
-        ProcessRecoveryForAllLoadedLtfBars();
+        ProcessRecoveryForChangedHistory(args.Bars);
 
         recoveryStopwatch.Stop();
 
@@ -5743,6 +5854,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         StartRecoveryHistoryLoading();
         StartHourlyLifecycleHistoryLoading();
+
+        FlushRecoverySignalRebuildIfReady();
     }
 
     /* private bool IsSessionOpeningGapOnly(
@@ -6563,11 +6676,6 @@ public partial class CustomFVGsDetectorEngine : Robot
         {
             RevalidateFvgRegistryFromHistory(
                 TimeFrame.Hour);
-        }
-
-        if (_startupCompleted && !_storageWriteFailed)
-        {
-            RebuildTradeEntrySignalsAfterLifecycleRevalidation();
         }
 
         Print(
