@@ -8285,12 +8285,17 @@ public partial class CustomFVGsDetectorEngine : Robot
                 _fvgRegistrySavePending = false;
             }
 
+            
             Print(
                 $"FVG PRICE ALERT ERROR | " +
                 $"Symbol={symbol.Name} | " +
                 $"Timeframe={GetTimeframeLabel(fvg.TimeFrame)} | " +
-                $"Price={alertPrice} | " +
+                $"Direction={directionText} | " +
+                $"ExpectedPrice={alertPrice} | " +
+                $"FVG={fvg.Key} | " +
+                $"PriceAlertId={record.PriceAlertId?.ToString() ?? "NONE"} | " +
                 $"Error={ex.Message}");
+
         }
     }
 
@@ -8339,8 +8344,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
         }
     }
-
-
+   
     private void LogFvgPriceAlertAudit()
     {
         int eligible = 0;
@@ -8349,7 +8353,7 @@ public partial class CustomFVGsDetectorEngine : Robot
         int missingAlerts = 0;
         int invalidOwnedAlerts = 0;
         int unconfirmed = 0;
-        int queued = 0;
+        int queuedForProcessing = 0;
 
         foreach (FvgRecord record in _fvgRegistry.Values)
         {
@@ -8407,17 +8411,26 @@ public partial class CustomFVGsDetectorEngine : Robot
                     record.PriceAlertId.Value);
             }
 
-            bool valid =
-                alert != null &&
-                !IsPriceAlertIdOwnedByAnotherFvg(
+            bool alertFound = alert != null;
+
+            bool ownedByAnotherFvg =
+                record.PriceAlertId.HasValue &&
+                IsPriceAlertIdOwnedByAnotherFvg(
                     record.PriceAlertId.Value,
-                    record.Key) &&
+                    record.Key);
+
+            bool configurationCorrect =
                 IsFvgPriceAlertConfigurationCorrect(
                     alert,
                     symbol,
                     expectedPrice,
                     PriceAlertQuoteType.Ask,
                     expectedCondition);
+
+            bool valid =
+                alertFound &&
+                !ownedByAnotherFvg &&
+                configurationCorrect;
 
             if (valid)
             {
@@ -8429,10 +8442,28 @@ public partial class CustomFVGsDetectorEngine : Robot
 
                 if (record.PriceAlertId.HasValue)
                     invalidOwnedAlerts++;
+
+                bool isQueued =
+                    _queuedPriceAlertFvgKeys.Contains(record.Key);
+
+                Print(
+                    $"FVG PRICE ALERT AUDIT MISSING | " +
+                    $"Symbol={fvg.SymbolName} | " +
+                    $"Timeframe={GetTimeframeLabel(fvg.TimeFrame)} | " +
+                    $"Direction={fvg.Direction} | " +
+                    $"ExpectedPrice={expectedPrice} | " +
+                    $"ExpectedCondition={expectedCondition} | " +
+                    $"FVG={record.Key} | " +
+                    $"PriceAlertId={record.PriceAlertId?.ToString() ?? "NONE"} | " +
+                    $"AlertFound={alertFound} | " +
+                    $"OwnedByAnotherFvg={ownedByAnotherFvg} | " +
+                    $"ConfigurationCorrect={configurationCorrect} | " +
+                    $"Queued={isQueued} | " +
+                    $"Retry=NEXT_RECONCILIATION");
             }
 
             if (_queuedPriceAlertFvgKeys.Contains(record.Key))
-                queued++;
+                queuedForProcessing++;
         }
 
         Print(
@@ -8442,7 +8473,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"ValidAlerts={validAlerts} | " +
             $"MissingAlerts={missingAlerts} | " +
             $"InvalidOwnedAlerts={invalidOwnedAlerts} | " +
-            $"Queued={queued} | " +
+            $"QueuedForProcessing={queuedForProcessing} | " +
             $"Unconfirmed={unconfirmed}");
     }
 
