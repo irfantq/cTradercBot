@@ -2978,6 +2978,8 @@ public partial class CustomFVGsDetectorEngine : Robot
     // Validate the complete FVG registry before accepting a file.
     private bool IsValidFvgRegistryLines(string[] lines)
     {
+        HashSet<string> recordKeys = new HashSet<string>();
+
         foreach (string line in lines)
         {
             if (string.IsNullOrWhiteSpace(line))
@@ -3025,6 +3027,25 @@ public partial class CustomFVGsDetectorEngine : Robot
                 if (!IsStorageDateValid(p[i]))
                     return false;
             }
+
+            DateTimeOffset thirdCandleTime;
+
+            if (!DateTimeOffset.TryParse(
+                    p[5],
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.AssumeUniversal |
+                    System.Globalization.DateTimeStyles.AdjustToUniversal,
+                    out thirdCandleTime))
+            {
+                return false;
+            }
+
+            string recordKey =
+                $"{p[0]}|{p[1]}|" +
+                $"{thirdCandleTime.UtcDateTime:O}|{p[2]}";
+
+            if (!recordKeys.Add(recordKey))
+                return false;
 
             if (!IsStorageDoubleValid(p[9]) ||
                 !IsStorageDoubleValid(p[10]) ||
@@ -4780,6 +4801,20 @@ public partial class CustomFVGsDetectorEngine : Robot
                 {
                     skipped++;
                 }
+            }
+
+            if (skipped > 0)
+            {
+                _fvgRegistry.Clear();
+                _storageRecoveryFailed = true;
+
+                Print(
+                    $"FVG REGISTRY LOAD ABORTED | " +
+                    $"Loaded={loaded} | " +
+                    $"Skipped={skipped} | " +
+                    "Reason=OneOrMoreRecordsCouldNotBeLoaded");
+
+                return;
             }
 
             Print(
