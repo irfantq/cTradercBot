@@ -4265,7 +4265,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                 ParseRegistryUtcTime(parts[5]);
 
             string key =
-                $"{parts[0]}|{parts[1]}|" +
+                $"{parts[0]}|{TimeFrame.Parse(parts[1]).Name}|" +
                 $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
 
             newKeys.Add(key);
@@ -4296,7 +4296,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                 ParseRegistryUtcTime(parts[5]);
 
             string key =
-                $"{parts[0]}|{parts[1]}|" +
+                $"{parts[0]}|{TimeFrame.Parse(parts[1]).Name}|" +
                 $"{thirdCandleTime.ToUniversalTime():O}|{parts[2]}";
 
             if (!newKeys.Contains(key) &&
