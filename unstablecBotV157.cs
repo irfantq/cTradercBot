@@ -2672,6 +2672,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         {
             RevalidateFvgRegistryFromHistory();
 
+            StartHourlyLifecycleHistoryLoading();
+
             // Reconstruct any LTF sweeps that occurred
             // while the cBot was stopped.
             RebuildHtfErlTargetSweepsFromLtfHistory();
@@ -5528,6 +5530,49 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
         }
     }
+
+
+    private void StartHourlyLifecycleHistoryLoading()
+    {
+        if (_isStopping ||
+            _recoveryHistoryLoadsInProgress.Count > 0)
+        {
+            return;
+        }
+
+        foreach (FvgRecord record in _fvgRegistry.Values)
+        {
+            if (record?.Formation == null)
+                continue;
+
+            FvgFormation fvg = record.Formation;
+
+            // Focus 2: repair incomplete Hourly FVG lifecycle history.
+            if (fvg.TimeFrame != TimeFrame.Hour)
+                continue;
+
+            string seriesKey =
+                GetSeriesKey(
+                    fvg.SymbolName,
+                    fvg.TimeFrame);
+
+            if (!_barsBySeries.TryGetValue(
+                    seriesKey,
+                    out Bars bars) ||
+                bars == null ||
+                bars.Count < 2)
+            {
+                continue;
+            }
+
+            if (bars.OpenTimes[0].ToUniversalTime() >
+                fvg.ThirdCandleOpenTime.ToUniversalTime())
+            {
+                RequestRecoveryHistoryLoad(bars);
+                return;
+            }
+        }
+    }
         
     private void StartRecoveryHistoryLoading()
     {
@@ -5671,6 +5716,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                 $"Earliest={args.Bars.OpenTimes[0]:O}");
 
             StartRecoveryHistoryLoading();
+            StartHourlyLifecycleHistoryLoading();
 
             return;
         }
@@ -5696,6 +5742,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Duration={recoveryStopwatch.ElapsedMilliseconds}ms");
 
         StartRecoveryHistoryLoading();
+        StartHourlyLifecycleHistoryLoading();
     }
 
     /* private bool IsSessionOpeningGapOnly(
@@ -6511,6 +6558,13 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         _marketStructureBySeries[key] = engine;
 
+        if (args.Bars.TimeFrame == TimeFrame.Hour &&
+            !_storageWriteFailed)
+        {
+            RevalidateFvgRegistryFromHistory(
+                TimeFrame.Hour);
+        }
+
         if (_startupCompleted && !_storageWriteFailed)
         {
             RebuildTradeEntrySignalsAfterLifecycleRevalidation();
@@ -7315,7 +7369,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
     }
 
-    private void RevalidateFvgRegistryFromHistory()
+    private void RevalidateFvgRegistryFromHistory(
+        TimeFrame? onlyTimeFrame = null)
     {
         bool registryChanged = false;
 
@@ -7328,6 +7383,12 @@ public partial class CustomFVGsDetectorEngine : Robot
             }
 
             FvgFormation fvg = record.Formation;
+
+            if (onlyTimeFrame != null &&
+                fvg.TimeFrame != onlyTimeFrame)
+            {
+                continue;
+            }
 
             string seriesKey =
                 GetSeriesKey(
