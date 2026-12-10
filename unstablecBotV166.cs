@@ -5857,7 +5857,9 @@ public partial class CustomFVGsDetectorEngine : Robot
                 $"Added={args.Count} | " +
                 $"FirstLoadedBar={args.Bars.OpenTimes[0]:O}");
 
-            RevalidateFvgRegistryFromHistory(TimeFrame.Hour);
+            RevalidateFvgRegistryFromHistory(
+                TimeFrame.Hour,
+                args.Bars.SymbolName);
 
             // Refresh signals against the updated lifecycle states.
             _recoverySignalRebuildPending = true;
@@ -6693,7 +6695,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             !_storageWriteFailed)
         {
             RevalidateFvgRegistryFromHistory(
-                TimeFrame.Hour);
+                TimeFrame.Hour,
+                args.Bars.SymbolName);
         }
 
 
@@ -7504,7 +7507,8 @@ public partial class CustomFVGsDetectorEngine : Robot
     }
 
     private void RevalidateFvgRegistryFromHistory(
-        TimeFrame? onlyTimeFrame = null)
+        TimeFrame? onlyTimeFrame = null,
+        string onlySymbolName = null)
     {
         bool registryChanged = false;
 
@@ -7520,6 +7524,15 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             if (onlyTimeFrame != null &&
                 fvg.TimeFrame != onlyTimeFrame)
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrEmpty(onlySymbolName) &&
+                !string.Equals(
+                    fvg.SymbolName,
+                    onlySymbolName,
+                    StringComparison.Ordinal))
             {
                 continue;
             }
