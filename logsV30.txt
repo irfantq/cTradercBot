@@ -1,0 +1,1229 @@
+10/12/2026 19:42:47.663 | Info | CBot instance [Custom FVGs Detector Engine, BNBUSD, Month1] started.
+10/12/2026 19:42:49.913 | Info | Custom FVG Detector Engine starting...
+10/12/2026 19:43:39.913 | Info | FVG: Loaded 180 symbol/timeframe series.
+10/12/2026 19:43:39.913 | Info | TIMEZONE AUDIT | AlgoTimeZone=(UTC) Coordinated Universal Time | Server.Time.Kind=Utc | Server.TimeInUtc.Kind=Utc | Bars.OpenTimes.Kind=Utc
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Monthly | ProcessedBars=22 | Bias=Bullish | LastCHoCH=2026-06-30 21:00:00
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Weekly | ProcessedBars=95 | Bias=Bullish | LastCHoCH=2026-03-15 21:00:00
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Daily | ProcessedBars=473 | Bias=Bullish | LastCHoCH=2026-11-11 22:00:00
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Hour4 | ProcessedBars=1369 | Bias=Bullish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Hour | ProcessedBars=1697 | Bias=Bullish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-03-28 22:00:00
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-15 22:00:00
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Daily | ProcessedBars=1611 | Bias=Bullish | LastCHoCH=2026-12-01 22:00:00
+10/12/2026 19:43:39.913 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bullish | LastCHoCH=2026-12-09 06:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-10-30 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-03-29 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Daily | ProcessedBars=1704 | Bias=Bullish | LastCHoCH=2026-11-06 22:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bullish | LastCHoCH=2026-12-09 18:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bullish | LastCHoCH=2026-12-09 11:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-06-30 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-21 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Daily | ProcessedBars=1444 | Bias=Bullish | LastCHoCH=2026-11-11 22:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Hour4 | ProcessedBars=1303 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Hour | ProcessedBars=1706 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Monthly | ProcessedBars=313 | Bias=Bearish | LastCHoCH=2026-10-30 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Weekly | ProcessedBars=777 | Bias=Bearish | LastCHoCH=2026-03-15 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Daily | ProcessedBars=1434 | Bias=Bearish | LastCHoCH=2026-09-14 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Hour4 | ProcessedBars=3551 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Hour | ProcessedBars=3813 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Monthly | ProcessedBars=313 | Bias=Bearish | LastCHoCH=2026-11-30 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Weekly | ProcessedBars=779 | Bias=Bearish | LastCHoCH=2026-09-27 21:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Daily | ProcessedBars=1478 | Bias=Bearish | LastCHoCH=2026-11-12 22:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Hour4 | ProcessedBars=1495 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-01-31 22:00:00
+10/12/2026 19:43:39.929 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Daily | ProcessedBars=1474 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Hour4 | ProcessedBars=1477 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 15:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=None
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Daily | ProcessedBars=1609 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-02-28 22:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-08-02 21:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Daily | ProcessedBars=1456 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Hour4 | ProcessedBars=1376 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-05-30 21:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-13 21:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Daily | ProcessedBars=1583 | Bias=Bearish | LastCHoCH=2026-11-13 22:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bullish | LastCHoCH=2026-12-08 18:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 15:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-11-30 21:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-08-02 21:00:00
+10/12/2026 19:43:39.945 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Daily | ProcessedBars=1586 | Bias=Bearish | LastCHoCH=2026-11-05 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-09-30 21:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bearish | LastCHoCH=2026-12-10 14:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Hour | ProcessedBars=1621 | Bias=Bearish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-01-31 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-06-21 21:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Daily | ProcessedBars=1697 | Bias=Bullish | LastCHoCH=2026-11-25 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-04-30 21:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-11-16 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bearish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Hour | ProcessedBars=1621 | Bias=Bearish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-07-30 21:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-10-18 21:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-11-27 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Hour4 | ProcessedBars=1362 | Bias=Bearish | LastCHoCH=2026-12-09 10:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Hour | ProcessedBars=1621 | Bias=Bearish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-10-30 21:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-22 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Daily | ProcessedBars=1611 | Bias=Bearish | LastCHoCH=2026-12-01 22:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-09 02:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bullish | LastCHoCH=2026-12-10 17:00:00
+10/12/2026 19:43:39.960 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-11-30 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Daily | ProcessedBars=1469 | Bias=Bullish | LastCHoCH=2026-10-15 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Hour4 | ProcessedBars=1456 | Bias=Bearish | LastCHoCH=2026-12-09 02:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bullish | LastCHoCH=2026-12-10 17:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-04-30 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-07-19 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bullish | LastCHoCH=2026-12-07 14:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Hour | ProcessedBars=1621 | Bias=Bearish | LastCHoCH=2026-12-10 13:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-04-30 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-06 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-11-19 22:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bullish | LastCHoCH=2026-12-07 18:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Hour | ProcessedBars=1621 | Bias=Bearish | LastCHoCH=2026-12-10 13:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2025-09-30 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-09-30 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bullish | LastCHoCH=2026-12-09 02:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Hour | ProcessedBars=1621 | Bias=Bearish | LastCHoCH=2026-12-10 15:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2024-12-30 22:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-10-18 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Daily | ProcessedBars=1444 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Hour4 | ProcessedBars=1303 | Bias=Bullish | LastCHoCH=2026-12-09 02:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Hour | ProcessedBars=1705 | Bias=Bearish | LastCHoCH=2026-12-10 07:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-09-30 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Daily | ProcessedBars=1440 | Bias=Bullish | LastCHoCH=2026-12-07 22:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bullish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Hour | ProcessedBars=1621 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-07-30 21:00:00
+10/12/2026 19:43:39.976 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-14 21:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Daily | ProcessedBars=1440 | Bias=Bullish | LastCHoCH=2026-12-07 22:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bullish | LastCHoCH=2026-11-27 06:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Hour | ProcessedBars=1621 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-01-31 22:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-10-15 21:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Hour | ProcessedBars=1621 | Bias=Bullish | LastCHoCH=2026-12-09 15:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-07-30 21:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-09-20 21:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Daily | ProcessedBars=1741 | Bias=Bullish | LastCHoCH=2026-12-08 22:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Hour4 | ProcessedBars=10426 | Bias=Bullish | LastCHoCH=2026-11-27 02:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Hour | ProcessedBars=1621 | Bias=Bullish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-08-31 21:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-07-19 21:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Daily | ProcessedBars=1440 | Bias=Bullish | LastCHoCH=2026-12-01 22:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bearish | LastCHoCH=2026-12-09 22:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Hour | ProcessedBars=1621 | Bias=Bullish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-05-30 21:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-05-31 21:00:00
+10/12/2026 19:43:39.992 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Daily | ProcessedBars=1440 | Bias=Bullish | LastCHoCH=2026-11-03 22:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bullish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Hour | ProcessedBars=1621 | Bias=Bullish | LastCHoCH=2026-12-10 08:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2024-07-30 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bullish | LastCHoCH=2026-06-28 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Daily | ProcessedBars=1440 | Bias=Bullish | LastCHoCH=2026-10-28 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Hour4 | ProcessedBars=1282 | Bias=Bullish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Hour | ProcessedBars=1621 | Bias=Bullish | LastCHoCH=2026-12-10 07:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2022-05-30 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Weekly | ProcessedBars=349 | Bias=Bearish | LastCHoCH=2026-11-15 22:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Daily | ProcessedBars=1426 | Bias=Bearish | LastCHoCH=2026-11-10 22:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Hour4 | ProcessedBars=1193 | Bias=Bullish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Hour | ProcessedBars=1293 | Bias=Bullish | LastCHoCH=2026-12-10 03:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-06-30 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Daily | ProcessedBars=1458 | Bias=Bearish | LastCHoCH=2026-10-14 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Hour4 | ProcessedBars=1413 | Bias=Bearish | LastCHoCH=2026-12-03 10:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bearish | LastCHoCH=2026-11-30 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-01 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Daily | ProcessedBars=1442 | Bias=Bearish | LastCHoCH=2026-10-14 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Hour4 | ProcessedBars=1313 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Hour | ProcessedBars=1690 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-07-30 21:00:00
+10/12/2026 19:43:40.007 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Weekly | ProcessedBars=433 | Bias=Bearish | LastCHoCH=2026-10-04 21:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Daily | ProcessedBars=1688 | Bias=Bearish | LastCHoCH=2026-11-05 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-04 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 09:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-01-31 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Weekly | ProcessedBars=434 | Bias=Bearish | LastCHoCH=2026-11-22 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Daily | ProcessedBars=1667 | Bias=Bullish | LastCHoCH=2026-11-27 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 10:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Monthly | ProcessedBars=77 | Bias=Bearish | LastCHoCH=2026-06-30 21:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Weekly | ProcessedBars=344 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Daily | ProcessedBars=1420 | Bias=Bullish | LastCHoCH=2026-12-03 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Hour4 | ProcessedBars=4646 | Bias=Bullish | LastCHoCH=2026-12-09 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Hour | ProcessedBars=1255 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Monthly | ProcessedBars=77 | Bias=Bearish | LastCHoCH=2026-06-30 21:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Weekly | ProcessedBars=344 | Bias=Bearish | LastCHoCH=2026-06-07 21:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Daily | ProcessedBars=1622 | Bias=Bullish | LastCHoCH=2026-12-03 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Hour4 | ProcessedBars=2000 | Bias=Bearish | LastCHoCH=2026-12-10 18:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Hour | ProcessedBars=2001 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Monthly | ProcessedBars=119 | Bias=Bullish | LastCHoCH=2026-03-28 22:00:00
+10/12/2026 19:43:40.023 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Weekly | ProcessedBars=521 | Bias=Bearish | LastCHoCH=2026-11-22 22:00:00
+10/12/2026 19:43:40.038 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Daily | ProcessedBars=1448 | Bias=Bearish | LastCHoCH=2026-11-04 22:00:00
+10/12/2026 19:43:40.038 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Hour4 | ProcessedBars=1358 | Bias=Bullish | LastCHoCH=2026-12-09 14:00:00
+10/12/2026 19:43:40.038 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Hour | ProcessedBars=1871 | Bias=Bearish | LastCHoCH=2026-12-10 16:00:00
+10/12/2026 19:43:40.335 | Info | FVG REGISTRY LOADED | Records=21435 | Skipped=0
+10/12/2026 19:43:40.788 | Info | ERL TARGET WICK MIGRATION COMPLETE | Checked=4120 | CorrectedTargets=0 | SweepStatesReset=0 | Unavailable=0 | RegistrySaved=False
+10/12/2026 19:43:40.804 | Info | HTF ERL LTF SWEEP RECONSTRUCTION COMPLETE | RegistryChanged=False
+10/12/2026 19:43:40.804 | Info | TRADE ENTRY SIGNALS LOADED | Loaded=82 | Skipped=0
+10/12/2026 19:43:40.804 | Info | A+ TRADE ENTRY SIGNALS LOADED | Count=2
+10/12/2026 19:43:40.804 | Info | POSSIBLE CANDIDATES LOADED | Loaded=56 | Skipped=0
+10/12/2026 19:43:40.804 | Info | EMAIL QUEUE LOADED | File=FVG Email Queue | Records=7
+10/12/2026 19:43:40.804 | Info | EMAIL QUEUE LOADED | File=Trade Entry Email Queue | Records=0
+10/12/2026 19:43:40.804 | Info | EMAIL QUEUE LOADED | File=A+ Trade Entry Email Queue | Records=0
+10/12/2026 19:43:40.804 | Info | PERSISTENT EMAIL QUEUES RESTORED | FVG Pending=0 | FVG Submitted=7 | Trade Entry Pending=0 | Trade Entry Submitted=0
+10/12/2026 19:43:41.226 | Info | FVG SERIES INDEX REBUILT | Series=180 | Records=21435
+10/12/2026 19:43:41.242 | Info | FVG PRICE ALERT OWNERSHIP INDEX REBUILT | AlertIds=807
+10/12/2026 19:43:41.257 | Info | FVG REGISTRY FILE EXISTS | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Bytes=7778498
+10/12/2026 19:43:41.257 | Info | FVG CHECKPOINTS LOADED | Loaded=180 | Skipped=0
+10/12/2026 19:43:41.304 | Info | DASHBOARD SYMBOL CACHE INITIALIZED | Requested=36 | Resolved=36 | Duration=39ms
+10/12/2026 19:43:41.367 | Info | FVG DASHBOARD INITIALIZED | Symbols=36 | Rows=37
+10/12/2026 19:43:42.101 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:42.101 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:42.117 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:42.117 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:42.413 | Info | POSSIBLE CANDIDATE REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfRecords=2006 | CurrentSignals=56
+10/12/2026 19:43:42.460 | Info | FVG STARTUP RECONCILIATION MODE | Recovered/missed candles will be registered without email alerts.
+10/12/2026 19:43:42.460 | Info | FVG / TRADE ENTRY: Stage 2 timer started.
+10/12/2026 19:43:42.460 | Info | FVG: Startup initialization completed.
+10/12/2026 19:43:42.460 | Info | FVG EMAIL QUEUE READY | Total=7 | Submitted=7 | Pending=0 | NeedsReview=0
+10/12/2026 19:43:42.460 | Info | TRADE ENTRY EMAIL QUEUE READY | Total=0 | Submitted=0 | Pending=0 | NeedsReview=0
+10/12/2026 19:43:42.460 | Info | A+ TRADE ENTRY EMAIL QUEUE READY | Total=0 | Submitted=0 | Pending=0 | NeedsReview=0
+10/12/2026 19:43:42.460 | Info | FVG ENGINE READY | Series=180 | Reconciliation=ON | EmailAlerts=ON | PriceAlerts=ON
+10/12/2026 19:43:42.523 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=1005 | Total=2703
+10/12/2026 19:43:42.523 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=DXY.cash|Hour | Duration=1ms
+10/12/2026 19:43:44.038 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=AUDUSD | Timeframe=Hour | FVG=AUDUSD|Hour|2026-08-17T07:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T09:00:00.0000000Z
+10/12/2026 19:43:44.054 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=NZDUSD | Timeframe=Hour | FVG=NZDUSD|Hour|2026-08-17T07:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T09:00:00.0000000Z
+10/12/2026 19:43:44.070 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=EURJPY | Timeframe=Hour | FVG=EURJPY|Hour|2026-08-17T08:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-17T09:00:00.0000000Z
+10/12/2026 19:43:44.242 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=US500.cash | Timeframe=Hour | FVG=US500.cash|Hour|2026-08-11T06:00:00.0000000Z|Bearish | FirstLoadedBar=2026-08-11T07:00:00.0000000Z
+10/12/2026 19:43:44.320 | Info | FVG HISTORY REVALIDATION SKIPPED | Reason=IncompleteHistory | Symbol=XAGUSD | Timeframe=Hour | FVG=XAGUSD|Hour|2026-08-11T11:00:00.0000000Z|Bullish | FirstLoadedBar=2026-08-11T12:00:00.0000000Z
+10/12/2026 19:43:44.335 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=21435
+10/12/2026 19:43:44.335 | Info | HTF ERL LTF SWEEP RECONSTRUCTION COMPLETE | RegistryChanged=False
+10/12/2026 19:43:44.648 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:44.648 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:44.648 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:44.648 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:45.038 | Info | POSSIBLE CANDIDATE REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfRecords=2006 | CurrentSignals=56
+10/12/2026 19:43:45.038 | Info | SLOW TIMER SECTION | Section=Reconciliation | Duration=1569ms
+10/12/2026 19:43:45.054 | Info | FVG REGISTRY STATUS | Total=21435 | Active=2485 | Mitigated=18950
+10/12/2026 19:43:45.054 | Info | DASHBOARD PERFORMANCE | Total=5ms | Spread=0ms | FVGCells=2ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=1ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+10/12/2026 19:43:45.054 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 19:43:45.070 | Info | FVG PRICE ALERT ERROR | Symbol=DXY.cash | Timeframe=Monthly | Price=104.367 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:43:45.070 | Info | FVG PRICE ALERT ERROR | Symbol=DXY.cash | Timeframe=Weekly | Price=104.115 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:43:50.460 | Info | FVG PRICE ALERT ERROR | Symbol=USDJPY | Timeframe=Weekly | Price=158.571 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:43:52.070 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:52.070 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:52.070 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:52.070 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:52.070 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=DXY.cash | TimeFrame=Hour | Added=1042 | Duration=2ms | ProcessedBars=3744
+10/12/2026 19:43:52.070 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=1042 | Total=3745
+10/12/2026 19:43:52.070 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=DXY.cash|Hour | Duration=0ms
+10/12/2026 19:43:52.648 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:52.648 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:52.663 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:52.663 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:52.663 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=DXY.cash | TimeFrame=Hour | Added=994 | Duration=0ms | ProcessedBars=4738
+10/12/2026 19:43:52.663 | Info | RECOVERY HISTORY EXTENDED | Series=DXY.cash|Hour | Added=994 | Total=4739
+10/12/2026 19:43:52.663 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=DXY.cash|Hour | Duration=0ms
+10/12/2026 19:43:52.663 | Info | FVG PRICE ALERT ERROR | Symbol=USDJPY | Timeframe=Daily | Price=160.872 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:43:53.257 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:53.257 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:53.257 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:53.257 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:53.257 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 19:43:53.257 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1153 | Total=3155
+10/12/2026 19:43:53.273 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=0ms
+10/12/2026 19:43:53.835 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:53.835 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:53.835 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:53.835 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:53.835 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 19:43:53.835 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1153 | Total=4308
+10/12/2026 19:43:53.835 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=0ms
+10/12/2026 19:43:54.413 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:54.413 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:54.429 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:54.429 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:54.429 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1186 | Duration=0ms | ProcessedBars=5493
+10/12/2026 19:43:54.429 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1186 | Total=5494
+10/12/2026 19:43:54.429 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=0ms
+10/12/2026 19:43:54.913 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:54.913 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:54.913 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:54.913 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:54.913 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6598
+10/12/2026 19:43:54.913 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1105 | Total=6599
+10/12/2026 19:43:54.913 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=0ms
+10/12/2026 19:43:55.476 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:55.476 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:55.476 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:55.476 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:55.476 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDJPY | TimeFrame=Hour | Added=1152 | Duration=0ms | ProcessedBars=7750
+10/12/2026 19:43:55.476 | Info | RECOVERY HISTORY EXTENDED | Series=USDJPY|Hour | Added=1152 | Total=7751
+10/12/2026 19:43:55.476 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDJPY|Hour | Duration=0ms
+10/12/2026 19:43:55.476 | Info | FVG PRICE ALERT ERROR | Symbol=USDCAD | Timeframe=Weekly | Price=1.43512 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:43:55.945 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:55.945 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:55.945 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:55.945 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:55.945 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3153
+10/12/2026 19:43:55.945 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour4 | Added=1153 | Total=3154
+10/12/2026 19:43:55.945 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour4 | Duration=0ms
+10/12/2026 19:43:56.413 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:56.413 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:56.413 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:56.413 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:56.413 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour4 | Added=1166 | Duration=0ms | ProcessedBars=4319
+10/12/2026 19:43:56.413 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour4 | Added=1166 | Total=4320
+10/12/2026 19:43:56.429 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour4 | Duration=0ms
+10/12/2026 19:43:56.913 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:56.913 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:56.913 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:56.913 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:56.913 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=5471
+10/12/2026 19:43:56.913 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour4 | Added=1152 | Total=5472
+10/12/2026 19:43:56.913 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour4 | Duration=0ms
+10/12/2026 19:43:57.413 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:57.413 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:57.413 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:57.413 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:57.413 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 19:43:57.413 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour | Added=1153 | Total=3155
+10/12/2026 19:43:57.413 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour | Duration=0ms
+10/12/2026 19:43:57.913 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:57.913 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:57.913 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:57.913 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:57.913 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCAD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 19:43:57.913 | Info | RECOVERY HISTORY EXTENDED | Series=USDCAD|Hour | Added=1153 | Total=4308
+10/12/2026 19:43:57.913 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCAD|Hour | Duration=0ms
+10/12/2026 19:43:58.476 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:58.476 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:58.476 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:58.476 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:58.476 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCHF | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2455
+10/12/2026 19:43:58.476 | Info | RECOVERY HISTORY EXTENDED | Series=USDCHF|Hour4 | Added=1152 | Total=2456
+10/12/2026 19:43:58.476 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCHF|Hour4 | Duration=0ms
+10/12/2026 19:43:58.476 | Info | FVG PRICE ALERT ERROR | Symbol=USDCAD | Timeframe=Daily | Price=1.42939 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:43:58.476 | Info | FVG PRICE ALERT ERROR | Symbol=USDCHF | Timeframe=Monthly | Price=0.8476 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:43:59.054 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:59.054 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:59.054 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:59.054 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:59.054 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USDCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3608
+10/12/2026 19:43:59.054 | Info | RECOVERY HISTORY EXTENDED | Series=USDCHF|Hour4 | Added=1153 | Total=3609
+10/12/2026 19:43:59.054 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USDCHF|Hour4 | Duration=0ms
+10/12/2026 19:43:59.601 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:43:59.601 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:43:59.601 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:43:59.601 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:43:59.601 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDUSD | TimeFrame=Hour4 | Added=1158 | Duration=0ms | ProcessedBars=2635
+10/12/2026 19:43:59.601 | Info | RECOVERY HISTORY EXTENDED | Series=AUDUSD|Hour4 | Added=1158 | Total=2636
+10/12/2026 19:43:59.601 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDUSD|Hour4 | Duration=0ms
+10/12/2026 19:44:00.179 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:00.179 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:00.179 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:00.179 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:00.179 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDUSD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3153
+10/12/2026 19:44:00.179 | Info | RECOVERY HISTORY EXTENDED | Series=NZDUSD|Hour4 | Added=1153 | Total=3154
+10/12/2026 19:44:00.179 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDUSD|Hour4 | Duration=0ms
+10/12/2026 19:44:00.835 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:00.835 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:00.835 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:00.835 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:00.835 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDUSD | TimeFrame=Hour4 | Added=1166 | Duration=0ms | ProcessedBars=4319
+10/12/2026 19:44:00.835 | Info | RECOVERY HISTORY EXTENDED | Series=NZDUSD|Hour4 | Added=1166 | Total=4320
+10/12/2026 19:44:00.835 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDUSD|Hour4 | Duration=0ms
+10/12/2026 19:44:01.288 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:01.288 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:01.288 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:01.288 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:01.288 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURJPY | TimeFrame=Daily | Added=288 | Duration=0ms | ProcessedBars=1744
+10/12/2026 19:44:01.288 | Info | RECOVERY HISTORY EXTENDED | Series=EURJPY|Daily | Added=288 | Total=1745
+10/12/2026 19:44:01.288 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURJPY|Daily | Duration=0ms
+10/12/2026 19:44:01.945 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:01.945 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:01.945 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:01.945 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:01.945 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURJPY | TimeFrame=Hour4 | Added=1155 | Duration=0ms | ProcessedBars=2531
+10/12/2026 19:44:01.960 | Info | RECOVERY HISTORY EXTENDED | Series=EURJPY|Hour4 | Added=1155 | Total=2532
+10/12/2026 19:44:01.960 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURJPY|Hour4 | Duration=0ms
+10/12/2026 19:44:02.601 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:02.601 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:02.601 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:02.601 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:02.601 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3153
+10/12/2026 19:44:02.601 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour4 | Added=1153 | Total=3154
+10/12/2026 19:44:02.601 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour4 | Duration=0ms
+10/12/2026 19:44:03.242 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:03.242 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:03.242 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:03.242 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:03.242 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 19:44:03.242 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1153 | Total=3155
+10/12/2026 19:44:03.257 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=0ms
+10/12/2026 19:44:03.851 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:03.851 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:03.851 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:03.851 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:03.851 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 19:44:03.851 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1153 | Total=4308
+10/12/2026 19:44:03.851 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=0ms
+10/12/2026 19:44:04.429 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:04.429 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:04.429 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:04.429 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:04.429 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1186 | Duration=1ms | ProcessedBars=5493
+10/12/2026 19:44:04.429 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1186 | Total=5494
+10/12/2026 19:44:04.429 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=0ms
+10/12/2026 19:44:05.288 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:05.288 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:05.288 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:05.288 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:05.288 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6598
+10/12/2026 19:44:05.288 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1105 | Total=6599
+10/12/2026 19:44:05.288 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=0ms
+10/12/2026 19:44:05.460 | Info | FVG PRICE ALERT ERROR | Symbol=EURUSD | Timeframe=Monthly | Price=1.07782 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:05.460 | Info | FVG PRICE ALERT ERROR | Symbol=EURUSD | Timeframe=Weekly | Price=1.0805 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:05.898 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:05.898 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:05.898 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:05.898 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:05.898 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1152 | Duration=0ms | ProcessedBars=7750
+10/12/2026 19:44:05.898 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1152 | Total=7751
+10/12/2026 19:44:05.898 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=0ms
+10/12/2026 19:44:06.523 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:06.523 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:06.523 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:06.523 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:06.523 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPJPY | TimeFrame=Hour | Added=1175 | Duration=0ms | ProcessedBars=8925
+10/12/2026 19:44:06.523 | Info | RECOVERY HISTORY EXTENDED | Series=GBPJPY|Hour | Added=1175 | Total=8926
+10/12/2026 19:44:06.523 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPJPY|Hour | Duration=0ms
+10/12/2026 19:44:07.038 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:07.038 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:07.038 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:07.038 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:07.038 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Daily | Added=155 | Duration=0ms | ProcessedBars=1741
+10/12/2026 19:44:07.038 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Daily | Added=155 | Total=1742
+10/12/2026 19:44:07.038 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Daily | Duration=0ms
+10/12/2026 19:44:07.648 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:07.648 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:07.648 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:07.648 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:07.648 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 19:44:07.648 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1153 | Total=3155
+10/12/2026 19:44:07.648 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=0ms
+10/12/2026 19:44:08.273 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:08.273 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:08.288 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:08.288 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:08.288 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 19:44:08.288 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1153 | Total=4308
+10/12/2026 19:44:08.288 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=0ms
+10/12/2026 19:44:08.851 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:08.851 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:08.851 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:08.851 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:08.851 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1186 | Duration=0ms | ProcessedBars=5493
+10/12/2026 19:44:08.851 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1186 | Total=5494
+10/12/2026 19:44:08.851 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=0ms
+10/12/2026 19:44:09.695 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:09.695 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:09.695 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:09.695 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:09.695 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6598
+10/12/2026 19:44:09.695 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1105 | Total=6599
+10/12/2026 19:44:09.695 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=0ms
+10/12/2026 19:44:10.382 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:10.382 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:10.382 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:10.382 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:10.382 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDJPY | TimeFrame=Hour | Added=1152 | Duration=0ms | ProcessedBars=7750
+10/12/2026 19:44:10.382 | Info | RECOVERY HISTORY EXTENDED | Series=AUDJPY|Hour | Added=1152 | Total=7751
+10/12/2026 19:44:10.382 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDJPY|Hour | Duration=0ms
+10/12/2026 19:44:10.835 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:10.835 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:10.835 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:10.835 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:10.835 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Daily | Added=303 | Duration=0ms | ProcessedBars=1743
+10/12/2026 19:44:10.835 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Daily | Added=303 | Total=1744
+10/12/2026 19:44:10.835 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Daily | Duration=0ms
+10/12/2026 19:44:11.429 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:11.429 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:11.429 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:11.429 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:11.429 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:11.429 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:11.429 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Hour4 | Duration=0ms
+10/12/2026 19:44:12.117 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:12.117 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:12.117 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:12.117 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:12.117 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:12.117 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:12.117 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Hour4 | Duration=0ms
+10/12/2026 19:44:12.710 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:12.710 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:12.710 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:12.710 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:12.710 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4740
+10/12/2026 19:44:12.710 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Hour4 | Added=1153 | Total=4741
+10/12/2026 19:44:12.710 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Hour4 | Duration=0ms
+10/12/2026 19:44:12.710 | Info | FVG PRICE ALERT ERROR | Symbol=GBPUSD | Timeframe=Monthly | Price=1.31395 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:13.288 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:13.288 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:13.304 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:13.304 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:13.304 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2774
+10/12/2026 19:44:13.304 | Info | RECOVERY HISTORY EXTENDED | Series=NZDJPY|Hour | Added=1153 | Total=2775
+10/12/2026 19:44:13.304 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDJPY|Hour | Duration=0ms
+10/12/2026 19:44:14.007 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:14.007 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:14.007 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:14.007 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:14.007 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 19:44:14.007 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1153 | Total=3155
+10/12/2026 19:44:14.007 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=0ms
+10/12/2026 19:44:14.585 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:14.585 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:14.585 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:14.585 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:14.585 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 19:44:14.585 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1153 | Total=4308
+10/12/2026 19:44:14.585 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=0ms
+10/12/2026 19:44:15.179 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:15.179 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:15.179 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:15.179 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:15.179 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1186 | Duration=0ms | ProcessedBars=5493
+10/12/2026 19:44:15.179 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1186 | Total=5494
+10/12/2026 19:44:15.179 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=0ms
+10/12/2026 19:44:15.695 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:15.695 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:15.710 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:15.710 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:15.710 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6598
+10/12/2026 19:44:15.710 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1105 | Total=6599
+10/12/2026 19:44:15.710 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=0ms
+10/12/2026 19:44:16.398 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:16.398 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:16.398 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:16.398 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:16.398 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADJPY | TimeFrame=Hour | Added=1152 | Duration=0ms | ProcessedBars=7750
+10/12/2026 19:44:16.398 | Info | RECOVERY HISTORY EXTENDED | Series=CADJPY|Hour | Added=1152 | Total=7751
+10/12/2026 19:44:16.398 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADJPY|Hour | Duration=0ms
+10/12/2026 19:44:16.851 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:16.851 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:16.851 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:16.851 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:16.851 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CHFJPY | TimeFrame=Daily | Added=301 | Duration=0ms | ProcessedBars=1741
+10/12/2026 19:44:16.851 | Info | RECOVERY HISTORY EXTENDED | Series=CHFJPY|Daily | Added=301 | Total=1742
+10/12/2026 19:44:16.851 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CHFJPY|Daily | Duration=0ms
+10/12/2026 19:44:17.492 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:17.492 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:17.492 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:17.492 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:17.492 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CHFJPY | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:17.492 | Info | RECOVERY HISTORY EXTENDED | Series=CHFJPY|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:17.492 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CHFJPY|Hour4 | Duration=0ms
+10/12/2026 19:44:17.492 | Info | FVG PRICE ALERT ERROR | Symbol=AUDUSD | Timeframe=Monthly | Price=0.66628 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:18.101 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:18.101 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:18.101 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:18.101 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:18.101 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CHFJPY | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2774
+10/12/2026 19:44:18.101 | Info | RECOVERY HISTORY EXTENDED | Series=CHFJPY|Hour | Added=1153 | Total=2775
+10/12/2026 19:44:18.101 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CHFJPY|Hour | Duration=0ms
+10/12/2026 19:44:18.570 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:18.570 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:18.570 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:18.570 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:18.570 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURGBP | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2774
+10/12/2026 19:44:18.570 | Info | RECOVERY HISTORY EXTENDED | Series=EURGBP|Hour | Added=1153 | Total=2775
+10/12/2026 19:44:18.570 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURGBP|Hour | Duration=0ms
+10/12/2026 19:44:18.570 | Info | FVG PRICE ALERT ERROR | Symbol=AUDUSD | Timeframe=Weekly | Price=0.66087 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:19.038 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:19.038 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:19.038 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:19.038 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:19.038 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURGBP | TimeFrame=Hour | Added=1159 | Duration=0ms | ProcessedBars=3933
+10/12/2026 19:44:19.038 | Info | RECOVERY HISTORY EXTENDED | Series=EURGBP|Hour | Added=1159 | Total=3934
+10/12/2026 19:44:19.038 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURGBP|Hour | Duration=0ms
+10/12/2026 19:44:19.632 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:19.632 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:19.632 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:19.632 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:19.632 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURAUD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 19:44:19.632 | Info | RECOVERY HISTORY EXTENDED | Series=EURAUD|Hour | Added=1153 | Total=3155
+10/12/2026 19:44:19.632 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURAUD|Hour | Duration=0ms
+10/12/2026 19:44:19.632 | Info | FVG PRICE ALERT ERROR | Symbol=AUDUSD | Timeframe=Daily | Price=0.65153 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:19.632 | Info | FVG PRICE ALERT ERROR | Symbol=AUDUSD | Timeframe=Daily | Price=0.65954 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:20.226 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:20.226 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:20.226 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:20.226 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:20.226 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURAUD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 19:44:20.226 | Info | RECOVERY HISTORY EXTENDED | Series=EURAUD|Hour | Added=1153 | Total=4308
+10/12/2026 19:44:20.226 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURAUD|Hour | Duration=0ms
+10/12/2026 19:44:20.804 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:20.804 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:20.820 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:20.820 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:20.820 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURAUD | TimeFrame=Hour | Added=1186 | Duration=0ms | ProcessedBars=5493
+10/12/2026 19:44:20.820 | Info | RECOVERY HISTORY EXTENDED | Series=EURAUD|Hour | Added=1186 | Total=5494
+10/12/2026 19:44:20.820 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURAUD|Hour | Duration=0ms
+10/12/2026 19:44:21.288 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:21.288 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:21.288 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:21.288 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:21.288 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURAUD | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6598
+10/12/2026 19:44:21.288 | Info | RECOVERY HISTORY EXTENDED | Series=EURAUD|Hour | Added=1105 | Total=6599
+10/12/2026 19:44:21.288 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURAUD|Hour | Duration=0ms
+10/12/2026 19:44:21.757 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:21.757 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:21.757 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:21.757 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:21.757 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPAUD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3154
+10/12/2026 19:44:21.757 | Info | RECOVERY HISTORY EXTENDED | Series=GBPAUD|Hour | Added=1153 | Total=3155
+10/12/2026 19:44:21.757 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPAUD|Hour | Duration=0ms
+10/12/2026 19:44:22.351 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:22.351 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:22.351 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:22.351 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:22.351 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPAUD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=4307
+10/12/2026 19:44:22.351 | Info | RECOVERY HISTORY EXTENDED | Series=GBPAUD|Hour | Added=1153 | Total=4308
+10/12/2026 19:44:22.351 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPAUD|Hour | Duration=0ms
+10/12/2026 19:44:23.007 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:23.007 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:23.007 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:23.007 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:23.007 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPAUD | TimeFrame=Hour | Added=1186 | Duration=0ms | ProcessedBars=5493
+10/12/2026 19:44:23.007 | Info | RECOVERY HISTORY EXTENDED | Series=GBPAUD|Hour | Added=1186 | Total=5494
+10/12/2026 19:44:23.007 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPAUD|Hour | Duration=0ms
+10/12/2026 19:44:23.538 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:23.538 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:23.538 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:23.538 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:23.538 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPAUD | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6598
+10/12/2026 19:44:23.538 | Info | RECOVERY HISTORY EXTENDED | Series=GBPAUD|Hour | Added=1105 | Total=6599
+10/12/2026 19:44:23.538 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPAUD|Hour | Duration=0ms
+10/12/2026 19:44:24.117 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:24.117 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:24.117 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:24.117 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:24.117 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCAD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:24.117 | Info | RECOVERY HISTORY EXTENDED | Series=EURCAD|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:24.117 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCAD|Hour4 | Duration=0ms
+10/12/2026 19:44:24.757 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:24.757 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:24.757 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:24.757 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:24.757 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:24.757 | Info | RECOVERY HISTORY EXTENDED | Series=EURCAD|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:24.757 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCAD|Hour4 | Duration=0ms
+10/12/2026 19:44:25.351 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:25.351 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:25.351 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:25.351 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:25.351 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCAD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:25.351 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCAD|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:25.351 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCAD|Hour4 | Duration=0ms
+10/12/2026 19:44:25.992 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:25.992 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:25.992 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:25.992 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:25.992 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:25.992 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCAD|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:25.992 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCAD|Hour4 | Duration=0ms
+10/12/2026 19:44:26.648 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:26.648 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:26.648 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:26.648 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:26.648 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4740
+10/12/2026 19:44:26.648 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCAD|Hour4 | Added=1153 | Total=4741
+10/12/2026 19:44:26.648 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCAD|Hour4 | Duration=0ms
+10/12/2026 19:44:27.257 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:27.257 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:27.257 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:27.257 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:27.257 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:27.257 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:27.257 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour4 | Duration=0ms
+10/12/2026 19:44:27.851 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:27.851 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:27.851 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:27.851 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:27.851 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:27.851 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:27.851 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour4 | Duration=0ms
+10/12/2026 19:44:28.351 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:28.351 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:28.351 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:28.351 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:28.351 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2774
+10/12/2026 19:44:28.351 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour | Added=1153 | Total=2775
+10/12/2026 19:44:28.351 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour | Duration=0ms
+10/12/2026 19:44:28.804 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:28.804 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:28.820 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:28.820 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:28.820 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour | Added=1159 | Duration=0ms | ProcessedBars=3933
+10/12/2026 19:44:28.820 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour | Added=1159 | Total=3934
+10/12/2026 19:44:28.820 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour | Duration=0ms
+10/12/2026 19:44:29.288 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:29.288 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:29.288 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:29.288 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:29.288 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour | Added=1154 | Duration=0ms | ProcessedBars=5087
+10/12/2026 19:44:29.288 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour | Added=1154 | Total=5088
+10/12/2026 19:44:29.288 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour | Duration=0ms
+10/12/2026 19:44:29.757 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:29.757 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:29.757 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:29.757 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:29.757 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCAD | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6192
+10/12/2026 19:44:29.757 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCAD|Hour | Added=1105 | Total=6193
+10/12/2026 19:44:29.757 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCAD|Hour | Duration=0ms
+10/12/2026 19:44:30.226 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:30.226 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:30.226 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:30.226 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:30.226 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDCAD | TimeFrame=Daily | Added=297 | Duration=0ms | ProcessedBars=1741
+10/12/2026 19:44:30.226 | Info | RECOVERY HISTORY EXTENDED | Series=NZDCAD|Daily | Added=297 | Total=1742
+10/12/2026 19:44:30.226 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDCAD|Daily | Duration=0ms
+10/12/2026 19:44:30.851 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:30.851 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:30.851 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:30.851 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:30.851 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=NZDCAD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2858
+10/12/2026 19:44:30.851 | Info | RECOVERY HISTORY EXTENDED | Series=NZDCAD|Hour | Added=1153 | Total=2859
+10/12/2026 19:44:30.851 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=NZDCAD|Hour | Duration=0ms
+10/12/2026 19:44:31.445 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:31.445 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:31.445 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:31.445 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:31.445 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCHF | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:31.445 | Info | RECOVERY HISTORY EXTENDED | Series=EURCHF|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:31.445 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:32.054 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:32.054 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:32.054 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:32.054 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:32.054 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:32.054 | Info | RECOVERY HISTORY EXTENDED | Series=EURCHF|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:32.054 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:32.663 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:32.663 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:32.663 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:32.663 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:32.663 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4740
+10/12/2026 19:44:32.663 | Info | RECOVERY HISTORY EXTENDED | Series=EURCHF|Hour4 | Added=1153 | Total=4741
+10/12/2026 19:44:32.663 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:32.663 | Info | FVG PRICE ALERT ERROR | Symbol=EURJPY | Timeframe=Daily | Price=174.73 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:32.663 | Info | FVG PRICE ALERT ERROR | Symbol=EURJPY | Timeframe=Daily | Price=175.779 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:33.179 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:33.179 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:33.179 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:33.179 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:33.179 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCHF | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2774
+10/12/2026 19:44:33.179 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCHF|Hour | Added=1153 | Total=2775
+10/12/2026 19:44:33.179 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCHF|Hour | Duration=0ms
+10/12/2026 19:44:33.663 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:33.663 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:33.663 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:33.663 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:33.663 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPCHF | TimeFrame=Hour | Added=1159 | Duration=0ms | ProcessedBars=3933
+10/12/2026 19:44:33.663 | Info | RECOVERY HISTORY EXTENDED | Series=GBPCHF|Hour | Added=1159 | Total=3934
+10/12/2026 19:44:33.663 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPCHF|Hour | Duration=0ms
+10/12/2026 19:44:33.663 | Info | FVG PRICE ALERT ERROR | Symbol=EURJPY | Timeframe=Daily | Price=174.525 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:34.273 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:34.273 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:34.273 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:34.273 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:34.273 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:34.273 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:34.273 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:34.913 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:34.913 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:34.913 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:34.913 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:34.913 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:34.913 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:34.913 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:35.523 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:35.523 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:35.523 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:35.523 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:35.523 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4740
+10/12/2026 19:44:35.523 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour4 | Added=1153 | Total=4741
+10/12/2026 19:44:35.523 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:36.038 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:36.038 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:36.038 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:36.038 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:36.038 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2774
+10/12/2026 19:44:36.038 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1153 | Total=2775
+10/12/2026 19:44:36.038 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=0ms
+10/12/2026 19:44:36.648 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:36.648 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:36.648 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:36.648 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:36.648 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1159 | Duration=0ms | ProcessedBars=3933
+10/12/2026 19:44:36.648 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1159 | Total=3934
+10/12/2026 19:44:36.648 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=0ms
+10/12/2026 19:44:36.648 | Info | FVG PRICE ALERT ERROR | Symbol=GBPJPY | Timeframe=Monthly | Price=209.596 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:37.242 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:37.242 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:37.242 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:37.242 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:37.242 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1154 | Duration=0ms | ProcessedBars=5087
+10/12/2026 19:44:37.242 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1154 | Total=5088
+10/12/2026 19:44:37.242 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=0ms
+10/12/2026 19:44:37.773 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:37.773 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:37.773 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:37.773 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:37.773 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1105 | Duration=0ms | ProcessedBars=6192
+10/12/2026 19:44:37.773 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1105 | Total=6193
+10/12/2026 19:44:37.773 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=0ms
+10/12/2026 19:44:38.382 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:38.382 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:38.398 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:38.398 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:38.398 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDCHF | TimeFrame=Hour | Added=1173 | Duration=0ms | ProcessedBars=7365
+10/12/2026 19:44:38.398 | Info | RECOVERY HISTORY EXTENDED | Series=AUDCHF|Hour | Added=1173 | Total=7366
+10/12/2026 19:44:38.398 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDCHF|Hour | Duration=0ms
+10/12/2026 19:44:39.038 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:39.038 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:39.038 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:39.038 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:39.038 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADCHF | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:39.038 | Info | RECOVERY HISTORY EXTENDED | Series=CADCHF|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:39.038 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:39.648 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:39.648 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:39.648 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:39.648 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:39.648 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:39.648 | Info | RECOVERY HISTORY EXTENDED | Series=CADCHF|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:39.648 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:40.132 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:40.132 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:40.148 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:40.148 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:40.148 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADCHF | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4740
+10/12/2026 19:44:40.148 | Info | RECOVERY HISTORY EXTENDED | Series=CADCHF|Hour4 | Added=1153 | Total=4741
+10/12/2026 19:44:40.148 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADCHF|Hour4 | Duration=0ms
+10/12/2026 19:44:40.663 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:40.663 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:40.663 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:40.663 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:40.663 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=CADCHF | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2774
+10/12/2026 19:44:40.663 | Info | RECOVERY HISTORY EXTENDED | Series=CADCHF|Hour | Added=1153 | Total=2775
+10/12/2026 19:44:40.663 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=CADCHF|Hour | Duration=0ms
+10/12/2026 19:44:41.320 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:41.320 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:41.320 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:41.320 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:41.320 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURNZD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:41.320 | Info | RECOVERY HISTORY EXTENDED | Series=EURNZD|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:41.320 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURNZD|Hour4 | Duration=0ms
+10/12/2026 19:44:41.992 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:41.992 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:41.992 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:41.992 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:41.992 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=EURNZD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:41.992 | Info | RECOVERY HISTORY EXTENDED | Series=EURNZD|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:41.992 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=EURNZD|Hour4 | Duration=0ms
+10/12/2026 19:44:42.585 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:42.585 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:42.585 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:42.585 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:42.585 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPNZD | TimeFrame=Hour4 | Added=1152 | Duration=0ms | ProcessedBars=2434
+10/12/2026 19:44:42.585 | Info | RECOVERY HISTORY EXTENDED | Series=GBPNZD|Hour4 | Added=1152 | Total=2435
+10/12/2026 19:44:42.585 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPNZD|Hour4 | Duration=0ms
+10/12/2026 19:44:43.210 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:43.210 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:43.210 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:43.210 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:43.210 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPNZD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=3587
+10/12/2026 19:44:43.210 | Info | RECOVERY HISTORY EXTENDED | Series=GBPNZD|Hour4 | Added=1153 | Total=3588
+10/12/2026 19:44:43.210 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPNZD|Hour4 | Duration=0ms
+10/12/2026 19:44:43.820 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:43.820 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:43.820 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:43.820 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:43.820 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=GBPNZD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=4740
+10/12/2026 19:44:43.820 | Info | RECOVERY HISTORY EXTENDED | Series=GBPNZD|Hour4 | Added=1153 | Total=4741
+10/12/2026 19:44:43.835 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=GBPNZD|Hour4 | Duration=0ms
+10/12/2026 19:44:44.429 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:44.429 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:44.429 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:44.429 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:44.429 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour4 | Added=1153 | Duration=0ms | ProcessedBars=2346
+10/12/2026 19:44:44.429 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour4 | Added=1153 | Total=2347
+10/12/2026 19:44:44.429 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour4 | Duration=0ms
+10/12/2026 19:44:44.476 | Info | FVG PRICE ALERT ERROR | Symbol=AUDJPY | Timeframe=Monthly | Price=106.854 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:45.007 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:45.007 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:45.023 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:45.023 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:45.023 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=2446
+10/12/2026 19:44:45.023 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1153 | Total=2447
+10/12/2026 19:44:45.023 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=0ms
+10/12/2026 19:44:45.538 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:45.538 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:45.538 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:45.538 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:45.538 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1153 | Duration=0ms | ProcessedBars=3599
+10/12/2026 19:44:45.538 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1153 | Total=3600
+10/12/2026 19:44:45.538 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=0ms
+10/12/2026 19:44:45.538 | Info | DASHBOARD PERFORMANCE | Total=2ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=0ms
+10/12/2026 19:44:45.538 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 19:44:48.085 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:48.085 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:48.085 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:48.085 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:48.085 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1174 | Duration=0ms | ProcessedBars=4773
+10/12/2026 19:44:48.085 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1174 | Total=4774
+10/12/2026 19:44:48.085 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=0ms
+10/12/2026 19:44:48.679 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:48.679 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:48.679 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:48.679 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:48.679 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1130 | Duration=0ms | ProcessedBars=5903
+10/12/2026 19:44:48.679 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1130 | Total=5904
+10/12/2026 19:44:48.679 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=0ms
+10/12/2026 19:44:49.304 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:49.304 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:49.320 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:49.320 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:49.320 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1128 | Duration=0ms | ProcessedBars=7031
+10/12/2026 19:44:49.320 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1128 | Total=7032
+10/12/2026 19:44:49.320 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=0ms
+10/12/2026 19:44:49.992 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:49.992 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:49.992 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:49.992 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:49.992 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=AUDNZD | TimeFrame=Hour | Added=1174 | Duration=0ms | ProcessedBars=8205
+10/12/2026 19:44:49.992 | Info | RECOVERY HISTORY EXTENDED | Series=AUDNZD|Hour | Added=1174 | Total=8206
+10/12/2026 19:44:49.992 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=AUDNZD|Hour | Duration=0ms
+10/12/2026 19:44:50.492 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:50.492 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:50.492 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:50.492 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:50.492 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US500.cash | TimeFrame=Daily | Added=685 | Duration=0ms | ProcessedBars=2143
+10/12/2026 19:44:50.492 | Info | RECOVERY HISTORY EXTENDED | Series=US500.cash|Daily | Added=685 | Total=2144
+10/12/2026 19:44:50.492 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US500.cash|Daily | Duration=0ms
+10/12/2026 19:44:51.226 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:51.226 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:51.226 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:51.226 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:51.226 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US500.cash | TimeFrame=Hour4 | Added=1141 | Duration=0ms | ProcessedBars=2554
+10/12/2026 19:44:51.226 | Info | RECOVERY HISTORY EXTENDED | Series=US500.cash|Hour4 | Added=1141 | Total=2555
+10/12/2026 19:44:51.226 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US500.cash|Hour4 | Duration=0ms
+10/12/2026 19:44:51.773 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:51.773 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:51.788 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:51.788 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:51.788 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US100.cash | TimeFrame=Daily | Added=700 | Duration=0ms | ProcessedBars=2142
+10/12/2026 19:44:51.788 | Info | RECOVERY HISTORY EXTENDED | Series=US100.cash|Daily | Added=700 | Total=2143
+10/12/2026 19:44:51.788 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US100.cash|Daily | Duration=0ms
+10/12/2026 19:44:52.413 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:52.413 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:52.413 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:52.413 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:52.413 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US100.cash | TimeFrame=Hour4 | Added=1146 | Duration=0ms | ProcessedBars=2459
+10/12/2026 19:44:52.413 | Info | RECOVERY HISTORY EXTENDED | Series=US100.cash|Hour4 | Added=1146 | Total=2460
+10/12/2026 19:44:52.413 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US100.cash|Hour4 | Duration=0ms
+10/12/2026 19:44:53.085 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:53.085 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:53.085 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:53.085 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:53.085 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour4 | Added=1140 | Duration=0ms | ProcessedBars=3140
+10/12/2026 19:44:53.085 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour4 | Added=1140 | Total=3141
+10/12/2026 19:44:53.085 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour4 | Duration=0ms
+10/12/2026 19:44:53.726 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:53.726 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:53.726 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:53.726 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:53.726 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1097 | Duration=0ms | ProcessedBars=3098
+10/12/2026 19:44:53.726 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1097 | Total=3099
+10/12/2026 19:44:53.726 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=0ms
+10/12/2026 19:44:53.726 | Info | FVG PRICE ALERT ERROR | Symbol=NZDJPY | Timeframe=Daily | Price=87.416 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:54.335 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:54.335 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:54.335 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:54.335 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:54.335 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1101 | Duration=0ms | ProcessedBars=4199
+10/12/2026 19:44:54.335 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1101 | Total=4200
+10/12/2026 19:44:54.335 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=0ms
+10/12/2026 19:44:54.976 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:54.976 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:54.976 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:54.976 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:54.976 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1101 | Duration=0ms | ProcessedBars=5300
+10/12/2026 19:44:54.976 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1101 | Total=5301
+10/12/2026 19:44:54.976 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=0ms
+10/12/2026 19:44:55.492 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:55.492 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:55.492 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:55.492 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:55.492 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1036 | Duration=0ms | ProcessedBars=6336
+10/12/2026 19:44:55.492 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1036 | Total=6337
+10/12/2026 19:44:55.492 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=0ms
+10/12/2026 19:44:56.304 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:56.304 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:56.304 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:56.304 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:56.304 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1125 | Duration=0ms | ProcessedBars=7461
+10/12/2026 19:44:56.304 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1125 | Total=7462
+10/12/2026 19:44:56.304 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=0ms
+10/12/2026 19:44:56.476 | Info | FVG PRICE ALERT ERROR | Symbol=NZDJPY | Timeframe=Daily | Price=86.769 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:44:56.992 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:56.992 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:56.992 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:56.992 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:56.992 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=US30.cash | TimeFrame=Hour | Added=1093 | Duration=0ms | ProcessedBars=8554
+10/12/2026 19:44:56.992 | Info | RECOVERY HISTORY EXTENDED | Series=US30.cash|Hour | Added=1093 | Total=8555
+10/12/2026 19:44:56.992 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=US30.cash|Hour | Duration=0ms
+10/12/2026 19:44:57.648 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:57.648 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:57.648 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:57.648 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:57.648 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1128 | Duration=0ms | ProcessedBars=2383
+10/12/2026 19:44:57.648 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1128 | Total=2384
+10/12/2026 19:44:57.648 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=0ms
+10/12/2026 19:44:58.273 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:58.273 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:58.273 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:58.273 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:58.273 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1094 | Duration=0ms | ProcessedBars=3477
+10/12/2026 19:44:58.273 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1094 | Total=3478
+10/12/2026 19:44:58.273 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=0ms
+10/12/2026 19:44:58.882 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:58.882 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:58.882 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:58.882 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:58.882 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1082 | Duration=0ms | ProcessedBars=4559
+10/12/2026 19:44:58.882 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1082 | Total=4560
+10/12/2026 19:44:58.882 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=0ms
+10/12/2026 19:44:59.507 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:44:59.507 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:44:59.507 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:44:59.507 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:44:59.507 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1099 | Duration=0ms | ProcessedBars=5658
+10/12/2026 19:44:59.507 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1099 | Total=5659
+10/12/2026 19:44:59.507 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=0ms
+10/12/2026 19:45:00.117 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:00.117 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:00.117 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:00.117 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:00.117 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1074 | Duration=0ms | ProcessedBars=6732
+10/12/2026 19:45:00.117 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1074 | Total=6733
+10/12/2026 19:45:00.117 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=0ms
+10/12/2026 19:45:00.773 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:00.773 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:00.773 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:00.773 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:00.773 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAUUSD | TimeFrame=Hour | Added=1102 | Duration=0ms | ProcessedBars=7834
+10/12/2026 19:45:00.773 | Info | RECOVERY HISTORY EXTENDED | Series=XAUUSD|Hour | Added=1102 | Total=7835
+10/12/2026 19:45:00.773 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAUUSD|Hour | Duration=0ms
+10/12/2026 19:45:01.351 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:01.351 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:01.351 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:01.351 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:01.351 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAGUSD | TimeFrame=Hour4 | Added=1146 | Duration=0ms | ProcessedBars=3146
+10/12/2026 19:45:01.351 | Info | RECOVERY HISTORY EXTENDED | Series=XAGUSD|Hour4 | Added=1146 | Total=3147
+10/12/2026 19:45:01.351 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAGUSD|Hour4 | Duration=0ms
+10/12/2026 19:45:02.101 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:02.101 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:02.101 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:02.101 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:02.101 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAGUSD | TimeFrame=Hour4 | Added=1159 | Duration=0ms | ProcessedBars=4305
+10/12/2026 19:45:02.101 | Info | RECOVERY HISTORY EXTENDED | Series=XAGUSD|Hour4 | Added=1159 | Total=4306
+10/12/2026 19:45:02.101 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAGUSD|Hour4 | Duration=0ms
+10/12/2026 19:45:02.788 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:02.788 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:02.788 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:02.788 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:02.788 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAGUSD | TimeFrame=Hour | Added=1098 | Duration=0ms | ProcessedBars=3099
+10/12/2026 19:45:02.788 | Info | RECOVERY HISTORY EXTENDED | Series=XAGUSD|Hour | Added=1098 | Total=3100
+10/12/2026 19:45:02.788 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAGUSD|Hour | Duration=0ms
+10/12/2026 19:45:02.788 | Info | FVG PRICE ALERT ERROR | Symbol=CADJPY | Timeframe=Daily | Price=112.502 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:03.429 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:03.429 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:03.429 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:03.429 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:03.429 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=XAGUSD | TimeFrame=Hour | Added=1092 | Duration=0ms | ProcessedBars=4191
+10/12/2026 19:45:03.429 | Info | RECOVERY HISTORY EXTENDED | Series=XAGUSD|Hour | Added=1092 | Total=4192
+10/12/2026 19:45:03.429 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=XAGUSD|Hour | Duration=0ms
+10/12/2026 19:45:04.117 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:04.117 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:04.117 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:04.117 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:04.117 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Daily | Added=1132 | Duration=0ms | ProcessedBars=2580
+10/12/2026 19:45:04.117 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Daily | Added=1132 | Total=2581
+10/12/2026 19:45:04.117 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Daily | Duration=0ms
+10/12/2026 19:45:04.679 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:04.679 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:04.679 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:04.679 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:04.679 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Hour | Added=1097 | Duration=0ms | ProcessedBars=2968
+10/12/2026 19:45:04.679 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Hour | Added=1097 | Total=2969
+10/12/2026 19:45:04.679 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Hour | Duration=0ms
+10/12/2026 19:45:05.320 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:05.320 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:05.320 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:05.320 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:05.320 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Hour | Added=1130 | Duration=0ms | ProcessedBars=4098
+10/12/2026 19:45:05.320 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Hour | Added=1130 | Total=4099
+10/12/2026 19:45:05.320 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Hour | Duration=0ms
+10/12/2026 19:45:05.851 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:05.851 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:05.851 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:05.851 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:05.851 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Hour | Added=1080 | Duration=0ms | ProcessedBars=5178
+10/12/2026 19:45:05.851 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Hour | Added=1080 | Total=5179
+10/12/2026 19:45:05.851 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Hour | Duration=0ms
+10/12/2026 19:45:06.429 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:45:06.429 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:45:06.429 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:45:06.429 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:45:06.429 | Info | MARKET STRUCTURE REBUILT AFTER HISTORY LOAD | Symbol=USOIL.cash | TimeFrame=Hour | Added=1042 | Duration=0ms | ProcessedBars=6220
+10/12/2026 19:45:06.429 | Info | RECOVERY HISTORY EXTENDED | Series=USOIL.cash|Hour | Added=1042 | Total=6221
+10/12/2026 19:45:06.429 | Info | RECOVERY HISTORY SCAN PERFORMANCE | Series=USOIL.cash|Hour | Duration=0ms
+10/12/2026 19:45:06.460 | Info | FVG PRICE ALERT ERROR | Symbol=CHFJPY | Timeframe=Monthly | Price=189.105 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:08.460 | Info | FVG PRICE ALERT ERROR | Symbol=CHFJPY | Timeframe=Weekly | Price=188.716 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:09.476 | Info | FVG PRICE ALERT ERROR | Symbol=CHFJPY | Timeframe=Daily | Price=186.969 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:09.476 | Info | FVG PRICE ALERT ERROR | Symbol=CHFJPY | Timeframe=Daily | Price=188.658 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:11.460 | Info | FVG PRICE ALERT ERROR | Symbol=EURGBP | Timeframe=Weekly | Price=0.83719 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:20.459 | Info | FVG PRICE ALERT ERROR | Symbol=GBPAUD | Timeframe=Monthly | Price=1.97757 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:45:21.443 | Info | FVG PRICE ALERT ERROR | Symbol=GBPAUD | Timeframe=Weekly | Price=1.98077 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:45:23.443 | Info | FVG PRICE ALERT ERROR | Symbol=GBPAUD | Timeframe=Daily | Price=1.98015 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:45:33.443 | Info | FVG PRICE ALERT ERROR | Symbol=AUDCAD | Timeframe=Monthly | Price=0.94411 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:34.443 | Info | FVG PRICE ALERT ERROR | Symbol=AUDCAD | Timeframe=Weekly | Price=0.9443 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:36.443 | Info | FVG PRICE ALERT ERROR | Symbol=AUDCAD | Timeframe=Daily | Price=0.94238 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:45:42.443 | Info | FVG PRICE ALERT ERROR | Symbol=EURCHF | Timeframe=Monthly | Price=0.92747 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:45:43.443 | Info | FVG PRICE ALERT ERROR | Symbol=EURCHF | Timeframe=Daily | Price=0.92894 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:45:45.443 | Info | FVG PRICE ALERT ERROR | Symbol=GBPCHF | Timeframe=Weekly | Price=1.11219 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:45:46.459 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+10/12/2026 19:45:46.459 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 19:45:49.459 | Info | FVG PRICE ALERT ERROR | Symbol=AUDCHF | Timeframe=Weekly | Price=0.56018 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:45:55.459 | Info | FVG PRICE ALERT ERROR | Symbol=CADCHF | Timeframe=Monthly | Price=0.58912 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:46:05.443 | Info | FVG PRICE ALERT ERROR | Symbol=AUDNZD | Timeframe=Monthly | Price=1.22688 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:12.443 | Info | FVG PRICE ALERT ERROR | Symbol=US500.cash | Timeframe=Monthly | Price=7173.67 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:13.443 | Info | FVG PRICE ALERT ERROR | Symbol=US500.cash | Timeframe=Monthly | Price=7226.07 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:17.443 | Info | FVG PRICE ALERT ERROR | Symbol=US500.cash | Timeframe=Daily | Price=7210.65 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:19.443 | Info | FVG PRICE ALERT ERROR | Symbol=US100.cash | Timeframe=Monthly | Price=27408.15 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:21.443 | Info | FVG PRICE ALERT ERROR | Symbol=US100.cash | Timeframe=Weekly | Price=26397.43 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:22.443 | Info | FVG PRICE ALERT ERROR | Symbol=US100.cash | Timeframe=Daily | Price=26725.74 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:27.443 | Info | FVG PRICE ALERT ERROR | Symbol=US30.cash | Timeframe=Daily | Price=50180.93 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:28.443 | Info | FVG PRICE ALERT ERROR | Symbol=US30.cash | Timeframe=Daily | Price=50396.05 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:33.443 | Info | FVG PRICE ALERT ERROR | Symbol=GER40.cash | Timeframe=Daily | Price=25711.24 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:35.443 | Info | FVG PRICE ALERT ERROR | Symbol=XAUUSD | Timeframe=Monthly | Price=3819.42 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:38.443 | Info | FVG PRICE ALERT ERROR | Symbol=XAUUSD | Timeframe=Weekly | Price=3689.53 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:46:43.443 | Info | FVG PRICE ALERT ERROR | Symbol=XAGUSD | Timeframe=Monthly | Price=45.531 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:46:46.459 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+10/12/2026 19:46:46.459 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 19:46:51.818 | Info | FVG PRICE ALERT CREATED | Symbol=USOIL.cash | Timeframe=Monthly | Direction=Bullish | Price=81.924 | Quote=Ask | Condition=LowerOrEqual | PopupSound=TRUE | Message=Monthly Bullish FVG has been tapped on USOIL.CASH | FVG=USOIL.cash|Monthly|2026-03-31T21:00:00.0000000Z|Bullish | Id=4157983
+10/12/2026 19:46:52.490 | Info | STORAGE SAVE SUCCESS | File=FVG Registry | Records=21435 | Backup=True
+10/12/2026 19:46:52.490 | Info | FVG REGISTRY SAVED | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Records=21435 | FileExists=True | Bytes=7778498
+10/12/2026 19:46:52.490 | Info | SLOW TIMER SECTION | Section=PriceAlertQueue | Duration=1044ms
+10/12/2026 19:46:52.490 | Info | SLOW PRICE ALERT QUEUE | Duration=1.04s | PendingBefore=21 | PendingAfter=16
+10/12/2026 19:47:47.443 | Info | DASHBOARD PERFORMANCE | Total=3ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=0ms
+10/12/2026 19:47:47.443 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 19:47:50.490 | Info | STORAGE SAVE SUCCESS | File=FVG Registry | Records=21435 | Backup=True
+10/12/2026 19:47:50.490 | Info | FVG REGISTRY SAVED | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Records=21435 | FileExists=True | Bytes=7778524
+10/12/2026 19:47:50.771 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:47:50.771 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:47:50.771 | Info | A+ TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | CurrentSignals=2
+10/12/2026 19:47:50.771 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=2006 | CurrentSignals=82
+10/12/2026 19:47:51.053 | Info | POSSIBLE CANDIDATE REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfRecords=2006 | CurrentSignals=56
+10/12/2026 19:47:51.053 | Info | FVG TRIGGER LINE SKIPPED | Target=USOIL.cash Monthly | CurrentChart=BNBUSD Monthly | Reason=Target chart is not the cBot chart.
+10/12/2026 19:47:51.053 | Info | FVG PRICE ALERT TRIGGERED | Symbol=USOIL.cash | Timeframe=Monthly | Direction=Bullish 🟩 | FVG=USOIL.cash|Monthly|2026-03-31T21:00:00.0000000Z|Bullish | Price=81.924 | PriceAlertId=4157983
+10/12/2026 19:48:45.122 | Info | SLOW TIMER SECTION | Section=Reconciliation | Duration=657ms
+10/12/2026 19:48:45.122 | Info | FVG PRICE ALERT ERROR | Symbol=DXY.cash | Timeframe=Monthly | Price=104.367 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:48:45.122 | Info | FVG PRICE ALERT ERROR | Symbol=DXY.cash | Timeframe=Weekly | Price=104.115 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:48:47.466 | Info | DASHBOARD PERFORMANCE | Total=11ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=9ms | PossibleCandidate=0ms
+10/12/2026 19:48:47.466 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 19:48:50.450 | Info | FVG PRICE ALERT ERROR | Symbol=USDJPY | Timeframe=Weekly | Price=158.571 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:48:52.450 | Info | FVG PRICE ALERT ERROR | Symbol=USDJPY | Timeframe=Daily | Price=160.872 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:48:54.466 | Info | FVG PRICE ALERT ERROR | Symbol=USDCAD | Timeframe=Weekly | Price=1.43512 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:48:57.450 | Info | FVG PRICE ALERT ERROR | Symbol=USDCAD | Timeframe=Daily | Price=1.42939 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:48:57.450 | Info | FVG PRICE ALERT ERROR | Symbol=USDCHF | Timeframe=Monthly | Price=0.8476 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:49:02.450 | Info | FVG PRICE ALERT ERROR | Symbol=EURUSD | Timeframe=Monthly | Price=1.07782 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:02.450 | Info | FVG PRICE ALERT ERROR | Symbol=EURUSD | Timeframe=Weekly | Price=1.0805 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:07.450 | Info | FVG PRICE ALERT ERROR | Symbol=GBPUSD | Timeframe=Monthly | Price=1.31395 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:10.450 | Info | FVG PRICE ALERT ERROR | Symbol=AUDUSD | Timeframe=Monthly | Price=0.66628 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:11.466 | Info | FVG PRICE ALERT ERROR | Symbol=AUDUSD | Timeframe=Weekly | Price=0.66087 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:12.450 | Info | FVG PRICE ALERT ERROR | Symbol=AUDUSD | Timeframe=Daily | Price=0.65153 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:12.450 | Info | FVG PRICE ALERT ERROR | Symbol=AUDUSD | Timeframe=Daily | Price=0.65954 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:23.446 | Info | FVG PRICE ALERT ERROR | Symbol=EURJPY | Timeframe=Daily | Price=174.73 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:23.446 | Info | FVG PRICE ALERT ERROR | Symbol=EURJPY | Timeframe=Daily | Price=175.779 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:24.446 | Info | FVG PRICE ALERT ERROR | Symbol=EURJPY | Timeframe=Daily | Price=174.525 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:26.446 | Info | FVG PRICE ALERT ERROR | Symbol=GBPJPY | Timeframe=Monthly | Price=209.596 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:31.446 | Info | FVG PRICE ALERT ERROR | Symbol=AUDJPY | Timeframe=Monthly | Price=106.854 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:38.446 | Info | FVG PRICE ALERT ERROR | Symbol=NZDJPY | Timeframe=Daily | Price=87.416 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:40.446 | Info | FVG PRICE ALERT ERROR | Symbol=NZDJPY | Timeframe=Daily | Price=86.769 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:44.446 | Info | FVG PRICE ALERT ERROR | Symbol=CADJPY | Timeframe=Daily | Price=112.502 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:46.462 | Info | FVG PRICE ALERT ERROR | Symbol=CHFJPY | Timeframe=Monthly | Price=189.105 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:48.446 | Info | DASHBOARD PERFORMANCE | Total=2ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=0ms
+10/12/2026 19:49:48.446 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 19:49:48.462 | Info | FVG PRICE ALERT ERROR | Symbol=CHFJPY | Timeframe=Weekly | Price=188.716 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:49.446 | Info | FVG PRICE ALERT ERROR | Symbol=CHFJPY | Timeframe=Daily | Price=186.969 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:49.446 | Info | FVG PRICE ALERT ERROR | Symbol=CHFJPY | Timeframe=Daily | Price=188.658 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:49:51.446 | Info | FVG PRICE ALERT ERROR | Symbol=EURGBP | Timeframe=Weekly | Price=0.83719 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:50:00.446 | Info | FVG PRICE ALERT ERROR | Symbol=GBPAUD | Timeframe=Monthly | Price=1.97757 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:50:01.446 | Info | FVG PRICE ALERT ERROR | Symbol=GBPAUD | Timeframe=Weekly | Price=1.98077 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:50:03.446 | Info | FVG PRICE ALERT ERROR | Symbol=GBPAUD | Timeframe=Daily | Price=1.98015 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:50:13.446 | Info | FVG PRICE ALERT ERROR | Symbol=AUDCAD | Timeframe=Monthly | Price=0.94411 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:50:14.446 | Info | FVG PRICE ALERT ERROR | Symbol=AUDCAD | Timeframe=Weekly | Price=0.9443 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:50:16.446 | Info | FVG PRICE ALERT ERROR | Symbol=AUDCAD | Timeframe=Daily | Price=0.94238 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:50:22.446 | Info | FVG PRICE ALERT ERROR | Symbol=EURCHF | Timeframe=Monthly | Price=0.92747 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:50:23.462 | Info | FVG PRICE ALERT ERROR | Symbol=EURCHF | Timeframe=Daily | Price=0.92894 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:50:25.446 | Info | FVG PRICE ALERT ERROR | Symbol=GBPCHF | Timeframe=Weekly | Price=1.11219 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:50:29.446 | Info | FVG PRICE ALERT ERROR | Symbol=AUDCHF | Timeframe=Weekly | Price=0.56018 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:50:35.446 | Info | FVG PRICE ALERT ERROR | Symbol=CADCHF | Timeframe=Monthly | Price=0.58912 | Error=Price must be higher than current quote of symbol.
+10/12/2026 19:50:45.446 | Info | FVG PRICE ALERT ERROR | Symbol=AUDNZD | Timeframe=Monthly | Price=1.22688 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:50:48.446 | Info | DASHBOARD PERFORMANCE | Total=2ms | Spread=0ms | FVGCells=1ms | Title=0ms | PriceAlerts=0ms | TradeEntryTP=0ms | MarketStructure=0ms | TrappedOrderflow=0ms | PossibleCandidate=1ms
+10/12/2026 19:50:48.446 | Info | DASHBOARD SPREAD REFRESH COMPLETE | Symbols=36/36
+10/12/2026 19:50:52.446 | Info | FVG PRICE ALERT ERROR | Symbol=US500.cash | Timeframe=Monthly | Price=7173.67 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:50:53.446 | Info | FVG PRICE ALERT ERROR | Symbol=US500.cash | Timeframe=Monthly | Price=7226.07 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:50:57.446 | Info | FVG PRICE ALERT ERROR | Symbol=US500.cash | Timeframe=Daily | Price=7210.65 | Error=Price must be lower than current quote of symbol.
+10/12/2026 19:50:59.103 | Info | SHUTDOWN DIAGNOSTIC | Phase=OnStop ENTER | Time=2026-12-10T19:50:59.2663072Z
+10/12/2026 19:50:59.103 | Info | SHUTDOWN DIAGNOSTIC | Phase=WINDOW CLEANUP START | Elapsed=00:00:00.0000151
+10/12/2026 19:50:59.103 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG REGISTRY SAVE START | Elapsed=00:00:00.0002713
+10/12/2026 19:50:59.603 | Info | STORAGE SAVE SUCCESS | File=FVG Registry | Records=21435 | Backup=True
+10/12/2026 19:50:59.603 | Info | FVG REGISTRY SAVED | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Records=21435 | FileExists=True | Bytes=7778524
+10/12/2026 19:50:59.603 | Info | SHUTDOWN DIAGNOSTIC | Phase=FVG REGISTRY SAVE END | Elapsed=00:00:00.4993880
+10/12/2026 19:50:59.603 | Info | SHUTDOWN DIAGNOSTIC | Phase=TRADE ENTRY SAVE START | Elapsed=00:00:00.4993934
+10/12/2026 19:50:59.618 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=82 | Backup=True
+10/12/2026 19:50:59.618 | Info | TRADE ENTRY SIGNALS SAVED | Count=82 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+10/12/2026 19:50:59.618 | Info | STORAGE SAVE SUCCESS | File=A+ Trade Entry Signals | Records=2 | Backup=True
+10/12/2026 19:50:59.634 | Info | STORAGE SAVE SUCCESS | File=Possible Candidate Signals | Records=56 | Backup=True
+10/12/2026 19:50:59.634 | Info | SHUTDOWN DIAGNOSTIC | Phase=TRADE ENTRY SAVE END | Elapsed=00:00:00.5289778
+10/12/2026 19:50:59.634 | Info | SHUTDOWN DIAGNOSTIC | Phase=WINDOW CLEANUP END | Elapsed=00:00:00.5290493
+10/12/2026 19:50:59.634 | Info | Custom FVG Detector Engine stopped. FVG alerts generated this session: 0
+10/12/2026 19:50:59.634 | Info | SHUTDOWN DIAGNOSTIC | Phase=OnStop EXIT | Elapsed=00:00:00.5290646
+10/12/2026 19:53:29.946 | Info | CBot instance [Custom FVGs Detector Engine, BNBUSD, Month1] stopped by user.
