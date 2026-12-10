@@ -4329,6 +4329,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                             $"ExistingFile={existingDataPath} | " +
                             $"ExistingBytes={existingFileSize}");
 
+                        HandleStorageWriteFailure(
+                            "fvg_registry.txt",
+                            new InvalidDataException(
+                                "Registry is empty while an existing registry file contains data."));
+
                         return;
                     }
                 }
@@ -4401,6 +4406,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                     $"Reason=ExistingRecordsMissingFromSnapshot | " +
                     $"MissingRecords={missingRecords} | " +
                     $"CurrentRecords={lines.Count}");
+
+                HandleStorageWriteFailure(
+                    "fvg_registry.txt",
+                    new InvalidDataException(
+                        $"Registry snapshot rejected. MissingRecords={missingRecords}."));
 
                 return;
             }
