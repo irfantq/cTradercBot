@@ -5811,6 +5811,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             Print(
                 $"RECOVERY HISTORY LOAD FAILED | " +
                 $"Series={key} | Error={ex.Message}");
+
+            RefreshRecoveryProcessingLoader();
         }
     }
 
