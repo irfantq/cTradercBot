@@ -7502,7 +7502,30 @@ public partial class CustomFVGsDetectorEngine : Robot
     {
         bool registryChanged = false;
 
-        foreach (FvgRecord record in _fvgRegistry.Values)
+        // Default to the authoritative registry.
+        // Use the series index only when both filters are supplied.
+        IEnumerable<FvgRecord> recordsToRevalidate =
+            _fvgRegistry.Values;
+
+        if (onlyTimeFrame != null &&
+            !string.IsNullOrEmpty(onlySymbolName))
+        {
+            string requestedSeriesKey =
+                GetSeriesKey(
+                    onlySymbolName,
+                    onlyTimeFrame);
+
+            // If the index entry is unavailable, retain the
+            // full-registry fallback for safety.
+            if (_fvgRecordsBySeries.TryGetValue(
+                    requestedSeriesKey,
+                    out List<FvgRecord> indexedRecords))
+            {
+                recordsToRevalidate = indexedRecords;
+            }
+        }
+
+        foreach (FvgRecord record in recordsToRevalidate)
         {
             if (record == null ||
                 record.Formation == null)
