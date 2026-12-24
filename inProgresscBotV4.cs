@@ -60,19 +60,19 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
     [Parameter("Watchlists (comma separated)", DefaultValue = "Famous FTMO Assets - (USD-Based Forex), Famous FTMO Assets - (Crosses Forex), Famous FTMO Assets - (Stocks Indices), Famous FTMO Assets - (Metals and Others)", Group = "Selected Watchlists")]
     public string WatchlistsInputs { get; set; }
 
-    [Parameter("Email Sender", DefaultValue = "", Group = "User Email for Email Alerts")]
+    [Parameter("Email Sender", DefaultValue = "capricorntrades@gmail.com", Group = "User Email for Email Alerts")]
     public string EmailSender { get; set; }
 
-    [Parameter("Email Receiver", DefaultValue = "", Group = "User Email for Email Alerts")]
+    [Parameter("Email Receiver", DefaultValue = "capricorntrades@gmail.com", Group = "User Email for Email Alerts")]
     public string EmailReceiver { get; set; }
 
-    [Parameter("Enable FVG Email Alerts", DefaultValue = false, Group = "FVG Email Alerts")]
+    [Parameter("Enable FVG Email Alerts", DefaultValue = true, Group = "FVG Email Alerts")]
     public bool EnableFvgEmailAlerts { get; set; }
 
-    [Parameter("Enable Trade Entry Email Alerts", DefaultValue = false, Group = "Trade Entry Email Alerts")]
+    [Parameter("Enable Trade Entry Email Alerts", DefaultValue = true, Group = "Trade Entry Email Alerts")]
     public bool EnableTradeEntryEmailAlerts { get; set; }
 
-    [Parameter("Enable A+ Trade Entry Email Alerts", DefaultValue = false, Group = "A+ High-Probable Trade Entry Email Alerts")]
+    [Parameter("Enable A+ Trade Entry Email Alerts", DefaultValue = true, Group = "A+ High-Probable Trade Entry Email Alerts")]
     public bool EnableAPlusTradeEntryEmailAlerts { get; set; }
 
     [Parameter("Enable HTF FVG Price Alerts", DefaultValue = true, Group = "HTF FVG Price Alerts")]
@@ -696,8 +696,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         HTF_IRL_FVG_Triggered_Alert_D1,
         HTF_Swing_ERL_TP_Target_D1,
         Bias_Alignment_D1_4H,
-        Trapped_Orderflow_D1_4H,        
-        LTF_IRL_FVG_4H_SS,        
+        Trapped_Orderflow_D1_4H,              
         LTF_Trade_Entry_4H_SS,
         LTF_Possible_Candidate_4H_SS,
         LTF_APlus_High_Probable_Trade_Entry_4H_SS,
@@ -834,7 +833,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
     private DateTime _lastDashboardUpdateTime =
         DateTime.MinValue;
 
-    private const int DashboardUpdateIntervalSeconds = 180;
+    private const int DashboardUpdateIntervalSeconds = 120;
 
     // Spread is informational only.
     // Refresh it once every 15 seconds.
@@ -844,7 +843,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
     private int _dashboardSpreadUpdateIndex = 0;    
     private const int DashboardSpreadBatchSize = 5;
 
-    private const int DashboardSpreadUpdateIntervalSeconds = 180;
+    private const int DashboardSpreadUpdateIntervalSeconds = 120;
 
     // -------------------------------------------------
     // STAGE 6: PERSISTENT EMAIL QUEUE RECORDS
@@ -2956,6 +2955,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
 
         _dashboardTradeEntryButtons.Clear();
         _dashboardPossibleCandidateButtons.Clear();
+        _dashboardAPlusTradeEntryButtons.Clear();
 
         _pendingMonthlyFvgAlerts.Clear();
         _pendingWeeklyFvgAlerts.Clear();
@@ -10450,7 +10450,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             Margin = 0
         };
 
-        var headerGrid = new Grid(2, 28)
+        var headerGrid = new Grid(2, 27)
         {
             HorizontalAlignment = HorizontalAlignment.Stretch,
             VerticalAlignment = VerticalAlignment.Stretch,
@@ -10481,7 +10481,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         {
             string symbolName = symbols[row];
 
-            Grid rowGrid = new Grid(1, 28)
+            Grid rowGrid = new Grid(1, 27)
             {
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 VerticalAlignment = VerticalAlignment.Stretch,
@@ -10641,26 +10641,21 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                 symbolName,
                 TimeFrame.Daily);
 
-            AddDashboardFvgButton(
-                rowGrid, 0, 24,
-                symbolName,
-                TimeFrame.Hour4);
-
             AddDashboardTradeEntryCell(
-                rowGrid, 0, 25,
+                rowGrid, 0, 24,
                 symbolName,
                 TimeFrame.Daily,
                 TimeFrame.Hour4);
 
             AddDashboardPossibleCandidateCell(
-                rowGrid, 0, 26,
+                rowGrid, 0, 25,
                 symbolName,
                 TimeFrame.Daily,
                 TimeFrame.Hour4);
 
             // After 4H-SS Possible Candidate
             AddDashboardAPlusTradeEntryCell(
-                rowGrid, 0, 27,
+                rowGrid, 0, 26,
                 symbolName,
                 TimeFrame.Daily,
                 TimeFrame.Hour4);
@@ -10923,10 +10918,9 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         grid.Columns[21].SetWidthInStars(0.6);   // Daily Swing HTF ERL TP Target Column
         grid.Columns[22].SetWidthInStars(0.50);  // Daily-4 Hours Bias Alignment Column
         grid.Columns[23].SetWidthInStars(0.60);  // Daily-4 Hours Trapped Orderflow Column
-        grid.Columns[24].SetWidthInStars(0.85);  // 4 Hours SS LTF IRL FVG Column
-        grid.Columns[25].SetWidthInStars(0.6);   // 4 Hours SS LTF Trade Entry Column
-        grid.Columns[26].SetWidthInStars(0.3);   // 4 Hours SS LTF Possible Candidate Column
-        grid.Columns[27].SetWidthInStars(0.3);   // 4 Hours SS LTF A+ High-Probable Trade Entry Column  
+        grid.Columns[24].SetWidthInStars(0.6);   // 4 Hours SS LTF Trade Entry Column
+        grid.Columns[25].SetWidthInStars(0.3);   // 4 Hours SS LTF Possible Candidate Column
+        grid.Columns[26].SetWidthInStars(0.3);   // 4 Hours SS LTF A+ High-Probable Trade Entry Column  
     }
 
     private void AddDashboardVerticalSeparator(
@@ -12037,7 +12031,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             dashboardGrid,
             "Short-Term Swing Trading - (D1, 4H)",
             19,
-            9);
+            8);
 
         // -------------------------------------------------
         // FULL-HEIGHT HEADINGS
@@ -12172,21 +12166,16 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
 
         AddDashboardSortHeaderButton(
             dashboardGrid, 1, 24,
-            "4H-SS IRL FVG",
-            DashboardSortColumn.LTF_IRL_FVG_4H_SS);
-
-        AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 25,
             "4H-SS Entry",
             DashboardSortColumn.LTF_Trade_Entry_4H_SS);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 26,
+            dashboardGrid, 1, 25,
             "4H-SS PC",
             DashboardSortColumn.LTF_Possible_Candidate_4H_SS);
 
         AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 27,
+            dashboardGrid, 1, 26,
             "4H-SS A+",
             DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_4H_SS);
     }
@@ -12625,7 +12614,9 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             return false;
         }
 
+
         FvgFormation ltf = ltfRecord.Formation;
+        FvgFormation htf = htfRecord.Formation;
 
         // A+ must be built on the exact latest actionable TE.
         tradeEntrySignal =
@@ -12650,8 +12641,6 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         {
             return false;
         }
-
-        FvgFormation htf = htfRecord.Formation;
 
         TimeFrame middleTimeFrame;
 
@@ -14104,6 +14093,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         _dashboardPriceAlertTexts.Clear();
         _dashboardTradeEntryButtons.Clear();
         _dashboardPossibleCandidateButtons.Clear();
+        _dashboardAPlusTradeEntryButtons.Clear();
 
         _dashboardSpreadTexts.Clear();
         _dashboardBiasAlignmentTexts.Clear();
@@ -14137,7 +14127,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             string symbolName =
                 symbols[row];
 
-            Grid rowGrid = new Grid(1, 28)
+            Grid rowGrid = new Grid(1, 27)
             {
                 HorizontalAlignment = HorizontalAlignment.Stretch,
                 VerticalAlignment = VerticalAlignment.Stretch,
@@ -14297,26 +14287,21 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                 symbolName,
                 TimeFrame.Daily);
 
-            AddDashboardFvgButton(
-                rowGrid, 0, 24,
-                symbolName,
-                TimeFrame.Hour4);
-
             AddDashboardTradeEntryCell(
-                rowGrid, 0, 25,
+                rowGrid, 0, 24,
                 symbolName,
                 TimeFrame.Daily,
                 TimeFrame.Hour4);
 
             AddDashboardPossibleCandidateCell(
-                rowGrid, 0, 26,
+                rowGrid, 0, 25,
                 symbolName,
                 TimeFrame.Daily,
                 TimeFrame.Hour4);
 
             // After 4H-SS Possible Candidate
             AddDashboardAPlusTradeEntryCell(
-                rowGrid, 0, 27,
+                rowGrid, 0, 26,
                 symbolName,
                 TimeFrame.Daily,
                 TimeFrame.Hour4);
