@@ -12614,6 +12614,13 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             return false;
         }
 
+        if (!_fvgRegistry.TryGetValue(
+                signal.HtfFvgKey,
+                out htfRecord) ||
+            htfRecord?.Formation == null)
+        {
+            return false;
+        }
 
         FvgFormation ltf = ltfRecord.Formation;
         FvgFormation htf = htfRecord.Formation;
