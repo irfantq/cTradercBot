@@ -16288,10 +16288,10 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             double open = bars.OpenPrices[i];
             double close = bars.ClosePrices[i];
 
-            if (fvg.Direction == FvgDirection.Bullish && close < open)
+            if (fvg.Direction == FvgDirection.Bullish && close < open)              // Bullish Orderblock detected, get its Candle Open Time
                 return bars.OpenTimes[i].ToUniversalTime();
 
-            if (fvg.Direction == FvgDirection.Bearish && close > open)
+            if (fvg.Direction == FvgDirection.Bearish && close > open)              // Bearish Orderblock detected, get its Candle Open Time
                 return bars.OpenTimes[i].ToUniversalTime();
         }
 
