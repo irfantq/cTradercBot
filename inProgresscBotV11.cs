@@ -10214,7 +10214,8 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             FormatTradeEntryEmailSubject(signal);
 
         string body =
-            FormatTradeEntrySignal(signal);
+            FormatTradeEntrySignal(signal) +
+            emailBodyFooter;
 
         Notifications.SendEmail(
             EmailSender,
@@ -10261,7 +10262,8 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
 
         return FormatTradeEntrySignal(tradeEntry).Replace(
             "🔔 TRADE ENTRY CONFIRMED 🔔",
-            "🔔💎 A+ HIGH-PROBABLE TRADE ENTRY CONFIRMED 💎🔔");
+            "🔔💎 A+ HIGH-PROBABLE TRADE ENTRY CONFIRMED 💎🔔") +
+            emailBodyFooter;
     }
 
     private void SendAPlusTradeEntryEmail(
@@ -13184,9 +13186,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             $"◆  ASSOCIATED HIGHER TIMEFRAME FVG:\n" +
             $"==========================================\n\n" +
 
-            htfDetails +
-            
-            $"{emailBodyFooter}";
+            htfDetails;
     }
 
     private string FormatTradeEntrySignal(
@@ -13286,9 +13286,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             $"◆  ASSOCIATED HIGHER TIMEFRAME FVG:\n" +
             $"==========================================\n\n" +
 
-            htfDetails +
-            
-            $"{emailBodyFooter}";
+            htfDetails;
     }
 
     private bool TryGetDisplayErlTarget(
