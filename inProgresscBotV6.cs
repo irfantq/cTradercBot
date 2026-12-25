@@ -10653,7 +10653,6 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                 TimeFrame.Daily,
                 TimeFrame.Hour4);
 
-            // After 4H-SS Possible Candidate
             AddDashboardAPlusTradeEntryCell(
                 rowGrid, 0, 26,
                 symbolName,
@@ -12166,17 +12165,17 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
 
         AddDashboardSortHeaderButton(
             dashboardGrid, 1, 24,
-            "4H-SS Entry",
+            "4H Entry",
             DashboardSortColumn.LTF_Trade_Entry_4H_SS);
 
         AddDashboardSortHeaderButton(
             dashboardGrid, 1, 25,
-            "4H-SS PC",
+            "4H PC",
             DashboardSortColumn.LTF_Possible_Candidate_4H_SS);
 
         AddDashboardSortHeaderButton(
             dashboardGrid, 1, 26,
-            "4H-SS A+",
+            "4H A+",
             DashboardSortColumn.LTF_APlus_High_Probable_Trade_Entry_4H_SS);
     }
 
@@ -14306,7 +14305,6 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                 TimeFrame.Daily,
                 TimeFrame.Hour4);
 
-            // After 4H-SS Possible Candidate
             AddDashboardAPlusTradeEntryCell(
                 rowGrid, 0, 26,
                 symbolName,
