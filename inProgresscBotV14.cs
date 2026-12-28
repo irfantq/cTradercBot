@@ -8212,6 +8212,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         string expectedFvgTag =
             $"FVG={fvg.Key}";
 
+        // 1. First pass: exact FVG identity in the message.
         foreach (PriceAlert existingAlert in existingAlerts)
         {
             if (existingAlert == null)
@@ -8485,10 +8486,29 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                     PriceAlertQuoteType.Ask,
                     expectedCondition);
 
+            string expectedDirectionText =
+                fvg.Direction == FvgDirection.Bullish
+                    ? "Bullish"
+                    : "Bearish";
+
+            string expectedMessage =
+                $"{GetTimeframeLabel(fvg.TimeFrame)} " +
+                $"{expectedDirectionText} FVG has been tapped on " +
+                $"{fvg.SymbolName.ToUpperInvariant()} | " +
+                $"FVG={fvg.Key}";
+
+            bool messageCorrect =
+                alertFound &&
+                string.Equals(
+                    alert.Message,
+                    expectedMessage,
+                    StringComparison.Ordinal);
+
             bool valid =
                 alertFound &&
                 !ownedByAnotherFvg &&
-                configurationCorrect;
+                configurationCorrect &&
+                messageCorrect;
 
             if (valid)
             {
@@ -8500,6 +8520,12 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
 
                 if (record.PriceAlertId.HasValue)
                     invalidOwnedAlerts++;
+
+                // Queue for throttled background repair (max 5 per second)
+                if (_queuedPriceAlertFvgKeys.Add(record.Key))
+                {
+                    _pendingPriceAlertFvgKeys.Enqueue(record.Key);
+                }
 
                 bool isQueued =
                     _queuedPriceAlertFvgKeys.Contains(record.Key);
