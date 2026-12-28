@@ -12007,15 +12007,26 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
 
     private void AddDashboardHeader(Grid dashboardGrid)
     {
+
+        // -------------------------------------------------
+        // FULL-HEIGHT SYMBOL & SPREAD HEADERS (ROWS 0–1)
+        // -------------------------------------------------
+
+        AddDashboardSortHeaderButton(
+            dashboardGrid, 0, 0,
+            "Symbol",
+            DashboardSortColumn.Symbol,
+            rowSpan: 2);
+
+        AddDashboardSortHeaderButton(
+            dashboardGrid, 0, 1,
+            "Spread",
+            DashboardSortColumn.Spread,
+            rowSpan: 2);
+
         // -------------------------------------------------
         // MAIN PARENT HEADINGS (ROW 0)
         // -------------------------------------------------
-
-        AddDashboardGroupHeader(
-            dashboardGrid,
-            "Symbol Info",
-            0,
-            2);
 
         AddDashboardGroupHeader(
             dashboardGrid,
@@ -12034,20 +12045,6 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             "Short-Term Swing Trading - (D1, 4H)",
             19,
             8);
-
-        // -------------------------------------------------
-        // SYMBOL INFO SUB-COLUMNS (ROW 1)
-        // -------------------------------------------------
-
-        AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 0,
-            "Symbol",
-            DashboardSortColumn.Symbol);
-
-        AddDashboardSortHeaderButton(
-            dashboardGrid, 1, 1,
-            "Spread",
-            DashboardSortColumn.Spread);
 
         // -------------------------------------------------
         // POSITION TRADING SUB-COLUMNS
