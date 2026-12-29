@@ -12652,7 +12652,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         else if (htf.TimeFrame == TimeFrame.Daily &&
                  ltf.TimeFrame == TimeFrame.Hour4)
         {
-            middleTimeFrame = TimeFrame.Daily;
+            middleTimeFrame = TimeFrame.Hour4;
         }
         else
         {
