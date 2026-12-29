@@ -1432,7 +1432,9 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             return null;
         }
 
-        int lastClosedIndex = bars.Count - 2;
+        // int lastClosedIndex = bars.Count - 2;
+        int lastClosedIndex = bars.Count - 1;
+        DateTime nowUtc = Server.Time.ToUniversalTime();
 
         DateTime c2OpenUtc =
             fvg.MiddleCandleOpenTime.ToUniversalTime();
@@ -1478,10 +1480,11 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                 bars.OpenTimes[c3Index],
                 fvg.TimeFrame).ToUniversalTime();
 
+        // Never use a candle that has not closed yet, or that closed after cutoffUtc.
         // A historical target cannot use information
         // that was not available at its cutoff time.
-        if (cutoffUtc.HasValue &&
-            c3CloseUtc > cutoffUtc.Value)
+        if (c3CloseUtc > nowUtc ||
+            (cutoffUtc.HasValue && c3CloseUtc > cutoffUtc.Value))
         {
             return null;
         }
@@ -1502,8 +1505,10 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                     bars.OpenTimes[i],
                     fvg.TimeFrame).ToUniversalTime();
 
-            if (cutoffUtc.HasValue &&
-                candleCloseUtc > cutoffUtc.Value)
+            if (candleCloseUtc > nowUtc)
+                continue;
+
+            if (cutoffUtc.HasValue && candleCloseUtc > cutoffUtc.Value)
             {
                 continue;
             }
@@ -8737,8 +8742,9 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         if (fvg == null)
             return;
 
-        string key =
-            $"{fvg.SymbolName}|{fvg.TimeFrame.Name}";
+
+        string key = $"{fvg.SymbolName}|{fvg.TimeFrame.Name}";
+
 
         if (!_dashboardFvgButtons.TryGetValue(
                 key,
@@ -8763,8 +8769,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
 
         // The exact FVG that was just registered is now
         // authoritative for this Dashboard cell.
-        _dashboardPreviousFvgKeys[key] =
-            fvg.Key;
+        _dashboardPreviousFvgKeys[key] = fvg.Key;
 
         // Update the main direction text.
         if (fvg.Direction == FvgDirection.Bullish)
@@ -8815,6 +8820,29 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         // Start the same flash/flicker mechanism already used
         // by the Dashboard.
         StartDashboardCellFlash(key);
+
+        // Immediately refresh ERL TP Target, Trapped Orderflow, and Bias Alignment
+        // when a new Monthly, Weekly, or Daily HTF FVG closes.
+        if (fvg.TimeFrame == TimeFrame.Monthly ||
+            fvg.TimeFrame == TimeFrame.Weekly ||
+            fvg.TimeFrame == TimeFrame.Daily)
+        {
+            UpdateDashboardTradeEntryTpCell(
+                fvg.SymbolName,
+                fvg.TimeFrame);
+
+            UpdateDashboardTrappedOrderflowCell(
+                fvg.SymbolName,
+                fvg.TimeFrame);
+
+            string alignmentKey =
+                fvg.TimeFrame == TimeFrame.Monthly ? "M1-W1" :
+                fvg.TimeFrame == TimeFrame.Weekly ? "W1-D1" : "D1-4H";
+
+            UpdateDashboardBiasAlignmentCell(
+                fvg.SymbolName,
+                alignmentKey);
+        }
     }
 
     private void ProcessNewFvg(
