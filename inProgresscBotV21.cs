@@ -515,6 +515,28 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
         return true;
     }
 
+    private DateTime GetTradeEntryTriggerTime(
+        FvgFormation ltfFvg)
+    {
+        DateTime ltfCloseUtc =
+            ltfFvg.ThirdCandleCloseTime.ToUniversalTime();
+
+        if (TryGetMarketStructureState(
+                ltfFvg.SymbolName,
+                ltfFvg.TimeFrame,
+                out MarketStructureBias state) &&
+            state.LastChochTime.HasValue)
+        {
+            DateTime chochUtc =
+                state.LastChochTime.Value.ToUniversalTime();
+
+            if (chochUtc > ltfCloseUtc)
+                return state.LastChochTime.Value;
+        }
+
+        return ltfFvg.ThirdCandleCloseTime;
+    }
+
     public sealed class TradeEntrySignal
     {
         public string LtfFvgKey { get; init; }
@@ -9481,7 +9503,7 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                 {
                     LtfFvgKey = ltfFvg.Key,
                     HtfFvgKey = htfFvg.Key,
-                    TriggerTime = ltfFvg.ThirdCandleCloseTime
+                    TriggerTime = GetTradeEntryTriggerTime(ltfFvg)
                 };
 
             // Final shared validation before the signal is saved
@@ -12540,14 +12562,15 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             return false;
         }
 
-        // The saved trigger must correspond to the LTF FVG.
+        // The saved trigger must match the true confirmation time
+        // (either LTF FVG C3 close, or the later CHoCH close).
         DateTime savedTriggerUtc =
             signal.TriggerTime.ToUniversalTime();
 
-        DateTime ltfCloseUtc =
-            ltf.ThirdCandleCloseTime.ToUniversalTime();
+        DateTime expectedTriggerUtc =
+            GetTradeEntryTriggerTime(ltf).ToUniversalTime();
 
-        if (savedTriggerUtc != ltfCloseUtc)
+        if (savedTriggerUtc != expectedTriggerUtc)
             return false;
 
         if(ltf.ThirdCandleCloseTime.ToUniversalTime() <= htf.ThirdCandleCloseTime.ToUniversalTime())
