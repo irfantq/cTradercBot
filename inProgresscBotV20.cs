@@ -2680,7 +2680,9 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
             invalidRecordsRemoved ||
             lifecycleRevalidationPerformed)
         {
-            RebuildTradeEntrySignalsAfterLifecycleRevalidation();
+            RebuildTradeEntrySignalsAfterLifecycleRevalidation(
+                allowWindow: _startupCompleted,
+                allowEmail: _startupCompleted);
 
             RebuildPossibleCandidateSignalsFromRegistry();
         }
@@ -6754,12 +6756,14 @@ public partial class HTFIRLtoERLTradeStrategyDetectorEngine : Robot
                 out MarketStructureBias marketStructure))
         {
             bool previousBias = marketStructure.IsBullish;
+            DateTime? previousChoch = marketStructure.LastChochTime;
 
             marketStructure.ProcessClosedBarsThrough(
                 closedCandleIndex);
 
             marketStructureBiasChanged =
-                previousBias != marketStructure.IsBullish;
+                previousBias != marketStructure.IsBullish ||
+                previousChoch != marketStructure.LastChochTime;
         }
 
         // Update the HTF Swing ERL TP Target from closed HTF candles
